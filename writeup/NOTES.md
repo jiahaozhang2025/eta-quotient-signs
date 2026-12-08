@@ -57,12 +57,11 @@ later. Items 1–3 below record what that changed; the paper now compiles to 42 
      to the journal's policy once one is chosen.
 3. **Code and data: decided, a public GitHub repository archived on Zenodo.** §1.4 now ends with "[TODO: repository
    URL and Zenodo DOI, once created]".
-   - Nothing is created or pushed yet. Creating the repository, pushing, and connecting Zenodo each need your OK at
-     the time.
-   - Still to choose when we set it up: the repository name and the licences (for example MIT for the code and
-     CC BY 4.0 for the data).
-   - The package is local only: `repro/` (driver and README), `scripts/`, `data/`.
-   - Leave out:
+   - 2026-12-08: at your request, the whole folder is now in a **private** repository,
+     `github.com/jiahaozhang2025/eta-quotient-signs` (branch `main`). The local folder is its working copy.
+     Making it public, choosing licences (for example MIT for the code and CC BY 4.0 for the data) and connecting
+     Zenodo each still need your OK at the time.
+   - Left out by `.gitignore` (they stay on this machine only):
      - `source_2409.07164v1.pdf` and `han_version/p122signch.pdf` are the BHHK papers themselves. Redistributing them
        is probably not allowed; the transcribed `data/*.txt` are enough.
      - `render/` holds page images of those PDFs.
