@@ -1,0 +1,16 @@
+work directory: C:\Data\math_handoff\etaquotients\repro\rerun\20261208-020332
+versions: python 3.13.7, flint 0.9.0, mpmath 1.3.0, numpy 2.3.2, FLINT 3.6.0
+signs          PASS       33s  data/rows_v2025_10000.csv   [Comp. comp:exact (a)]
+zero           PASS      111s  data/zero_proofs.csv, .log   [Comp. comp:zero, Prop. prop:zero]
+cert_pos       PASS       49s  data/certify_w_pos.csv, .log   [Comp. comp:cert (w >= 0), Thm. thm:cert]
+cert_neg       PASS      149s  data/certify_w_neg_finite.csv, .log   [Comp. comp:cert (w < 0), Thm. thm:cert]
+holo_cert      PASS        1s  data/certify_pos_holo_rows.log   [Comp. comp:cert (two rows of Sec. 7)]
+holo_identity  PASS       25s  data/holo_identity.log   [Comps. comp:holo1, comp:holo2]
+row144         PASS       38s  data/holo_row144.log   [Comp. comp:row144, Thm. thm:row144]
+row144_data    PASS       38s  data/holo_row144_components.log   [Comp. comp:row144, Table tab:row144]
+exact_crt      PASS      314s  data/exact_crt_all_*.log (per-row lines)   [Comp. comp:exact (b)]
+verify_indep   PASS       36s  data/verify_indep_1000.log   [Comp. comp:exact (c)]
+exact_ext      PASS        7s  data/exact_check_ext.log   [Comp. comp:exact (extra check)]
+dump           PASS      171s  repro/certificates/rows.csv, subclasses.csv   [Comp. comp:cert (per-leaf certificates)]
+v1             PASS      177s  data/v1_removed.csv, .log   [Comp. comp:v1, Prop. prop:v1]
+RESULT: PASS

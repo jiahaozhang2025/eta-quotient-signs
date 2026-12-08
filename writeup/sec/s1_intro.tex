@@ -1,0 +1,151 @@
+\section{Introduction}
+
+\subsection{The conjectures}
+For integers $e_d$ ($d\ge1$), only finitely many of them nonzero, we write
+\[
+  F(q)=\prod_{d}(q^d;q^d)_\infty^{e_d}=\sum_{n\ge 0}a(n)q^n ,
+\]
+and, following \cite{BHHK}, we denote $F$ by the symbol $1^{e_1}2^{e_2}3^{e_3}\cdots$, omitting the factors with
+$e_d=0$. Up to the factor $q^{\alpha}$ with $\alpha=\frac1{24}\sum_d de_d$, the series $F$ is the eta quotient
+$\prod_d\eta(d\tau)^{e_d}$, a weakly holomorphic modular form of weight $w=\frac12\sum_d e_d$.
+
+Bringmann, Han, Heim and Kane \cite{BHHK} proved that the signs of $a(n)$ are purely periodic for three such
+quotients, and in their Appendix~A (Table~A.1 of the journal version) they listed 447 quotients with $d\le5$ for
+which the sequence $\sgn a(n)$ appears to be purely periodic. For each quotient the table gives a period $P$ and a
+pattern $(s_0,\dots,s_{P-1})\in\{+,-,0\}^P$, verified numerically up to $q^{200000}$. (The arXiv version
+\cite{BHHK} has a table of 468 rows. Of the 21 rows not in Table~A.1, 18 are false as listed there and three are
+true; see Proposition~\ref{prop:v1}.)
+
+Jin, Yao and Zhou \cite{JYZ} proved 72 of the 447 patterns. Ten of these had been proved before: $1^1 2^{-2}3^{-3}$
+by Kane and Sharma \cite{KS}; $1^3 2^{-2}3^3$, $1^4 2^2 4^{-2}$ and $1^4 2^4 4^{-3}$ by Bringmann, Han, Heim and Kane
+\cite[Thms.~1.2, 1.4]{BHHKhol}; and $2^1 5^{-1}$, $1^{-1}2^2 5^{-1}$, $1^2 2^{-1}4^{-1}$, $1^3 3^{-2}$,
+$1^2 2^{-1}3^{-2}$, $1^4 2^{-2}4^{-1}$ by Huang, Huber, McLaughlin, Wang, Xu and Ye
+\cite[Thm.~1.1, Cor.~1.1, Thm.~1.2(1)--(5)]{HHMWXY}. Three of the remaining 375 rows had also been proved earlier:
+$1^4 2^4 3^{-2}$ is \cite[Thm.~1.3]{BHHKhol}, and $1^2 5^{-3}$ and $1^9 3^{-9}$ are \cite[Thm.~1.2(7), (8)]{HHMWXY}.
+We are not aware of proofs of any of the other 372 rows.
+
+\subsection{Results}
+\begin{theorem}\label{thm:main}
+Let a row of Table~A.1 of \cite{BHHK} have period $P$ and pattern $(s_0,\dots,s_{P-1})$. Then
+\[
+  \sgn a(n)=s_{n \bmod P}\qquad\text{for all } n\ge 0 .
+\]
+\end{theorem}
+
+For the 375 rows not covered by \cite{JYZ} the proof is given in this paper; they are listed in
+Table~\ref{tab:rows} in the appendix, together with the method used and the threshold beyond which the analytic
+argument applies. The same method also proves 69 of the 72 rows of \cite{JYZ}, and the remaining three are theorems
+of \cite{BHHKhol}; so our proof of Theorem~\ref{thm:main} does not depend on \cite{JYZ} (Remark~\ref{rem:jyz}).
+
+Two of the rows lead to closed formulas. We write $\chi_{-4}$, $\chi_{-3}$, $\chi_8$, $\chi_{12}$ for the Kronecker
+characters $(\frac{-4}{\cdot})$, $(\frac{-3}{\cdot})$, $(\frac{8}{\cdot})$, $(\frac{12}{\cdot})$, and for
+$\gcd(m,6)=1$ we put $T(m)=\sum_{e\mid m}\chi_{12}(e)/e$, which is positive (\S\ref{sec:holo1}).
+
+\begin{theorem}\label{thm:formulas}
+\begin{enumerate}
+\item[(a)] Let $\sum a(n)q^n=(q;q)_\infty^5(q^2;q^2)_\infty^2(q^3;q^3)_\infty^{-3}$. If $n\equiv 5\pmod 6$, then
+$a(n)=-(2+\chi_{-4}(n))\,n\,T(n)<0$. If $n\equiv 2\pmod 6$, write $n=2^{j+1}m'$ with $m'$ odd; then
+$a(n)=(2^{j+2}-\chi_{12}(m'))\,m'\,T(m')>0$.
+\item[(b)] Let $\sum a(n)q^n=(q;q)_\infty^2(q^2;q^2)_\infty(q^3;q^3)_\infty^{-2}(q^4;q^4)_\infty^{2}$ and
+$D=4n+1$. If $n\equiv 2\pmod 3$, then
+\[
+  a(n)=-\chi_8(D)\Bigl(\frac{r_3(D)}{24}+\frac{r_3(D/9)}{8}\Bigr),
+\]
+where $r_3(m)$ is the number of representations of $m$ as a sum of three squares, and $r_3(D/9)=0$ if $9\nmid D$.
+\end{enumerate}
+\end{theorem}
+
+Most of the work goes into a criterion that applies to any eta quotient, not only to the rows of the table. We state
+it informally here; the precise version is Theorem~\ref{thm:criterion}.
+
+\begin{theorem}[informal]\label{thm:informal}
+Let $F$ be any eta quotient and $n\equiv r'\pmod M$ a residue class. Order the terms of the circle-method expansion
+of $a(n)$ by their exponential growth rate. Suppose that every term that grows faster than some rate $R>0$ vanishes
+on the class, either by itself or in exact cancellation with the other terms of the same rate, and that the terms of
+rate exactly $R$ have a combined amplitude $\Lambda\ne0$. Then $\sgn a(n)=\sgn\Lambda$ for all $n$ in the class with
+$n+\alpha\ge N_0$, where $N_0$ is explicit. In particular, if this holds on every class of a partition of the
+integers into residue classes, then $\sgn a(n)$ is eventually periodic, and whether it is purely periodic is decided
+by a finite computation.
+\end{theorem}
+
+The hypotheses of the criterion are decided exactly and the threshold is computed rigorously, by the algorithm of
+\S\ref{sec:cert}. Classes on which $a(n)$ vanishes identically, or grows only polynomially, are not covered by the
+criterion and are treated in \S\ref{sec:zero} and \S\ref{sec:holo}.
+
+\subsection{Method}
+Write $N=n+\alpha$. On each residue class $n\equiv r\pmod P$ the coefficients either vanish identically, or grow
+polynomially, or grow like $\exp(4\pi R\sqrt N)$ for some rate $R>0$. The three cases are treated separately.
+
+\emph{Exponential growth (\S\S\ref{sec:cusp}--\ref{sec:cert}).} This covers every class that does not vanish
+identically in 372 of the 375 rows (with \S\ref{sec:zero} for the vanishing classes of 50 of them, these 372 rows
+are complete), and the exponentially growing classes of two more. We use the circle method in a finite form: a Farey
+dissection of order $Q\asymp\sqrt N$, the transformation law of $\eta$ at every cusp, Hankel's loop integral for the
+Bessel function, and explicit bounds for everything that is discarded (Theorem~\ref{thm:dissection}). For one
+quotient of weight $2$ this was done in \cite[\S5]{BHHK}; we carry it out for every weight, including negative
+weight, where the Bessel order $w-1$ is negative. On each residue class the dominant contribution is a combination
+of Kloosterman-type sums attached to the cusps of the fastest rate. In many rows the fastest terms cancel exactly on
+some residue classes, and this is what makes the sign pattern periodic with a period larger than one. We decide such
+cancellations exactly, in cyclotomic fields, refining the residue classes where necessary until a nonvanishing main
+term is found (\S\ref{sec:cert}). The resulting inequalities are evaluated in ball arithmetic, and below the
+threshold the signs are checked directly from the exact coefficients.
+
+\emph{Vanishing classes (\S\ref{sec:zero}).} If $s_r=0$, the series $G_r=\sum_{n\equiv r}a(n)q^{n+\alpha}$ is a
+modular form on an explicit congruence subgroup. We show that it has no poles at any cusp, by an exact test of the
+principal parts, and then that it vanishes, by a valence-formula argument and a finite coefficient check.
+
+\emph{Polynomial growth (\S\ref{sec:holo}).} For $1^5 2^2 3^{-3}$ and $1^2 2^1 3^{-2} 4^2$ the classes
+$n\equiv 2\pmod 3$ are holomorphic modular forms that we identify exactly (Theorem~\ref{thm:formulas}). For
+$1^4 2^4 3^{-2}$, which is holomorphic at all cusps, we decompose $F(q^4)q$ into Hecke eigencomponents in
+$M_3(\Gamma_0(144),\chi_{-4})$ and bound the cusp part with Deligne's theorem.
+
+\subsection{Related work}
+Asymptotic formulas for the coefficients of general eta quotients go back to Zuckerman's exact formula for weight
+$w\le0$ \cite{Zuckerman}. Sussman \cite{Sussman} gave Rademacher-type series for negative weight, and
+Barquero-Sanchez, De Rasis, Sirolli and Villegas-Morales \cite{BDSV} gave explicit bounds for their tails, also in
+negative weight. For weight $w\ge0$, Chern \cite{Chern} proved an asymptotic formula with a finite Bessel sum and an
+error term $O(\cdot)$ whose constant depends on the exponents, under a condition on the cusps; he remarks that an
+explicit error bound would be needed to determine signs. None of these works treats the cancellation of the leading
+terms, which is the main source of periodic sign patterns: \cite[Prop.~3.1]{Sussman} assumes that the leading
+combination of Kloosterman-type sums does not vanish.
+
+Sign patterns have been proved by the circle method with explicit constants for individual quotients: by Bringmann,
+Han, Heim and Kane for their three theorems \cite[\S\S3--5]{BHHK}, the third by a finite Farey dissection in weight~2;
+by Kane and Sharma \cite{KS} for $1^1 2^{-2}3^{-3}$; and, for products of weight $0$, by Wang \cite{Wang}, He and
+Li \cite{HeLi} and Padhi \cite{Padhi}. Padhi uses exact cyclotomic zero tests and ball arithmetic, as we do, for four
+specific products. Banerjee, Bringmann, Heim and Kane \cite{BBHK} determine eventual sign patterns of two families of
+theta quotients through their dominant cusps; according to their abstract, the results were formalized and verified
+in Lean. See also Kim \cite{Kim}. Jin, Yao and Zhou \cite{JYZ} proved their
+72 rows by $q$-series dissections and coefficientwise positivity, without the circle method and without computer
+verification. The proofs of \cite{HHMWXY} and \cite{BHHKhol} rest on explicit identities and on modular forms.
+
+What is new here, to our knowledge, is the combination of: a finite dissection with numerical error bounds for eta
+quotients of every weight; an exact treatment of cancellation among the dominant terms, including cancellation that
+occurs only between several terms of the same rate; and thresholds small enough (at most $6626$ for the rows of the
+table) that a direct computation finishes the proof.
+
+\subsection{Computer assistance and the status of each claim}\label{sec:status}
+The proofs are computer-assisted in four places:
+\begin{enumerate}
+\item[(i)] exact computation of finitely many coefficients ($n\le 10^4$ for every row, $n\le 250000$ for one row);
+\item[(ii)] exact decisions in cyclotomic fields: vanishing of Kloosterman-type sums and of their combinations, of
+principal parts at cusps, and of multiplier characters on generators;
+\item[(iii)] inequalities between explicit real constants, evaluated in ball arithmetic with rigorous error bounds
+\cite{Arb};
+\item[(iv)] exact linear algebra over $\Q$ and $\Q(\sqrt{-3})$ with Hecke operators (\S\ref{sec:row144}).
+\end{enumerate}
+No floating-point computation enters a proof. Every statement that depends on a computation refers to a numbered
+\emph{Computation}, which says what is computed, by which program, and where its output is recorded; Table~\ref{tab:comp}
+in \S\ref{sec:computations} collects them. All other statements are proved in the text or cited. Sections
+\ref{sec:cusp}--\ref{sec:computations} contain no conjectural statements; heuristic remarks and open questions are
+confined to \S\ref{sec:remarks}. The programs, their outputs and a driver that reruns everything are available in a
+public GitHub repository, archived on Zenodo [TODO: repository URL and Zenodo DOI, once created].
+
+\paragraph{Use of an AI system.} The proofs, the programs and the text of this paper were developed with
+substantial assistance from Claude, an AI system made by Anthropic, used through the Claude Code software. This
+includes the method of \S\S\ref{sec:circle}--\ref{sec:cert}, the treatment of the vanishing residue
+classes and of the rows of \S\ref{sec:holo}, all programs, and the drafting of the text. The proofs and computations
+were checked by several separate reviews, each done by a new instance of the same system without access to the
+earlier conclusions, among them a referee-style reading of the complete paper; their findings and the corrections
+made are recorded with the programs. The author directed the project and is responsible for the content of the
+paper.
+% TODO (author): once a human expert has read Secs. 3-5 and 7.3, say so here.

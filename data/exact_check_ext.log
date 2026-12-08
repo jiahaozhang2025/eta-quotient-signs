@@ -1,0 +1,6 @@
+1^3 2^2 3^-6 4^-9 5^-5 +--+--++--++: exact signs for 0 <= n <= 32768: 0 violations []
+  |a(32768)| has 263 digits
+  mod 1048573: all 32769 coefficients cross-checked by the log-derivative recurrence, 0 mismatches
+  mod 1048571: all 32769 coefficients cross-checked by the log-derivative recurrence, 0 mismatches
+  mod 1048559: all 32769 coefficients cross-checked by the log-derivative recurrence, 0 mismatches
+  => exact check OK

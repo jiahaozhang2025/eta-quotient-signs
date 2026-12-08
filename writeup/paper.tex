@@ -1,0 +1,91 @@
+% DRAFT -- not for circulation.  See writeup/NOTES.md for what must be decided before sharing.
+% Build: python -X utf8 make_tables.py; then pdflatex -interaction=nonstopmode --disable-installer paper.tex (twice).
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{longtable,array}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{computation}[theorem]{Computation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\SL}{\mathrm{SL}_2(\Z)}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\kreq}{k_{\mathrm{req}}}
+\newcommand{\scriptus}{\textunderscore\allowbreak}
+\newcommand{\script}[1]{{\ttfamily\let\_\scriptus #1}}
+\emergencystretch=3em
+
+\title{Periodic sign patterns of eta quotients:\\ the remaining conjectures of Bringmann, Han, Heim and Kane}
+\author{[Sole author: name and affiliation to be added]}
+\date{Draft of \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Bringmann, Han, Heim and Kane listed 447 eta quotients $\prod_{d\le 5}(q^d;q^d)_\infty^{e_d}$ whose Fourier
+coefficients appear to have purely periodic signs (Table~A.1 of their paper in the International Journal of Number
+Theory). Jin, Yao and Zhou proved 72 of these patterns, and three further ones follow from earlier theorems. We prove
+all of the remaining 372 patterns, give new proofs of the three, and give independent proofs of 69 of the 72.
+The main tool is a sign criterion for the coefficients of an arbitrary eta quotient on a residue class, with an
+explicit threshold. It comes from a finite Farey dissection with completely explicit error terms, valid in every
+weight, positive, zero or negative. The dominant term of each residue class is selected by exact arithmetic in
+cyclotomic fields, which also decides when the fastest-growing terms cancel, and all inequalities are certified in
+ball arithmetic. Residue classes on which the coefficients vanish identically are handled by a modular-forms argument
+with a valence bound. Three rows have residue classes of polynomial growth. For two of them we prove identities with
+Eisenstein series and with $\theta^3$, which give closed formulas for the coefficients. The third is settled by a
+Hecke decomposition together with Deligne's bound.
+\end{abstract}
+
+\tableofcontents
+
+\input{sec/s1_intro.tex}
+\input{sec/s2_cusps.tex}
+\input{sec/s3_dissection.tex}
+\input{sec/s4_bessel.tex}
+\input{sec/s5_certificate.tex}
+\input{sec/s6_zero.tex}
+\input{sec/s7_holo.tex}
+\input{sec/s8_computations.tex}
+\input{sec/s9_remarks.tex}
+
+\section*{Acknowledgments}
+The author used the AI system Claude (Anthropic) throughout this work; \S\ref{sec:status} describes the extent of
+its use.
+% TODO (author): add any other acknowledgments (people, funding). Once a journal is chosen, match the wording of
+% this section and of the AI paragraph in Sec. 1.4 to its policy.
+
+\input{sec/bibliography.tex}
+
+\appendix
+\section{The rows}\label{sec:table}
+\setcounter{table}{0}
+\renewcommand{\thetable}{\Alph{table}}
+\small
+\input{rows_table.tex}
+\input{jyz_table.tex}
+
+\end{document}

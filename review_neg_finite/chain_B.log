@@ -1,0 +1,7 @@
+1^4 2^3 3^-4 4^-4            +--+--+--++-   w=-1/2   tested=2985 certified-points=2632 max E/T=9.846e-01 at (n,M,r2,x)=(3000, 12, 0, 128.23895014119205) violations=0
+1^1 2^-5 3^-6 4^-3 5^5       +-+++-         w=-4     tested=2993 certified-points=2792 max E/T=9.414e-01 at (n,M,r2,x)=(3000, 6, 0, 253.2586711718684) violations=0
+1^1 3^-3 5^-2                +--+-0+-0+-0+-0 w=-2     tested=2192 certified-points=2123 max E/T=9.517e-01 at (n,M,r2,x)=(3000, 15, 0, 135.71534818624224) violations=0
+1^6 2^-7 3^-10 4^-1          +-+-++         w=-6     tested=2990 certified-points=2893 max E/T=8.942e-01 at (n,M,r2,x)=(3000, 6, 0, 246.631419963289) violations=0
+1^3 2^-4 3^-2 5^-10          +-+-+--+++     w=-13/2  tested=2981 certified-points=2540 max E/T=3.460e-01 at (n,M,r2,x)=(2999, 10, 9, 197.91142563834595) violations=0
+1^2 2^-3 5^-10               +-+-+0-0-+     w=-11/2  tested=2379 certified-points=2177 max E/T=3.161e-01 at (n,M,r2,x)=(2996, 10, 6, 197.48976984138918) violations=0
+total violations: 0

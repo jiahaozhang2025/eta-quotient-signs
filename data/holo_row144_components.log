@@ -1,0 +1,32 @@
+row 1^4 2^4 3^-2: g = eta(4t)^4 eta(8t)^4/eta(12t)^2 = sum_D b(D) q^D, D = 4n+1; V = span T_m g, m in [1, 5, 7, 11, 13, 17, 19, 23, 25, 29]
+w = sqrt(-3).  Components g_j: eigenvalues, u_j(b) = g_j(3^b), 3-power candidates
+[Eisenstein] T5=(26 + 0*sqrt(-3)) T7=(48 + 0*sqrt(-3)) T11=(120 + 0*sqrt(-3)) T13=(170 + 0*sqrt(-3))
+    u(0..4) = (1/56 + 0*sqrt(-3)), (-2/7 + 0*sqrt(-3)), (-25/7 + 0*sqrt(-3)), (-218/7 + 0*sqrt(-3)), (-1969/7 + 0*sqrt(-3))
+[Eisenstein] T5=(-26 + 0*sqrt(-3)) T7=(-48 + 0*sqrt(-3)) T11=(120 + 0*sqrt(-3)) T13=(170 + 0*sqrt(-3))
+    u(0..4) = (3/56 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3))
+[cusp] T5=(8 + 0*sqrt(-3)) T7=(0 + 0*sqrt(-3)) T11=(0 + 0*sqrt(-3)) T13=(-10 + 0*sqrt(-3))
+    u(0..4) = (-3/16 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3))
+    u(2) = 0; u(1..8) all zero: True
+[cusp] T5=(-8 + 0*sqrt(-3)) T7=(0 + 0*sqrt(-3)) T11=(0 + 0*sqrt(-3)) T13=(-10 + 0*sqrt(-3))
+    u(0..4) = (3/16 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3))
+    u(2) = 0; u(1..8) all zero: True
+[Eisenstein] T5=(26 + 0*sqrt(-3)) T7=(-48 + 0*sqrt(-3)) T11=(-120 + 0*sqrt(-3)) T13=(170 + 0*sqrt(-3))
+    u(0..4) = (1/56 + 0*sqrt(-3)), (2/7 + 0*sqrt(-3)), (-25/7 + 0*sqrt(-3)), (218/7 + 0*sqrt(-3)), (-1969/7 + 0*sqrt(-3))
+[Eisenstein] T5=(-26 + 0*sqrt(-3)) T7=(48 + 0*sqrt(-3)) T11=(-120 + 0*sqrt(-3)) T13=(170 + 0*sqrt(-3))
+    u(0..4) = (3/56 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3))
+[cusp] T5=(2 + 0*sqrt(-3)) T7=(0 + 4*sqrt(-3)) T11=(0 + 4*sqrt(-3)) T13=(2 + 0*sqrt(-3))
+    u(0..4) = (9/28 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3))
+    u(2) = 0; u(1..8) all zero: True
+[cusp] T5=(2 + 0*sqrt(-3)) T7=(0 + -4*sqrt(-3)) T11=(0 + -4*sqrt(-3)) T13=(2 + 0*sqrt(-3))
+    u(0..4) = (9/28 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3)), (0 + 0*sqrt(-3))
+    u(2) = 0; u(1..8) all zero: True
+[cusp] T5=(-2 + 0*sqrt(-3)) T7=(0 + 4*sqrt(-3)) T11=(0 + -4*sqrt(-3)) T13=(2 + 0*sqrt(-3))
+    u(0..4) = (3/28 + 0*sqrt(-3)), (0 + 6/7*sqrt(-3)), (18/7 + 0*sqrt(-3)), (0 + -18/7*sqrt(-3)), (-54/7 + 0*sqrt(-3))
+    case A: a = (0 + -4*sqrt(-3)), |a| = [6.92820 +/- 3.24e-6], fits u(1..8): True
+    case B: a = (0 + -1*sqrt(-3)), |a| = [1.73205 +/- 8.08e-7], fits u(1..8): True
+[cusp] T5=(-2 + 0*sqrt(-3)) T7=(0 + -4*sqrt(-3)) T11=(0 + 4*sqrt(-3)) T13=(2 + 0*sqrt(-3))
+    u(0..4) = (3/28 + 0*sqrt(-3)), (0 + -6/7*sqrt(-3)), (18/7 + 0*sqrt(-3)), (0 + 18/7*sqrt(-3)), (-54/7 + 0*sqrt(-3))
+    case A: a = (0 + 4*sqrt(-3)), |a| = [6.92820 +/- 3.24e-6], fits u(1..8): True
+    case B: a = (0 + 1*sqrt(-3)), |a| = [1.73205 +/- 8.08e-7], fits u(1..8): True
+sum_j u_j(0) = (1 + 0*sqrt(-3)) (must equal b(1) = a(0) = 1)
+done (197s)

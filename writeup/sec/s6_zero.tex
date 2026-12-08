@@ -1,0 +1,207 @@
+\section{Residue classes that vanish identically}\label{sec:zero}
+Fifty of the 375 rows of Table~\ref{tab:rows}, and 29 rows of \cite{JYZ}, have zeros in their pattern. Let
+$G(\tau)=\prod_d\eta(d\tau)^{e_d}=q^\alpha F(q)$ ($q=e^{2\pi i\tau}$), and for a period $P$ and a residue $r$ let
+\begin{equation}\label{eq:Gr}
+  G_r(\tau)=\sum_{n\equiv r\ (P)}a(n)q^{n+\alpha}=\frac1P\sum_{j=0}^{P-1}e^{-2\pi ij(r+\alpha)/P}\,G(\tau+j/P).
+\end{equation}
+We show $G_r\equiv0$ whenever $s_r=0$. Throughout this section
+\[
+  \Gamma'=\Gamma_0(M)\cap\Gamma_1(Q'),\qquad \lcm(L,P^2)\mid M,\quad P\mid Q'\mid M,\quad Q'\ge3,
+\]
+so that $-I\notin\Gamma'$ and $T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)\in\Gamma'$. Let
+$\kappa=[\SL:\Gamma']$.
+
+\subsection{Modularity}
+For $\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Gamma_0(L)$ with $c>0$, the transformation law of
+$\eta$ \cite[Thm.~3.4]{Apostol}, applied to $\eta(\delta\gamma\tau)=\eta(\gamma^{(\delta)}\delta\tau)$ with
+$\gamma^{(\delta)}=\left(\begin{smallmatrix}a&\delta b\\c/\delta&d\end{smallmatrix}\right)$, gives
+\begin{equation}\label{eq:etamult}
+  G(\gamma\tau)=v(\gamma)\bigl(-i(c\tau+d)\bigr)^{w}G(\tau),\qquad
+  v(\gamma)=\exp\Bigl(\pi i\sum_\delta e_\delta\Bigl[\frac{(a+d)\delta}{12c}-s(d,c/\delta)\Bigr]\Bigr),
+\end{equation}
+where $(-i(c\tau+d))^w$ means $\bigl((-i(c\tau+d))^{1/2}\bigr)^{2w}$ with the principal square root.
+
+\begin{lemma}\label{lem:translates}
+For $\gamma\in\Gamma'$ and $0\le j<P$ put $\gamma_j=T^{j/P}\gamma T^{-j/P}$. Then $\gamma_j\in\Gamma_0(M)$ and
+$G(\gamma\tau+j/P)=G(\gamma_j(\tau+j/P))$. The function $\chi_j(\gamma)$ defined by
+$G(\gamma\tau+j/P)=\chi_j(\gamma)\,\frac{G(\gamma\tau)}{G(\tau)}\,G(\tau+j/P)$ is a character of $\Gamma'$, and for $c>0$
+\[
+  \chi_j(\gamma)=\exp\Bigl(\pi i\sum_\delta e_\delta\bigl[s(d,c/\delta)-s(d-jc/P,\,c/\delta)\bigr]\Bigr),
+\]
+while $\chi_j(\gamma)=1$ if $c=0$. If $\chi_j=1$ on $\Gamma'$ for all $j$, then $G_r(\gamma\tau)=\frac{G(\gamma\tau)}{G(\tau)}G_r(\tau)$
+for $\gamma\in\Gamma'$, that is, $G_r$ transforms like $G$.
+\end{lemma}
+
+\begin{proof}
+A direct computation gives
+$\gamma_j=\left(\begin{smallmatrix}a+cj/P&\ b+(d-a)j/P-cj^2/P^2\\ c&d-cj/P\end{smallmatrix}\right)$. Its entries are
+integers because $P^2\mid M\mid c$ and $a\equiv d\equiv1\pmod{Q'}$ with $P\mid Q'$; and $M\mid c$. Clearly
+$\gamma_j(\tau+j/P)=\gamma\tau+j/P$. The two matrices have the same trace and lower-left entry, and
+$c(\tau+j/P)+(d-cj/P)=c\tau+d$; so \eqref{eq:etamult} for $\gamma_j$ at $\tau+j/P$ and for $\gamma$ at $\tau$ have the same
+automorphy factor, and the ratio of the multipliers is the stated $\chi_j(\gamma)$ (using $s(-x,y)=-s(x,y)$). For $c<0$
+replace $\gamma$ by $-\gamma$, which acts in the same way. The function $H_j(\tau)=G(\tau+j/P)/G(\tau)$ is holomorphic
+and nonzero on the upper half-plane and satisfies $H_j(\gamma\tau)=\chi_j(\gamma)H_j(\tau)$; hence $\chi_j$ is a
+homomorphism. If $c=0$ then $\gamma=T^b$ (as $-I\notin\Gamma'$), $\gamma_j=\gamma$ and $\chi_j(\gamma)=1$. The last
+statement follows from \eqref{eq:Gr}.
+\end{proof}
+
+\begin{lemma}\label{lem:schreier}
+The right cosets of $\Gamma'$ in $\SL$ correspond to the bottom rows $(c,d)\bmod M$ with $\gcd(c,d,M)=1$, modulo
+multiplication by the group $U=\{u\in(\Z/M\Z)^\times:u\equiv1\ (\mathrm{mod}\ Q')\}$; their number is
+$\kappa=M\prod_{p\mid M}(1+p^{-1})\,\varphi(Q')$. If $g_x$ is a representative of each coset $x$, with $g_{\Gamma'}=I$,
+then the elements $g_x\sigma g_{x\sigma}^{-1}$ ($x$ a coset, $\sigma\in\{S,T\}$,
+$S=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$) generate $\Gamma'$. The cusps of $\Gamma'$ correspond to
+the orbits of the cosets under right multiplication by $T$ and $-I$; the coset of $g$ corresponds to the cusp $g\infty$.
+\end{lemma}
+
+\begin{proof}
+An element of $\Gamma_0(M)$ with lower-right entry $u$ multiplies bottom rows by $u$ modulo $M$; this gives the
+description of the cosets, and the index formula is $[\SL:\Gamma_0(M)]\cdot[\Gamma_0(M):\Gamma']$ with
+$[\Gamma_0(M):\Gamma']=|(\Z/M)^\times/U|=\varphi(Q')$. The generators are Schreier's, since $S$ and $T$ generate
+$\SL$. Cusps are $\Gamma'$-orbits on $\mathbb P^1(\Q)=\SL\cdot\infty$, and the stabilizer of $\infty$ in $\SL$ is
+$\pm\langle T\rangle$.
+\end{proof}
+
+\subsection{Principal parts at the cusps}
+\begin{lemma}\label{lem:vertical}
+Let $f$ be holomorphic on the upper half-plane, $k\in\frac12\Z$, and $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\SL$
+with $c\ge1$, and let $(c\tau'+d)^{k}=((c\tau'+d)^{1/2})^{2k}$ as in Lemma~\ref{lem:valence}. Suppose that
+$(c\tau'+d)^{-k}f(g\tau')=\sum_{\lambda'}b_{\lambda'}e^{2\pi i\lambda'\tau'}$ for
+$\Im\tau'$ large, where $\lambda'$ runs over a set of the form $\lambda_0+\frac1h\Z_{\ge0}$ and the series converges
+absolutely. Suppose also that, as $z'\to0^+$ through real values,
+\begin{equation}\label{eq:vertical}
+  f\Bigl(\frac ac+\frac{iz'}c\Bigr)=z'^{-k}\Bigl[\sum_{\lambda\in\Lambda_+}C_\lambda e^{2\pi\lambda/z'}+O(1)\Bigr]
+\end{equation}
+for a finite set $\Lambda_+$ of positive reals. Then $b_{\lambda'}=0$ for all $\lambda'<0$ if and only if
+$C_\lambda=0$ for all $\lambda\in\Lambda_+$.
+\end{lemma}
+
+\begin{proof}
+For $\tau=a/c+iz'/c$ we have $g^{-1}\tau=-d/c+i/(cz')=:\tau'$ and $c\tau'+d=i/z'$. Hence
+$f(\tau)=\epsilon z'^{-k}\sum_{\lambda'}b_{\lambda'}e^{-2\pi i\lambda'd/c}e^{-2\pi\lambda'/(cz')}$, where
+$\epsilon=e^{\pi ik/2}$ is the value of $(i/z')^kz'^k$ for the chosen branch. The terms with $\lambda'\ge0$
+are bounded as $z'\to0^+$. Comparing with \eqref{eq:vertical}, the function
+$y\mapsto\sum_{\lambda'<0}\epsilon b_{\lambda'}e^{-2\pi i\lambda'd/c}e^{2\pi|\lambda'|y/c}-\sum_{\lambda}C_\lambda e^{2\pi\lambda y}$
+(finite sums) is bounded as $y\to\infty$. Since exponentials with distinct positive rates are linearly independent
+modulo bounded functions, $C_\lambda=\epsilon b_{-c\lambda}e^{2\pi i\lambda d}$ for each $\lambda>0$ (with $b=0$ for exponents
+not in the support). Both directions follow.
+\end{proof}
+
+For a cusp $a/c$ of $\Gamma'$ with $c\ge1$ and $0\le j<P$, write $a/c+j/P=m_j+h_j/k_j$ with $m_j\in\Z$,
+$\gcd(h_j,k_j)=1$, $k_j\ge1$. Then $a/c+j/P+iz'/c=m_j+(h_j+iz_j)/k_j$ with $z_j=k_jz'/c$, and
+$G(\tau+1)=e^{2\pi i\alpha}G(\tau)$. Proposition~\ref{prop:cusp} (multiplied by $q^\alpha$) therefore gives
+\eqref{eq:vertical} for $f=G_r$, $k=w$, with $O(1)$ collecting the non-principal terms, and
+\begin{equation}\label{eq:Clambda}
+  C_\lambda=\frac{e^{2\pi i\alpha a/c}}{P}\sum_{\substack{(j,t):\ \mu_t(k_j)c/k_j^2=\lambda}}
+  e^{-2\pi ijr/P}\,\psi_{h_j,k_j}\Bigl(\frac{k_j}c\Bigr)^{-w}c_t\,e^{2\pi i\Theta_t(h_j,k_j)} .
+\end{equation}
+Each $C_\lambda$ is $e^{2\pi i\alpha a/c}$ times a finite sum of terms (rational)$\cdot\sqrt{\text{rational}}\cdot$(root of
+unity), so whether it vanishes is decided exactly as in Lemma~\ref{lem:cyclo}.
+
+The other hypothesis of Lemma~\ref{lem:vertical} also holds for $f=G_r$ and $k=w$. For $\tau=g\tau'$ we have
+$\tau=a/c+iz'/c$ with $z'=i/(c\tau'+d)$, and $\Re z'=c\Im\tau'/|c\tau'+d|^2>0$. So Proposition~\ref{prop:cusp}, which
+holds for complex $z$ with $\Re z>0$, applies to each translate $G(\tau+j/P)$ at $m_j+h_j/k_j$ with $z=z_j=k_jz'/c$;
+after multiplication by $q^\alpha$ the factor $e^{2\pi\alpha z_j/k_j}$ cancels. For our branches $z_j^{-w}$ is a
+constant multiple of $(c\tau'+d)^w$, and $\exp(2\pi\mu/(k_jz_j))=\exp(-2\pi i\mu c(c\tau'+d)/k_j^2)$. So
+$(c\tau'+d)^{-w}G_r(g\tau')$ is an absolutely convergent series in the powers $e^{-2\pi i\mu_t(k_j)c^2\tau'/k_j^2}$, whose
+exponents lie in a set of the form required in Lemma~\ref{lem:vertical}.
+
+\subsection{Vanishing}
+\begin{lemma}[valence bound]\label{lem:valence}
+Let $\Gamma'\subseteq\SL$ have finite index $\kappa$ and contain $T$, and let $f\not\equiv0$ be holomorphic on the
+upper half-plane, with $f(\gamma\tau)=v(\gamma)(c\tau+d)^kf(\tau)$ for $\gamma\in\Gamma'$, where $k\in\frac12\Z$,
+$(c\tau+d)^k=((c\tau+d)^{1/2})^{2k}$ with the principal square root, and $v$ takes values in the $m$-th roots of unity
+for some $m$. Suppose that $f$ is holomorphic at every cusp, i.e.\ the
+expansions $(c\tau+d)^{-k}f(g\tau)$, $g\in\SL$, have no terms with negative exponent. Then
+$\ord_\infty f\le\max(0,k\kappa/12)$, where $\ord_\infty f$ is the least exponent in the $q$-expansion of $f$.
+\end{lemma}
+
+\begin{proof}
+Let $h=f^{2m}$. Then $h(\gamma\tau)=(c\tau+d)^{2mk}h(\tau)$ for $\gamma\in\Gamma'$, with $2mk\in\Z$ (because $4mk$ is an even
+integer, $((c\tau+d)^{1/2})^{4mk}=(c\tau+d)^{2mk}$), and $h$ is holomorphic at every cusp. For coset representatives $g_1,\dots,g_\kappa$ of $\Gamma'\backslash\SL$ the product
+$\Phi=\prod_{i}h|_{2mk}g_i$ does not depend on the choice of representatives and is invariant under $\SL$; so it is a
+modular form of level one and weight $2mk\kappa$, holomorphic at $\infty$, and $\Phi\not\equiv0$. Each factor has
+nonnegative order at $\infty$, and the factor of the trivial coset is $h$; so
+$\ord_\infty\Phi\ge2m\,\ord_\infty f$. By the valence formula for $\SL$ \cite[Ch.~VII, Thm.~3]{Serre}, a nonzero
+modular form of weight $K\ge0$ has $\ord_\infty\le K/12$, and there are none of weight $K<0$. Hence
+$2m\,\ord_\infty f\le\max(0,2mk\kappa/12)$.
+\end{proof}
+
+This is Sturm's argument \cite{Sturm}. For the groups $\Gamma'=\Gamma_0(M)\cap\Gamma_1(Q')$ used below, $Q'\ge3$, so
+$-I\notin\Gamma'$ and $\kappa$ is twice the index of the image of $\Gamma'$ in $\mathrm{PSL}_2(\Z)$. The bound
+$k\kappa/12$ is therefore twice the usual Sturm bound; this only means that more coefficients are checked. In the form used below: if $f$ is as in the lemma and its $q$-expansion
+coefficients vanish for all exponents $\le\max(0,k\kappa/12)$, then $f\equiv0$.
+
+\begin{computation}[vanishing classes]\label{comp:zero}
+\emph{Input:} the 79 rows of Table~A.1 whose pattern contains a $0$ (50 rows of Table~\ref{tab:rows} and 29 of
+\cite{JYZ}). \emph{Program:} \script{scripts/zero\_proof.py}, driven by \script{scripts/batch\_zero.py}.
+\emph{What is computed}, for each row:
+\begin{enumerate}
+\item the first group $\Gamma'=\Gamma_0(M)\cap\Gamma_1(Q')$ in a fixed list ($M=\lcm(L,P^2)\,t$, $Q'=Pu$ with
+$t,u\in\{1,2,3,4,6,8,12,24\}$, $Q'\mid M$, $Q'\ge3$, ordered by index) for which the following holds: the cosets are
+enumerated as in Lemma~\ref{lem:schreier} (it is checked that their number is $\kappa$ and that every Schreier
+generator lies in $\Gamma'$), and $\chi_j=1$ on every Schreier generator for $1\le j<P$, by exact Dedekind sums;
+\item for each $r$ with $s_r=0$ and each cusp class of $\Gamma'$ other than $\infty$, with a representative $a/c$
+($c\ge1$): every $C_\lambda$ of \eqref{eq:Clambda} is $0$, decided exactly;
+\item $a(n)=0$ for all $n\equiv r\pmod P$ with $n+\alpha\le\max(0,w\kappa/12)$, from the exact coefficients.
+\end{enumerate}
+\emph{Result:} all steps succeed for all 79 rows. The groups are listed in Table~\ref{tab:groups}; the largest bound
+$\max(0,w\kappa/12)$ is $60$ for the rows of Table~\ref{tab:rows} and $384$ for those of \cite{JYZ}.
+\emph{Output:} \script{data/zero\_proofs.csv} and \script{data/zero\_proofs.log}.
+\end{computation}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrrl}
+\hline
+$M$ & $Q'$ & index $\kappa$ & cusps & rows (Table~\ref{tab:rows}) & rows (\cite{JYZ}) & largest $w\kappa/12$\\
+\hline
+9 & 3 & 24 & 4 & 0 & 1 & 1\\
+16 & 4 & 48 & 6 & 0 & 2 & 2\\
+18 & 3 & 72 & 8 & 0 & 2 & 6\\
+25 & 5 & 120 & 12 & 1 & 0 & 10\\
+36 & 3 & 144 & 12 & 0 & 2 & 0\\
+36 & 6 & 144 & 12 & 18 & 4 & 18\\
+48 & 4 & 192 & 12 & 0 & 2 & 8\\
+80 & 4 & 288 & 12 & 0 & 1 & 0\\
+50 & 5 & 360 & 24 & 0 & 3 & 0\\
+64 & 8 & 384 & 24 & 0 & 6 & 64\\
+81 & 9 & 648 & 36 & 1 & 0 & 0\\
+100 & 5 & 720 & 36 & 0 & 1 & 0\\
+100 & 10 & 720 & 36 & 11 & 0 & 60\\
+128 & 8 & 768 & 32 & 0 & 4 & 96\\
+180 & 6 & 864 & 24 & 4 & 0 & 0\\
+144 & 12 & 1152 & 48 & 7 & 0 & 48\\
+288 & 12 & 2304 & 64 & 2 & 0 & 0\\
+225 & 15 & 2880 & 96 & 1 & 0 & 0\\
+300 & 10 & 2880 & 72 & 1 & 0 & 0\\
+450 & 15 & 8640 & 192 & 1 & 0 & 0\\
+576 & 24 & 9216 & 192 & 2 & 1 & 384\\
+2880 & 24 & 55296 & 384 & 1 & 0 & 0\\
+\hline
+\end{tabular}
+\caption{The groups $\Gamma_0(M)\cap\Gamma_1(Q')$ of Computation~\ref{comp:zero}. The last column is the largest
+coefficient bound $\max(0,w\kappa/12)$ over the rows using the group (it is $0$ when all of them have $w\le0$).}
+\label{tab:groups}
+\end{table}
+
+\begin{proposition}\label{prop:zero}
+Consider a row of Table~A.1 with its pattern, or one of the three rows of Proposition~\ref{prop:v1}(b) with the
+pattern listed there. For every $r$ with $s_r=0$, $G_r\equiv0$; that is, $a(n)=0$ for all $n\equiv r\pmod P$.
+\end{proposition}
+
+\begin{proof}
+Fix a row and $r$, and take $\Gamma'$ from Computation~\ref{comp:zero}. For the rows of Proposition~\ref{prop:v1}(b),
+take it from Computation~\ref{comp:v1}(a), which runs the same program. Fix the branch
+$(c\tau+d)^w=((c\tau+d)^{1/2})^{2w}$ with the principal square root. Since $\Delta(d\tau)=\eta(d\tau)^{24}$ is a modular
+form of weight $12$ for $\Gamma_0(d)$, the function $G^{24}=\prod_d\Delta(d\tau)^{e_d}$ satisfies
+$G^{24}(\gamma\tau)=(c\tau+d)^{24w}G^{24}(\tau)$ for $\gamma\in\Gamma_0(L)$. Hence
+$v'(\gamma)=G(\gamma\tau)/((c\tau+d)^wG(\tau))$ is a holomorphic function of $\tau$ whose $24$-th power is $1$; so it is
+a constant $24$-th root of unity. By step~1 the characters $\chi_j$ are trivial on the generators, hence on $\Gamma'$,
+and Lemma~\ref{lem:translates} gives $G_r(\gamma\tau)=v'(\gamma)(c\tau+d)^wG_r(\tau)$ for all $\gamma\in\Gamma'$. By
+Lemma~\ref{lem:vertical} and step~2, $G_r$ is holomorphic at every cusp other than $\infty$ (holomorphy at one cusp
+of a class implies it at the others, because $G_r|\gamma$ is a constant multiple of $G_r$ for $\gamma\in\Gamma'$). By
+step~3 the exponents $n+\alpha\le\max(0,w\kappa/12)$, in particular the negative ones, do not occur in $G_r$; so $G_r$
+is holomorphic at $\infty$, and if $G_r\not\equiv0$ then $\ord_\infty G_r>\max(0,w\kappa/12)$. This contradicts
+Lemma~\ref{lem:valence} with $k=w$ and $m=24$.
+\end{proof}

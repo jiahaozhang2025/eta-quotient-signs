@@ -1,0 +1,11 @@
+A. G on Gamma0(864) cap Gamma1(6): 1825 generators with c != 0; multiplier != chi_12(d) on 0
+   (generators with chi_12(d) = -1: 942)
+B. translates of G (P = 6): chi_j != 1 on 0 (generator, j) pairs
+   Gamma0(576) cap Gamma1(24): 5164 generators (5160 with c != 0)
+B. translates of g (P = 24): chi_j != 1 on 0 (generator, j) pairs
+B. translates of Theta (P = 24): chi_j != 1 on 0 (generator, j) pairs
+B. translates of Theta9 (P = 24): chi_j != 1 on 0 (generator, j) pairs
+C. Theta/g multiplier != 1 on 0 generators
+C. Theta9/g multiplier != 1 on 0 generators
+   control theta^3(3 tau)/g: != 1 on 0 generators (expected 0: (3/d) = 1 on Gamma1(24))
+   control: Theta/g multiplier exponent (units pi i/12) on Gamma0(576) by d mod 24: {5: [0], 7: [0], 13: [0], 17: [0]}

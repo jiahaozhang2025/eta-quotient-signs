@@ -1,0 +1,7 @@
+baseline (reviewer coefficients)              -> PROVED   | => PROVED  (1s)
+MS without 29                                 -> NOT PROVED   | T_5 V not contained in V  => NOT PROVED
+trivial character                             -> NOT PROVED   | T_5 V not contained in V  => NOT PROVED
+weight factor k = 2                           -> NOT PROVED   | T_5 V not contained in V  => NOT PROVED
+g(385) += 1                                   -> NOT PROVED   | T_5 V not contained in V  => NOT PROVED
+PMAX = 101                                    -> PROVED   | => PROVED  (1s)
+BCOEF = 40                                    -> PROVED   | => PROVED  (1s)

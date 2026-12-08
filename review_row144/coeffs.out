@@ -1,0 +1,6 @@
+exact recurrence n <= 3000: done (1s); a(0..12) = [1, -4, -2, 26, -19, -48, 75, -34, -48, 218, -175, -196, 337]
+mod-p route n <= 425000: done (6s); max |a| = 4.333e+11
+recurrence vs Jacobi/Gauss route, n <= 3000: 0 mismatches
+project EtaCoeffs vs Jacobi/Gauss route, n <= 250000: 0 mismatches []
+sign pattern +-- on n <= 425000: 0 violations []
+total 42s

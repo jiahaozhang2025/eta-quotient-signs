@@ -1,0 +1,211 @@
+\section{A finite Farey dissection with explicit error terms}\label{sec:circle}
+
+\subsection{Parameters and constants}
+Fix real parameters $r,s>0$, and let $n\ge0$ with $N=n+\alpha\ge s$. Put
+\[
+  Q=\Bigl\lfloor\sqrt{N/s}\Bigr\rfloor\ \ (\ge1),\qquad \xi=\frac{rs}{r^2+s^2}.
+\]
+For a divisor $g$ of $L$, let $\rho_g$ and the principal pairs $(\mu_t,c_t)$ be those of Lemma~\ref{lem:principal}(a)
+for any $k$ with $\gcd(k,L)=g$, and define
+\begin{align*}
+  S(g)&=\rho_g\sum_{t\ \mathrm{principal}}|c_t|\bigl[1+e^{8\pi\mu_tr/s}(e^{2\pi r}-1)\bigr] &&(w\ge0),\\
+  S'(g)&=\rho_g\sum_{t\ \mathrm{principal}}|c_t|\bigl[D_0+Z\,e^{8\pi\mu_tr/s}(e^{2\pi r}-1)\bigr] &&(w=-a<0),\\
+  B(g)&=\rho_g\sum_{j:\ \mu_j\le0}|c_j|\,e^{2\pi\xi\mu_j},
+\end{align*}
+where, for $w=-a<0$,
+\[
+  c_a=\max(1,2^{a-1}),\qquad D_0=c_a\bigl(\Gamma(a+1)(2\pi\sqrt s)^{-a}+s^{a/2}\bigr),\qquad
+  Z=\Bigl(\frac{r^2}{s}+s\Bigr)^{a/2}.
+\]
+Let $S_{\max}$, $S'_{\max}$ and $B_{\max}$ be the maxima of $S(g)$, $S'(g)$ and $B(g)$ over $g\mid L$. That $B(g)$ is
+finite, and how it is bounded, is Lemma~\ref{lem:Bmaj}.
+
+\subsection{Four lemmas}
+\begin{lemma}[Farey arcs]\label{lem:farey}
+Let $Q\ge1$. For each reduced fraction $h/k$ with $1\le k\le Q$ and $0\le h<k$ let $h_1/k_1<h/k<h_2/k_2$ be its
+neighbours in the Farey sequence of order $Q$ (taken cyclically modulo $1$), and put $\theta'_{h,k}=1/(k(k+k_1))$,
+$\theta''_{h,k}=1/(k(k+k_2))$. The intervals $[h/k-\theta'_{h,k},\,h/k+\theta''_{h,k}]$ cover $\R/\Z$ and overlap only
+at their end points, and
+\[
+  \frac1{2kQ}\le\theta'_{h,k},\ \theta''_{h,k}\le\frac1{k(Q+1)} .
+\]
+\end{lemma}
+
+\begin{proof}
+The point $h/k+\theta''_{h,k}=(h+h_2)/(k+k_2)$ is the mediant of $h/k$ and $h_2/k_2$, which is also the left end of
+the interval of $h_2/k_2$; so the intervals tile $\R/\Z$. For consecutive Farey fractions of order $Q$ one has
+$Q<k+k_i\le 2Q$, which gives the bounds (see \cite[Ch.~5]{Apostol}).
+\end{proof}
+
+\begin{lemma}[Schl\"afli's integral]\label{lem:schlaefli}
+Let $H$ be a Hankel contour, coming from $-\infty$ below the negative real axis, encircling $0$ in the positive sense
+and returning to $-\infty$ above the axis. For $A,B>0$ and every real $w$,
+\begin{equation}\label{eq:schlaefli}
+  \frac1{2\pi i}\int_Hz^{-w}e^{Az+B/z}\,dz=\Bigl(\frac AB\Bigr)^{(w-1)/2}I_{w-1}\bigl(2\sqrt{AB}\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Substitute $z=t/A$ and expand $e^{AB/t}=\sum_{m\ge0}(AB)^mt^{-m}/m!$; the series converges uniformly on $H$, which
+stays away from $0$. Hankel's formula $\frac1{2\pi i}\int_Ht^{-\sigma}e^t\,dt=1/\Gamma(\sigma)$, valid for every
+$\sigma\in\C$ \cite[5.9.2]{DLMF}, gives
+\[
+  \frac1{2\pi i}\int_Hz^{-w}e^{Az+B/z}\,dz=A^{w-1}\sum_{m\ge0}\frac{(AB)^m}{m!\,\Gamma(m+w)}
+  =A^{w-1}(AB)^{-(w-1)/2}I_{w-1}(2\sqrt{AB})
+\]
+by the power series of $I_{w-1}$ \cite[10.25.2]{DLMF} (when $w$ is a non-positive integer the terms with
+$\Gamma(m+w)=\infty$ vanish, and the series is that of $I_{1-w}=I_{w-1}$). Equivalently, \eqref{eq:schlaefli} is
+Schl\"afli's integral \cite[\S6.22]{Watson}.
+\end{proof}
+
+\begin{lemma}[rays]\label{lem:rays}
+Let $1\le k\le Q$, $A=2\pi N/k$, $x_0=kr/N$, $\frac1{2Q}\le y\le\frac1{Q+1}$, and let $\mu>0$ and $B=2\pi\mu/k$. Let
+$L_y$ be the horizontal ray $\{x+iy:\ -\infty<x\le x_0\}$. Then
+\[
+  \int_{L_y}\bigl|z^{-w}e^{Az+B/z}\bigr|\,|dz|\le\frac{k}{2\pi N}\times
+  \begin{cases}(2Q)^w\bigl[1+e^{8\pi\mu r/s}(e^{2\pi r}-1)\bigr],& w\ge0,\\[1ex]
+  N^{w/2}\bigl[D_0+Z\,e^{8\pi\mu r/s}(e^{2\pi r}-1)\bigr],& w=-a<0.\end{cases}
+\]
+The same holds with $y$ replaced by $-y$.
+\end{lemma}
+
+\begin{proof}
+Write $z=x+iy$. For $x\le0$, $\Re(1/z)=x/|z|^2\le0$, so $|e^{B/z}|\le1$. For $0<x\le x_0$,
+$\Re(1/z)\le x_0/y^2\le4kQ^2r/N\le 4kr/s$, so $|e^{B/z}|\le e^{8\pi\mu r/s}$. Also
+$\int_{-\infty}^0e^{Ax}dx=1/A$ and $\int_0^{x_0}e^{Ax}dx\le(e^{2\pi r}-1)/A$, because $Ax_0=2\pi r$.
+
+If $w\ge0$, then $|z|\ge y\ge1/(2Q)$ gives $|z^{-w}|\le(2Q)^w$, and the claim follows.
+
+If $w=-a<0$, then $|z^{-w}|=|z|^a$. For $x\le0$, $|z|^a\le(|x|+y)^a\le c_a(|x|^a+y^a)$ (subadditivity of $u\mapsto u^a$
+for $a\le1$, convexity for $a\ge1$), so the part $x\le0$ contributes at most
+$c_a(\Gamma(a+1)A^{-a-1}+y^a/A)$. Here $A\ge2\pi N/Q\ge2\pi\sqrt{sN}$ and $y\le1/(Q+1)<\sqrt{s/N}$, so this is at most
+$A^{-1}N^{-a/2}D_0$. For $0<x\le x_0$, $|z|^2\le x_0^2+y^2\le r^2/(sN)+s/N$, because $x_0\le Qr/N\le r/\sqrt{sN}$;
+so $|z|^a\le ZN^{-a/2}$ and this part contributes at most $A^{-1}N^{-a/2}Ze^{8\pi\mu r/s}(e^{2\pi r}-1)$. Finally
+$A^{-1}=k/(2\pi N)$ and $N^{-a/2}=N^{w/2}$.
+\end{proof}
+
+\begin{lemma}[non-principal terms]\label{lem:Bmaj}
+Let $1\le k\le Q$, $x_0=kr/N$ and $z=x_0+iy$ with $|y|\le1/(Q+1)$. Then $\Re(1/z)\ge k\xi$, and for every $h$ coprime
+to $k$
+\[
+  \Bigl|\psi_{h,k}\sum_{j:\ \mu_j(k)\le0}c_je^{2\pi i\Theta_j(h,k)}e^{2\pi\mu_j(k)/(kz)}\Bigr|\le B(\gcd(k,L)).
+\]
+Moreover, with $X_d=e^{-2\pi\xi g_d^2/d}$ ($g_d=\gcd(d,g)$), $J_t=\Delta(g)/24-\mu_t(g)\ge0$, and
+$M_e(X)=(-X;X)_\infty^e$ for $e>0$, $M_e(X)=(X;X)_\infty^{e}$ for $e<0$,
+\begin{equation}\label{eq:Bmaj}
+  B(g)\le\rho_g\,e^{2\pi\xi\Delta(g)/24}\Bigl[\prod_dM_{e_d}(X_d)-\sum_{t\ \mathrm{principal}}|c_t|e^{-2\pi\xi J_t}\Bigr],
+\end{equation}
+and for $0<X<1$ and $n_1\ge1$,
+\begin{align*}
+  (-X;X)_\infty&\le\prod_{i=1}^{n_1}(1+X^i)\cdot\exp\Bigl(\frac{X^{n_1+1}}{1-X}\Bigr),\\
+  (X;X)_\infty^{-1}&\le\prod_{i=1}^{n_1}(1-X^i)^{-1}\cdot\exp\Bigl(\frac{X^{n_1+1}}{(1-X)(1-X^{n_1+1})}\Bigr).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Since $k\le Q\le\sqrt{N/s}$, we have $x_0\le r/\sqrt{sN}$; and $|y|\le1/(Q+1)<\sqrt{s/N}$. Hence
+$x_0^2+y^2<(r^2/s+s)/N$ and
+\[
+  \Re\frac1z=\frac{x_0}{x_0^2+y^2}>\frac{kr/N}{(r^2/s+s)/N}=\frac{krs}{r^2+s^2}=k\xi .
+\]
+For $\mu_j\le0$ this gives $|e^{2\pi\mu_j/(kz)}|=e^{2\pi\mu_j\Re(1/z)/k}\le e^{2\pi\xi\mu_j}$, and $|\psi_{h,k}|=\rho_g$;
+this proves the first claim.
+
+For \eqref{eq:Bmaj}: $e^{2\pi\xi\mu_j}=e^{2\pi\xi\Delta(g)/24}\prod_dX_d^{j_d}$, and $\prod_dX_d^{j_d}=e^{-2\pi\xi J_j}$ by the
+definition of $\mu_j$. The coefficients of $(x;x)_\infty^e$
+are majorized in absolute value by those of $(-x;x)_\infty^e$ when $e>0$, and are nonnegative when $e<0$. Hence
+$\sum_{\text{all }j}m_j\prod_dX_d^{j_d}=\prod_dM_{e_d}(X_d)$ with $m_j\ge|c_j|$ for every $j$. Subtracting
+$\sum_{\mu_j>0}|c_j|e^{-2\pi\xi J_j}$ leaves a sum of nonnegative terms that contains $\sum_{\mu_j\le0}|c_j|\prod_dX_d^{j_d}$.
+The tail bounds follow from $\log(1+u)\le u$ and $-\log(1-u)\le u/(1-u)$, applied to $u=X^i$ for $i>n_1$, with
+$1-X^i\ge1-X^{n_1+1}$.
+\end{proof}
+
+\subsection{The dissection}
+\begin{theorem}\label{thm:dissection}
+Let $N=n+\alpha\ge s$. Then
+\begin{equation}\label{eq:dissection}
+  a(n)=\sum_{k\le Q}\ \sum_{t\ \mathrm{principal}}K_{k,t}(n)\,\frac{2\pi}{k}\Bigl(\frac{\mu_t(k)}{N}\Bigr)^{\nu/2}
+  I_{w-1}\Bigl(\frac{4\pi\sqrt{\mu_t(k)N}}{k}\Bigr)+E,\qquad |E|\le E_P+E_R,
+\end{equation}
+where
+\[
+  E_P\le\begin{cases}\dfrac{(2Q)^w}{\pi N}\,S_{\max}\,\dfrac{Q(Q+1)}2,& w\ge0,\\[2ex]
+  \dfrac{N^{w/2}}{\pi N}\,S'_{\max}\,\dfrac{Q(Q+1)}2,& w<0,\end{cases}
+  \qquad
+  E_R\le e^{2\pi r}B_{\max}\sum_{k\le Q}J_w(k),
+\]
+with $J_w(k)=\int_{-1/(Q+1)}^{1/(Q+1)}\bigl((kr/N)^2+y^2\bigr)^{-w/2}\,dy$.
+\end{theorem}
+
+\begin{proof}
+\emph{Dissection.} By Cauchy's formula, $a(n)=\int_{\R/\Z}F(e^{2\pi i(\theta+ir/N)})e^{-2\pi in(\theta+ir/N)}\,d\theta$.
+Split $\R/\Z$ into the arcs of Lemma~\ref{lem:farey} and write $\theta=h/k+\phi$ on the arc of $h/k$, with
+$-\theta'_{h,k}\le\phi\le\theta''_{h,k}$. Put $z=k(r/N-i\phi)$, so that $\Re z=x_0:=kr/N>0$ and
+$e^{2\pi i(\theta+ir/N)}=e^{2\pi i(h+iz)/k}$. As $\phi$ increases, $z$ runs downwards along the vertical segment
+$V=[x_0-iy_1,x_0+iy_2]$ with $y_1=k\theta''_{h,k}$ and $y_2=k\theta'_{h,k}$, so that
+$\frac1{2Q}\le y_1,y_2\le\frac1{Q+1}$ by Lemma~\ref{lem:farey}. Since $d\phi=i\,dz/k$, the integral over the arc
+equals $\frac1{ik}\int_V\cdots dz$ with $V$ traversed upwards. Also $e^{-2\pi in(\theta+ir/N)}=e^{-2\pi inh/k}e^{2\pi nz/k}$.
+By Proposition~\ref{prop:cusp},
+\[
+  a(n)=\sum_{k\le Q}\sum_h e^{-2\pi inh/k}\psi_{h,k}\frac1{ik}\int_Vz^{-w}e^{Az}
+  \Bigl[\sum_{t\ \mathrm{principal}}c_te^{2\pi i\Theta_t}e^{B_t/z}+R_{h,k}(z)\Bigr]dz,
+\]
+with $A=2\pi N/k$, $B_t=2\pi\mu_t(k)/k$, and $R_{h,k}$ the sum of the non-principal terms.
+
+\emph{Principal terms.} The integrand $z^{-w}e^{Az+B_t/z}$ is holomorphic on $\C\setminus(-\infty,0]$ and, for bounded
+$\Im z$, decays exponentially as $\Re z\to-\infty$. So the Hankel contour of Lemma~\ref{lem:schlaefli} can be deformed
+into $L_1\cup V\cup L_2$, where $L_1$ runs from $-\infty-iy_1$ to $x_0-iy_1$ and $L_2$ from $x_0+iy_2$ to
+$-\infty+iy_2$. Since $\frac1{ik}\cdot2\pi i\cdot(A/B_t)^{(w-1)/2}=\frac{2\pi}k(\mu_t/N)^{\nu/2}$ and
+$2\sqrt{AB_t}=4\pi\sqrt{\mu_tN}/k$, the integrals over $H$ give exactly the main terms of \eqref{eq:dissection}
+after summing over $h$ (by \eqref{eq:K}). The integrals over $L_1$ and $L_2$ are bounded by Lemma~\ref{lem:rays}.
+For each $(h,k,t)$ they contribute at most $\rho_k|c_t|\cdot\frac1k\cdot2\cdot\frac k{2\pi N}$ times the bracket of
+Lemma~\ref{lem:rays}, times $(2Q)^w$ or $N^{w/2}$. Summing over $t$ gives at most $S(g)/(\pi N)$ times $(2Q)^w$
+(respectively $S'(g)N^{w/2}/(\pi N)$), and summing over the $\varphi(k)\le k$ values of $h$ and over $k\le Q$ gives
+the factor $\sum_{k\le Q}k=Q(Q+1)/2$.
+
+\emph{Non-principal terms.} On $V$ we have $|e^{Az}|=e^{Ax_0}=e^{2\pi r}$ and, by Lemma~\ref{lem:Bmaj},
+$|\psi_{h,k}R_{h,k}(z)|\le B_{\max}$. Hence the contribution of $(h,k)$ is at most
+$\frac1ke^{2\pi r}B_{\max}\int_V|z|^{-w}|dz|\le\frac1ke^{2\pi r}B_{\max}J_w(k)$, and summing over the $\le k$ values of
+$h$ gives the bound for $E_R$.
+\end{proof}
+
+\subsection{The integrals \texorpdfstring{$J_w$}{Jw}}\label{subsec:JW}
+Put $X=\sqrt N$ and, for $w>1$, $c_w=\sqrt\pi\,\Gamma(\frac{w-1}2)/\Gamma(\frac w2)$, so that
+$\int_{\R}(x^2+y^2)^{-w/2}dy=c_wx^{1-w}$ for $x>0$; note $c_2=\pi$.
+
+\begin{lemma}\label{lem:JW}
+With $\tau_w:=X^{1-w}\sum_{k\le Q}J_w(k)$ we have:
+\begin{center}
+\begin{tabular}{ll}
+\hline
+weight & bound for $\tau_w$\\
+\hline
+$w=-a<0$ & $2Z\,X$\\
+$w=0$ & $2X$\\
+$0<w<1$ & $\frac{2}{1-w}\bigl(s^{-w/2}X+X^{1-w}\bigr)$\\
+$w=1$ & $4s^{-1/2}(2\sqrt s/r)^{1/2}X^{3/2}$\\
+$1<w<2$ & $c_wr^{1-w}s^{-(2-w)/2}X/(2-w)$\\
+$w=2$ & $\pi r^{-1}\bigl(X+2s^{-1/4}X^{3/2}\bigr)$\\
+$w>2$ & $c_wr^{1-w}\bigl(1+\frac1{w-2}\bigr)X^{w-1}$\\
+\hline
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+Put $x_k=kr/N$ and recall $Q\le X/\sqrt s$ and $Q+1>X/\sqrt s$.
+\begin{itemize}
+\item $w=-a<0$: as in the proof of Lemma~\ref{lem:rays}, $(x_k^2+y^2)^{a/2}\le ZN^{-a/2}$, so
+$J_w(k)\le2ZN^{-a/2}/(Q+1)$ and $\sum_{k\le Q}J_w(k)\le2ZX^{-a}=2ZX^{w}$.
+\item $w=0$: $J_0(k)=2/(Q+1)$, so $\sum_kJ_0(k)\le2$.
+\item $0<w<1$: $J_w(k)\le\int_{|y|\le1/(Q+1)}|y|^{-w}dy=2(Q+1)^{w-1}/(1-w)$, so
+$\sum_kJ_w(k)\le2(Q+1)^w/(1-w)\le2(Q^w+1)/(1-w)$, and $Q^w\le s^{-w/2}X^w$.
+\item $w=1$: $J_1(k)=2\operatorname{arsinh}\bigl(1/((Q+1)x_k)\bigr)\le2\log\bigl(1+2/((Q+1)x_k)\bigr)$, and
+$(Q+1)x_k\ge(X/\sqrt s)(r/X^2)=r/(\sqrt sX)$. With $\log(1+u)\le2\sqrt u$ this gives
+$J_1(k)\le4(2\sqrt sX/r)^{1/2}$, and there are $Q\le X/\sqrt s$ values of $k$.
+\item $w>1$: $J_w(k)\le c_wx_k^{1-w}=c_wr^{1-w}N^{w-1}k^{1-w}$, so $\tau_w\le c_wr^{1-w}X^{w-1}\sum_{k\le Q}k^{1-w}$.
+For $1<w<2$, $\sum_{k\le Q}k^{1-w}\le Q^{2-w}/(2-w)\le(X/\sqrt s)^{2-w}/(2-w)$. For $w=2$,
+$\sum_{k\le Q}k^{-1}\le1+\log Q\le1+2\sqrt Q\le1+2s^{-1/4}X^{1/2}$. For $w>2$, $\sum_kk^{1-w}\le\zeta(w-1)\le1+1/(w-2)$.
+\qedhere
+\end{itemize}
+\end{proof}

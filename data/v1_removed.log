@@ -1,0 +1,24 @@
+21 removed rows; headers read from the rendered v1 PDF; 13 also in the HTML transcription, all equal; exact range n <= 20000
+[2s] 1^-1 2^2 3^-1              ++-           w=0      FALSE: first violation n=2 (n mod 3 = 2, printed '-', sgn a(n) = +0); 6667 violations <= 20000
+[5s] 2^-1 3^-1 4^2              +0+           w=0      no violation <= 20000; certificate n0=92 r=1/4 s=1; zero classes: PROVED => PROVED (true as printed)
+[8s] 1^-1 3^3 4^-1              +++0          w=1/2    no violation <= 20000; certificate n0=130 r=1/4 s=1; zero classes: PROVED => PROVED (true as printed)
+[14s] 1^-4 2^10 4^-5             +++0          w=1/2    no violation <= 20000; certificate n0=653 r=1/4 s=1; zero classes: PROVED => PROVED (true as printed)
+[17s] 1^1 2^-1 4^1 5^-2          +0-0-         w=-1/2   FALSE: first violation n=1 (n mod 5 = 1, printed '0', sgn a(n) = -1); 16000 violations <= 20000
+[26s] 1^3 2^-7 3^-10 4^1 5^1     +-+-++        w=-6     FALSE: first violation n=1173 (n mod 6 = 3, printed '-', sgn a(n) = +1); 5993 violations <= 20000
+[35s] 1^4 2^-4 3^-3 4^-1 5^-10   +-+-+--++-    w=-7     FALSE: first violation n=1356 (n mod 10 = 6, printed '-', sgn a(n) = +1); 3667 violations <= 20000
+[46s] 1^9 2^-7 3^-5 4^2 5^-9     +-+-+-++--    w=-5     FALSE: first violation n=3404 (n mod 10 = 4, printed '+', sgn a(n) = -1); 1660 violations <= 20000
+[55s] 1^9 2^-7 3^-4 4^1 5^-10    +-+-+-+---    w=-11/2  FALSE: first violation n=1298 (n mod 10 = 8, printed '-', sgn a(n) = +1); 1871 violations <= 20000
+[66s] 1^-1 2^6 3^-2 4^-5 5^-2    ++--+--+++--  w=-2     no violation <= 20000; certificate n0= ; zero classes: none => holds to NMAX, not proved
+[76s] 1^-1 2^8 3^-4 4^-9 5^-3    ++--+--++--+  w=-9/2   FALSE: first violation n=5597 (n mod 12 = 5, printed '-', sgn a(n) = +1); 1201 violations <= 20000
+[83s] 1^-1 2^8 3^-3 4^-7 5^-1    ++--+--++--+  w=-2     FALSE: first violation n=13801 (n mod 12 = 1, printed '+', sgn a(n) = -1); 1034 violations <= 20000
+[88s] 1^2 2^1 3^-4 4^-3 5^1      +--+--+--++-  w=-3/2   FALSE: first violation n=1978 (n mod 12 = 10, printed '+', sgn a(n) = -1); 1502 violations <= 20000
+[96s] 1^2 2^3 3^-6 4^-9 5^-4     +--++-++--+-  w=-7     FALSE: first violation n=1077 (n mod 12 = 9, printed '-', sgn a(n) = +1); 3154 violations <= 20000
+[103s] 1^3 2^3 3^-4 4^-6 5^-2     +--+--++--+-  w=-3     FALSE: first violation n=1787 (n mod 12 = 11, printed '-', sgn a(n) = +1); 1518 violations <= 20000
+[108s] 1^4 2^-1 3^-3 4^-3 5^2     +-++--+--++-  w=-1/2   FALSE: first violation n=1272 (n mod 12 = 0, printed '+', sgn a(n) = -1); 5688 violations <= 20000
+[114s] 1^5 3^-5 4^-6 5^-1         +-++--+--++-  w=-7/2   FALSE: first violation n=10428 (n mod 12 = 0, printed '+', sgn a(n) = -1); 798 violations <= 20000
+[120s] 1^6 2^2 3^-4 4^-5 5^-2     +-++--+--++-  w=-3/2   FALSE: first violation n=1234 (n mod 12 = 10, printed '+', sgn a(n) = -1); 2205 violations <= 20000
+[125s] 1^4 2^-1 3^-3 4^-3 5^1     +-++--+--++-  w=-1     FALSE: first violation n=11832 (n mod 12 = 0, printed '+', sgn a(n) = -1); 681 violations <= 20000
+[131s] 1^6 2^2 3^-4 4^-5 5^-1     +-++--+--++-  w=-1     FALSE: first violation n=3312 (n mod 12 = 0, printed '+', sgn a(n) = -1); 3452 violations <= 20000
+[138s] 1^7 2^-3 3^-4 4^-3 5^1     +-+--++-++--  w=-1     FALSE: first violation n=1515 (n mod 12 = 3, printed '-', sgn a(n) = +1); 3081 violations <= 20000
+phase 2: 1^-1 2^6 3^-2 4^-5 5^-2 pattern ++-- of the main terms certified for n >= 86169; exact a(n) for n <= 86181 (two methods agree): v1 pattern FALSE, first violation n=32261 (n mod 12 = 5, printed '-', sgn a(n) = +1), 5577 violations <= 86181; last violation of ++-- is n=73183, so ++-- holds for all n >= 73184
+Counter({'FALSE as printed': 18, 'PROVED (true as printed)': 3})

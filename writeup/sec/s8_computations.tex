@@ -1,0 +1,112 @@
+\section{Computations and the proof of Theorem~\ref{thm:main}}\label{sec:computations}
+
+\subsection{Software}
+All programs are written in Python (version 3.13.7). Exact polynomial arithmetic over $\Z$ and $\Z/p\Z$ and ball
+arithmetic use python-flint 0.9.0, which wraps FLINT 3.6.0 (including Arb \cite{Arb}); rational arithmetic uses Python's
+\texttt{fractions} module; numpy 2.3.2 is used only in \script{scripts/exact\_check\_ext.py}, for modular dot products
+that cannot overflow. The module \script{scripts/zuckerman.py} imports mpmath 1.3.0 for numerical evaluations that are
+not part of any proof; the routines that the proofs use from it (Dedekind sums by reciprocity, the principal terms
+$(\mu_j,c_j)$ of Proposition~\ref{prop:cusp}, power series of $(q;q)_\infty^{e}$) use exact integer and rational
+arithmetic. No floating-point number enters a proof: every real inequality is decided by a ball whose radius is a
+rigorous error bound. Each program runs single-threaded; the running times quoted are those of one run of \script{repro/run\_all.py} on a
+desktop computer.
+
+\subsection{Transcription of the table}\label{sec:transcription}
+The 447 quotients and the 123 headers (period, pattern) of Table~A.1 were extracted from the text layer of the PDF of
+\cite{BHHK} by \script{scripts/parse\_table.py} (outputs \script{data/rows\_pdf\_v2025.txt},
+\script{data/headers\_pdf\_v2025.txt}). The text layer does not show which header a quotient belongs to. For 368 rows
+this assignment was taken from the HTML version of the first arXiv version, where it is identical; for the other 79 it
+was read off the rendered table. The headers, their order and the number of quotients under each header were compared
+with the table in the journal version. The resulting list of rows and patterns is \script{data/predict\_v2025.csv},
+reproduced in Table~\ref{tab:rows} and Remark~\ref{rem:jyz}. In addition, for every row the exact signs for $n\le10^4$
+obey the assigned pattern (Computation~\ref{comp:exact}), so an error in the assignment would have been detected unless
+two headers describe the same sequence, which they do not. Theorem~\ref{thm:main} is proved for this list.
+
+\subsection{Exact coefficients}
+\begin{computation}[exact signs]\label{comp:exact}
+\begin{enumerate}
+\item[(a)] \script{scripts/check\_signs.py} computes $a(n)$ exactly for $0\le n\le10^4$ and all 447 rows, with the
+routines of \script{scripts/signs.py}: the partition series is the inverse of the pentagonal series in
+\texttt{fmpz\_series}, and $F$ is a product of truncated pentagonal and partition series in \texttt{fmpz\_poly}, all in
+exact integer arithmetic. It checks $\sgn a(n)=s_{n\bmod P}$ for $0\le n\le10^4$. \emph{Result:} no violations in any
+row; the largest $|a(n)|$ has 190 digits. \emph{Output:} \script{data/check\_signs\_10000.log}. (The same coefficients,
+computed by \script{scripts/signs.py}, are recorded as sign sequences in \script{data/rows\_v2025\_10000.csv}; the
+program also checks that each pattern is among those obeyed there.)
+\item[(b)] \script{scripts/exact\_crt\_all.py} recomputes $a(n)$ for $n\le10^4$ and all 447 rows by a different code
+path (\script{review\_neg\_finite/exact\_crt.py}): products modulo 18 primes near $2^{62}$ in \texttt{nmod\_poly}, and
+Chinese remaindering to the symmetric range, with the assertion $\max_n|a(n)|<M/2^{40}$, where $M$ is the product of the
+primes. It checks $\sgn a(n)=s_{n\bmod P}$ for $0\le n\le10^4$. \emph{Result:} no violations in any row; the largest
+$|a(n)|$ has 190 digits. \emph{Output:} \script{data/exact\_crt\_all\_*.log} (five chunks of rows, 812\,s in all).
+Since the bound $|a(n)|<M/2$ is only checked after the reconstruction, (b) is a cross-check, not a proof.
+\item[(c)] \script{scripts/verify\_indep\_all.py} recomputes $a(n)$ for $n\le1000$ and all 447 rows from the
+logarithmic-derivative recurrence $na(n)=-\sum_{k=1}^nc(k)a(n-k)$, $c(k)=\sum_{d\mid k}e_dd\,\sigma(k/d)$, in Python
+integers without FLINT (the recurrence is in \script{scripts/verify\_indep.py}), and compares with (a). \emph{Result:}
+agreement and no violations in every row. \emph{Output:} \script{data/verify\_indep\_1000.log}.
+\end{enumerate}
+The proofs use (a); (b) and (c) are independent cross-checks. Two further checks are not needed for the proof: \script{scripts/exact\_check\_ext.py} checks the row
+$1^3 2^2 3^{-6} 4^{-9} 5^{-5}$ for $n\le32768$, cross-checking every coefficient modulo three primes by the recurrence
+(\script{data/exact\_check\_ext.log}); and Computation~\ref{comp:row144} checks $1^4 2^4 3^{-2}$ for $n\le250000$.
+\end{computation}
+
+\subsection{Proof of Theorem~\ref{thm:main}}\label{sec:proofmain}
+Every row of Table~A.1 falls under exactly one of the following cases.
+\begin{enumerate}
+\item The 441 rows of Computation~\ref{comp:cert} (372 rows of Table~\ref{tab:rows} and 69 of \cite{JYZ}). On a class
+$r$ with $s_r\ne0$, Theorem~\ref{thm:cert} gives $\sgn a(n)=s_r$ for $n\ge n_0$, and Computation~\ref{comp:exact}(a)
+for $n<n_0$, since $n_0\le6626<10^4$. On a class with $s_r=0$ (78 rows), Proposition~\ref{prop:zero} gives $a(n)=0$.
+\item $1^5 2^2 3^{-3}$ and $1^2 2^1 3^{-2} 4^2$. For $n\not\equiv2\pmod 3$, Theorem~\ref{thm:cert} with $n_0=172$ and
+$n_0=141$ and Computation~\ref{comp:exact}(a). For $n\equiv2\pmod 3$, Theorem~\ref{thm:formulas}(a) and
+Corollary~\ref{cor:holo2sign}; the signs are those of the patterns ${+}{-}{+}{+}{-}{-}$ and ${+}{-}{-}{+}{-}{+}$ at
+$n\equiv2,5\pmod 6$.
+\item $1^4 2^4 3^{-2}$: Theorem~\ref{thm:row144}.
+\item The three rows $1^3 2^{-2} 3^3$, $1^4 2^2 4^{-2}$ and $1^4 2^4 4^{-3}$ of \cite{JYZ}, which are
+\cite[Thm.~1.2 and Thm.~1.4(1), (2)]{BHHKhol}. (For $1^4 2^2 4^{-2}$, whose pattern contains a $0$,
+Proposition~\ref{prop:zero} also proves the vanishing classes independently.)
+\end{enumerate}
+For the 375 rows of Table~\ref{tab:rows} only cases 1--3 occur, and the proof uses \cite{JYZ} nowhere. \qed
+
+\subsection{List of computations}
+Table~\ref{tab:comp} lists every computation on which a proof depends. The directory \script{repro/} contains a driver,
+\script{repro/run\_all.py}, that reruns all of them from the programs and the input data and compares the new outputs
+with the recorded ones; \script{repro/README.md} maps each statement of the paper to its program and output.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.6cm}r}
+\hline
+used in & program & output & time\\
+\hline
+Comp.~\ref{comp:cert} ($w\ge0$) & \script{batch\_certify\_pos.py} $\to$ \script{certify\_pos.py} & \script{certify\_w\_pos.csv}, \script{.log} & 49\,s\\
+Comp.~\ref{comp:cert} ($w<0$) & \script{batch\_certify\_neg\_finite.py} $\to$ \script{certify\_neg\_finite.py} & \script{certify\_w\_neg\_finite.csv}, \script{.log} & 149\,s\\
+Comp.~\ref{comp:cert} (\S\ref{sec:holo}) & \script{certify\_pos.py} (two runs) & \script{certify\_pos\_holo\_rows.log} & 1\,s\\
+Comp.~\ref{comp:cert} (details) & \script{repro/dump\_certificates.py} & \script{repro/certificates/*.csv} & 171\,s\\
+Comp.~\ref{comp:zero} & \script{batch\_zero.py} $\to$ \script{zero\_proof.py} & \script{zero\_proofs.csv}, \script{.log} & 111\,s\\
+Comps.~\ref{comp:holo1}, \ref{comp:holo2} & \script{holo\_identity.py} & \script{holo\_identity.log} & 25\,s\\
+Comp.~\ref{comp:row144} & \script{holo\_row144.py}, \script{holo\_row144\_data.py} & \script{holo\_row144.log}, \script{holo\_row144\_components.log} & 38\,s, 38\,s\\
+Comp.~\ref{comp:exact} & \script{check\_signs.py}; cross-checks \script{exact\_crt\_all.py}, \script{verify\_indep\_all.py} & \script{check\_signs\_10000.log}; \script{exact\_crt\_all\_*.log}, \script{verify\_indep\_1000.log} & 34\,s; 812\,s, 36\,s\\
+Comp.~\ref{comp:v1} & \script{v1\_removed.py} & \script{v1\_removed.csv}, \script{.log} & 177\,s\\
+\hline
+\end{tabular}
+\caption{Computations used in the proofs. Programs are in \script{scripts/} and outputs in \script{data/} unless a
+path is given.}
+\label{tab:comp}
+\end{table}
+
+\subsection{Checks that are not part of the proofs}
+The following were used to test the programs; none of them is needed for a proof.
+\begin{itemize}
+\item \emph{Asymptotic test.} For sample rows of several weights and $n\le1500$, the sum of the principal terms of
+Theorem~\ref{thm:dissection}, evaluated numerically, was compared with the exact $a(n)$; the difference is many orders of
+magnitude below the bound \eqref{eq:dissection} (\script{scripts/validate\_pos.py}, \script{scripts/validate\_neg.py},
+\script{review\_neg\_finite/run\_validate.log}).
+\item \emph{Mutations.} The verifiers of \S\ref{sec:holo} were run on deliberately wrong input (a changed Eisenstein
+coefficient, character, theta series, sign, residue class, coefficient value or Hecke basis); each reports failure
+(\script{review\_holo/mutations.py}, \script{review\_row144/mutations.py}).
+\item \emph{Reruns with other parameters.} Computation~\ref{comp:cert} for the 225 rows of negative weight was rerun with
+$K_0\in\{30,100\}$ and with $(r,s)\in\{(\frac12,\frac12),(\frac12,2),(\frac12,4),(\frac18,\frac12)\}$; the thresholds
+change, and every row is certified in every run (\script{review\_neg\_finite/rerun\_*.log}).
+\item \emph{Independent bounds.} The ray bounds of Lemma~\ref{lem:rays} were compared with numerical integration in 2814
+cases, and the Bessel bounds of Lemma~\ref{lem:besselall} with mpmath's Bessel functions in the 372 pairs
+$(w,\mu_{\min}s)$ that occur; no violation (\script{review\_neg\_finite/ray\_test.log},
+\script{review\_neg\_finite/check\_bessel\_bounds.log}).
+\end{itemize}

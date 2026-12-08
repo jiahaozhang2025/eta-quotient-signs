@@ -1,0 +1,264 @@
+\section{A sign criterion and its certificate}\label{sec:cert}
+
+\subsection{Rates, groups and amplitudes}
+Fix $K_0\ge1$. Let $\mathcal T$ be the set of pairs $(k,t)$ with $1\le k\le K_0$ and $t$ principal at $k$ with
+$c_t\ne0$. The \emph{rate} of $(k,t)$ is $R_{k,t}=\sqrt{\mu_t(k)}/k$; by Lemma~\ref{lem:besselall} its term in
+\eqref{eq:dissection} has size about $\exp(4\pi R_{k,t}\sqrt N)$. A \emph{group} is a maximal subset of $\mathcal T$ of
+equal rate; we list the groups as $\cG_1,\cG_2,\dots$ in order of decreasing rate. For a group $\cG$ of rate $R$
+the terms of $\cG$ in \eqref{eq:dissection} add up to
+\begin{equation}\label{eq:groupsum}
+\begin{split}
+  &\sum_{(k,t)\in\cG}K_{k,t}(n)\frac{2\pi}{k}\Bigl(\frac{\mu_t}{N}\Bigr)^{\nu/2}I_{w-1}\Bigl(\frac{4\pi\sqrt{\mu_tN}}k\Bigr)
+  =N^{-\nu/2}\,I_{w-1}(4\pi R\sqrt N)\,\Lambda_\cG(n),\\
+  &\qquad\text{where}\quad\Lambda_\cG(n)=\sum_{(k,t)\in\cG}\frac{2\pi}{k}\mu_t^{\nu/2}K_{k,t}(n),
+\end{split}
+\end{equation}
+provided all its $k$ are $\le Q$. By Lemma~\ref{lem:principal}, $\Lambda_\cG(n)$ is real and depends only on $n$
+modulo $\lcm\{k:(k,t)\in\cG\}$. Since $(2\pi/k)\mu_t^{\nu/2}=2\pi R^\nu k^{\nu-1}$ for $(k,t)\in\cG$,
+\begin{equation}\label{eq:Lambdaexact}
+  \Lambda_\cG(n)=2\pi R^{\nu}\sum_{(k,t)\in\cG}k^{\nu-1}\rho_kc_t\sum_{h}e^{\pi i\varphi_{h,t}(n)} .
+\end{equation}
+
+We say that $(k,t)$ \emph{vanishes on} a residue class $\cL=\{n\equiv r'\pmod M\}$ if $K_{k,t}(n)=0$ for all
+$n\in\cL$, that is, for the residues $n\bmod k$ with $n\equiv r'\pmod{\gcd(M,k)}$. For a group $\cG$ we write
+$\cG_\cL$ for the set of its terms that do not vanish on $\cL$.
+
+\begin{lemma}\label{lem:cyclo}
+Given $(k,t)$, $n$ and a group $\cG$, it can be decided by exact computation in cyclotomic fields whether
+$K_{k,t}(n)=0$ and whether $\Lambda_\cG(n)=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\delta$ be a common denominator of the rationals $\varphi_{h,t}(n)$. Then $K_{k,t}(n)=c_t\rho_k\sum_h\zeta^{a_h}$
+with $\zeta=e^{\pi i/\delta}$ and integers $a_h$, and this vanishes if and only if the cyclotomic polynomial
+$\Phi_{2\delta}$ divides $\sum_hX^{a_h}$ in $\Z[X]$.
+
+For $\Lambda_\cG(n)$ we use \eqref{eq:Lambdaexact}. Since $w\in\frac12\Z$ and $e_d\in\Z$, each factor $k^{\nu-1}\rho_k$
+has the form $q\sqrt m$ with $q\in\Q$ and $m\ge1$ squarefree. Write $\sqrt2=\zeta_8+\zeta_8^{-1}$, and for an odd prime
+$p$ write $\sqrt p=\epsilon_p^{-1}\sum_{b=1}^{p-1}(\frac bp)\zeta_p^b$ with $\epsilon_p=1$ if $p\equiv1\pmod4$ and
+$\epsilon_p=i$ if $p\equiv3\pmod 4$ (Gauss's evaluation of the quadratic Gauss sum). Then
+$\Lambda_\cG(n)/(2\pi R^\nu)$ is an explicit element $\sum_ib_i\zeta_{M'}^{e_i}$ ($b_i\in\Q$) of $\Q(\zeta_{M'})$ for an
+explicit $M'$, and it vanishes if and only if $\Phi_{M'}$ divides $\sum_ib_iX^{e_i}$ in $\Q[X]$.
+\end{proof}
+
+\subsection{Refinement}\label{sec:refine}
+Fix a period $P$ and a residue $r\bmod P$. The following recursive procedure $\mathrm{Refine}(M,r',i)$ is started as
+$\mathrm{Refine}(P,r,1)$.
+\begin{enumerate}
+\item If $i$ exceeds the number of groups, output the leaf $(M,r')$ with \emph{no main group}, and stop.
+\item Let $\cL=\{n\equiv r'\pmod M\}$. If $(\cG_i)_\cL=\emptyset$, call $\mathrm{Refine}(M,r',i+1)$ and stop.
+\item Let $M_1=\lcm(M,\ k:(k,t)\in(\cG_i)_\cL)$. For each $r_1\equiv r'\pmod M$, $0\le r_1<M_1$:
+compute $\Lambda_{\cG_i}(r_1)$ in ball arithmetic. If the ball excludes $0$, output the leaf $(M_1,r_1)$ with
+\emph{main group} $\cG_i$ and amplitude $\Lambda=\Lambda_{\cG_i}(r_1)$. Otherwise decide exactly
+(Lemma~\ref{lem:cyclo}) whether $\Lambda_{\cG_i}(r_1)=0$; if so, call $\mathrm{Refine}(M_1,r_1,i+1)$, and if not,
+stop with an error.
+\end{enumerate}
+
+\begin{lemma}\label{lem:refine}
+The procedure terminates. If it ends without error, its leaves $(M,r')$ partition the class $n\equiv r\pmod P$, and
+for every leaf $\cL=\{n\equiv r'\pmod M\}$ with main group $\cG$:
+\begin{enumerate}
+\item[(a)] every $k$ with $(k,t)\in\cG_\cL$ divides $M$, and $\Lambda_\cG(n)=\Lambda\ne0$ for all $n\in\cL$;
+\item[(b)] for every group $\cG'$ faster than $\cG$, every $k$ with $(k,t)\in\cG'_\cL$ divides $M$, and
+$\Lambda_{\cG'}(n)=0$ for all $n\in\cL$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Each call increases $i$, so the recursion depth is at most the number of groups. In step~3 the lifts $r_1$ partition
+the class $r'\bmod M$, and step~2 does not change the class; so the leaves partition the starting class.
+
+(a) The main group was chosen at a step with class $(M,r')$ and refined modulus $M_1$, and the leaf is $(M_1,r_1)$.
+Terms of $\cG$ that vanish on $(M,r')$ also vanish on the smaller class, so $\cG_\cL\subseteq(\cG)_{(M,r')}$, whose
+moduli divide $M_1$. Hence $\Lambda_\cG$ is constant on $\cL$, equal to $\Lambda_\cG(r_1)\ne0$.
+
+(b) A faster group $\cG'=\cG_j$ was treated at an earlier step, with some class $(M',r'')\supseteq\cL$. Either
+$(\cG')_{(M',r'')}=\emptyset$, and then $\cG'_\cL=\emptyset$ and $\Lambda_{\cG'}=0$ on $\cL$; or the procedure passed
+to a lift $(M'_1,r''_1)\supseteq\cL$ with $\Lambda_{\cG'}(r''_1)=0$ exactly. In the second case
+$\cG'_\cL\subseteq(\cG')_{(M',r'')}$ has moduli dividing $M'_1\mid M$, and $\Lambda_{\cG'}$ is constant on the class
+$r''_1\bmod M'_1$, hence zero on $\cL$.
+\end{proof}
+
+\subsection{The inequality}
+Let $\cL=\{n\equiv r'\pmod M\}$ be a residue class and $\cG$ a group of rate $R>0$. We consider the hypotheses
+\begin{itemize}
+\item[(H1)] every $k$ with $(k,t)\in\cG_\cL$ divides $M$, and $\Lambda:=\Lambda_\cG(r')\ne0$;
+\item[(H2)] for every group $\cG'$ faster than $\cG$, every $k$ with $(k,t)\in\cG'_\cL$ divides $M$, and
+$\Lambda_{\cG'}(r')=0$;
+\item[(H3)] $\lambda_\mu:=\sqrt\mu/((K_0+1)R)<1$ for every principal value $\mu=\mu_t(g)$, $g\mid L$.
+\end{itemize}
+By Lemma~\ref{lem:refine} they hold for every leaf with a main group, except (H3), which is checked separately. By
+(H3), every principal term with $k>K_0$ is slower than $\cG$. Put
+\[
+  \kreq=\max\bigl\{k:\ (k,t)\in\cG\ \text{or}\ (k,t)\in\cG'_\cL\ \text{for a group $\cG'$ faster than $\cG$}\bigr\}.
+\]
+For $(k,t)\in\mathcal T$ slower than $\cG$ and not vanishing on $\cL$ let
+$K^{\max}_{k,t}=\max\{|K_{k,t}(n)|:\ n\in\cL\}$ and $\lambda_{k,t}=R_{k,t}/R<1$. For $C>0$ and $a\in\R$ let
+$\Pi(C,a)$ denote the triple $(A,b,\beta)=\bigl(C\sqrt{2\pi}\,(4\pi R)^{-a}/|\Lambda|,\ a+\frac12,\ 1\bigr)$.
+
+\begin{proposition}\label{prop:ineq}
+Assume (H1)--(H3), and let $C_w$, $y_{\min}$, $\ell$ be as in Lemma~\ref{lem:besselall}, with $y_{\min}$ as at the end of
+\S\ref{sec:bessel}. For $n\in\cL$ with $N\ge s\,\kreq^2$ and $x=4\pi R\sqrt N$,
+\[
+  \bigl|a(n)-N^{-\nu/2}\Lambda\,I_{w-1}(x)\bigr|\le N^{-\nu/2}|\Lambda|\,f(x)\sum_iA_ix^{b_i}e^{-\beta_ix},
+\]
+where the triples $(A_i,b_i,\beta_i)$ are:
+\begin{enumerate}
+\item[(T1)] for each $(k,t)\in\mathcal T$ slower than $\cG$ and not vanishing on $\cL$:
+$\bigl(\frac{2\pi}{k}\mu_t^{\nu/2}K^{\max}_{k,t}C_w|\Lambda|^{-1}\lambda_{k,t}^{-1/2},\ 0,\ 1-\lambda_{k,t}\bigr)$;
+\item[(T2)] for each $g\mid L$ and each principal pair $(\mu,c)$ at $g$, with
+$c_1=2\pi\rho_g|c|\mu^{\nu/2}C_w/(4\pi R|\Lambda|\sqrt s)$ and $y_\mu=4\pi\sqrt{\mu s}$: the two triples
+$\bigl(c_1\lambda_\mu^{-1/2},\ 1,\ 1-\lambda_\mu\bigr)$ and $\bigl(c_1\sqrt{2\pi}f(y_\mu),\ \frac32,\ 1\bigr)$;
+\item[(T3)] with $K_P=S_{\max}2^ws^{-w/2}/(2\pi)$ if $w\ge0$ and $K_P=S'_{\max}/(2\pi)$ if $w<0$: $\Pi(K_P/s,1)$ and
+$\Pi(K_P/\sqrt s,0)$;
+\item[(T4)] with $K_R=e^{2\pi r}B_{\max}$: $\Pi(K_Rc,a)$ for each summand $cX^a$ of the bound for $\tau_w$ in
+Lemma~\ref{lem:JW}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $N\ge s\kreq^2\ge s$, Theorem~\ref{thm:dissection} applies, and $Q\ge\kreq$. Sort the principal terms $(k,t)$,
+$k\le Q$, of \eqref{eq:dissection}:
+\begin{itemize}
+\item Terms of groups faster than $\cG$: by (H3) they have $k\le K_0$. Those vanishing on $\cL$ contribute $0$; those
+in $\cG'_\cL$ have $k\le\kreq\le Q$, so all of them are present, and by \eqref{eq:groupsum} and (H2) their sum is
+$N^{-\nu/2}I_{w-1}(\cdot)\Lambda_{\cG'}(n)=0$, because $\Lambda_{\cG'}$ is constant on $\cL$ by the divisibility
+in (H2).
+\item Terms of $\cG$: those not vanishing on $\cL$ have $k\le\kreq\le Q$, so by \eqref{eq:groupsum} and (H1) they give
+exactly $N^{-\nu/2}\Lambda I_{w-1}(x)$.
+\item Terms slower than $\cG$ with $k\le K_0$: such a term has Bessel argument $\lambda_{k,t}x\ge y_{\min}$, so its absolute
+value is at most $\frac{2\pi}k(\mu_t/N)^{\nu/2}K^{\max}_{k,t}C_wf(\lambda_{k,t}x)$. Since
+$f(\lambda x)/f(x)=\lambda^{-1/2}e^{-(1-\lambda)x}$, this is (T1) after division by $N^{-\nu/2}|\Lambda|f(x)$. Terms with
+$Q<k\le K_0$ are absent from \eqref{eq:dissection}; counting them only enlarges the bound.
+\item Terms with $K_0<k\le Q$: for $g=\gcd(k,L)$ and a principal pair $(\mu,c)$ at $g$, Lemma~\ref{lem:principal}(b)
+gives $|K_{k,t}(n)|\le k\rho_g|c|$, so the term is at most $2\pi\rho_g|c|\mu^{\nu/2}N^{-\nu/2}C_wf(y_k)$ with
+$y_k=4\pi\sqrt{\mu N}/k\in[y_\mu,\lambda_\mu x]$. As $f$ decreases on $(0,\frac12]$ and increases on $[\frac12,\infty)$,
+$f(y_k)\le f(\lambda_\mu x)+f(y_\mu)$. There are at most $Q\le\sqrt N/\sqrt s=x/(4\pi R\sqrt s)$ such $k$ for each
+pair; summing over all $g\mid L$ and pairs only enlarges the bound. After division by $N^{-\nu/2}|\Lambda|f(x)$ this
+gives (T2), using $f(y_\mu)/f(x)=f(y_\mu)\sqrt{2\pi x}\,e^{-x}$.
+\item The error $E$: if $N^{\nu/2}|E'|\le CX^a$ with $X=\sqrt N=x/(4\pi R)$, then
+$|E'|/(N^{-\nu/2}|\Lambda|f(x))\le C\sqrt{2\pi}(4\pi R)^{-a}|\Lambda|^{-1}x^{a+1/2}e^{-x}$, which is $\Pi(C,a)$. By
+Theorem~\ref{thm:dissection}, $Q\le X/\sqrt s$ and $Q(Q+1)/2\le(X^2/s+X/\sqrt s)/2$, we get
+$N^{\nu/2}E_P\le K_P(X/s+1/\sqrt s)$, which is (T3), and $N^{\nu/2}E_R\le K_R\tau_w$, which is (T4).\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[threshold]\label{lem:threshold}
+Assume (H1)--(H3), and let $N_0$ satisfy
+\begin{enumerate}
+\item[(i)] $N_0\ge s\,\kreq^2$;
+\item[(ii)] $x_0:=4\pi R\sqrt{N_0}\ge1$ and $x_0\ge b_i/\beta_i$ for every $i$;
+\item[(iii)] $\ell(x_0)>0$;
+\item[(iv)] $\Phi(x_0):=\sum_iA_ix_0^{b_i}e^{-\beta_ix_0}<\ell(x_0)$.
+\end{enumerate}
+Then $\sgn a(n)=\sgn\Lambda$ for every $n\in\cL$ with $n+\alpha\ge N_0$.
+\end{lemma}
+
+\begin{proof}
+Let $n\in\cL$ with $N\ge N_0$, so $x\ge x_0$. Each function $x^{b_i}e^{-\beta_ix}$ is decreasing for
+$x\ge b_i/\beta_i$, so $\Phi(x)\le\Phi(x_0)<\ell(x_0)$. By Lemma~\ref{lem:besselall},
+$I_{w-1}(x)\ge f(x)\ell(x_0)>0$. Proposition~\ref{prop:ineq} gives
+$|a(n)-N^{-\nu/2}\Lambda I_{w-1}(x)|\le N^{-\nu/2}|\Lambda|f(x)\Phi(x)<N^{-\nu/2}|\Lambda|I_{w-1}(x)$.
+\end{proof}
+
+\subsection{The criterion}
+\begin{theorem}\label{thm:criterion}
+Let $F=\prod_d(q^d;q^d)_\infty^{e_d}$ be any eta quotient, $K_0\ge1$, $\cL=\{n\equiv r'\pmod M\}$ a residue class
+and $\cG$ a group of rate $R>0$ satisfying (H1)--(H3). Then:
+\begin{enumerate}
+\item[(a)] as $n\to\infty$ in $\cL$,
+\[
+  a(n)=\Lambda\,N^{-\nu/2}I_{w-1}(4\pi R\sqrt N)\bigl(1+o(1)\bigr)
+  =\frac{\Lambda\,e^{4\pi R\sqrt N}}{2\sqrt2\,\pi R^{1/2}N^{\nu/2+1/4}}\bigl(1+o(1)\bigr);
+\]
+\item[(b)] for every choice of $r,s>0$ there is an $N_0$ satisfying (i)--(iv) of Lemma~\ref{lem:threshold}, and then
+$\sgn a(n)=\sgn\Lambda$ for all $n\in\cL$ with $n+\alpha\ge N_0$.
+\end{enumerate}
+Hypotheses (H1) and (H2) can be decided exactly (Lemma~\ref{lem:cyclo}), and (i)--(iv) can be verified in ball
+arithmetic, so the threshold $N_0$ is effectively computable.
+\end{theorem}
+
+\begin{proof}
+Every term of $\Phi$ tends to $0$ as $x\to\infty$, and $\ell(x)\to1$ (each of the functions in
+Lemma~\ref{lem:besselall} tends to $1$). So (i)--(iv) hold for all large $N_0$, and (b) follows from
+Lemma~\ref{lem:threshold}. For (a), Proposition~\ref{prop:ineq} gives $a(n)=N^{-\nu/2}\Lambda I_{w-1}(x)+O(N^{-\nu/2}f(x)\Phi(x))$,
+while $I_{w-1}(x)\sim f(x)$ \cite[10.40.1]{DLMF} and $\Phi(x)\to0$; finally $f(x)=e^x/\sqrt{2\pi x}$ with $x=4\pi R\sqrt N$.
+\end{proof}
+
+\begin{corollary}[eventual periodicity]\label{cor:periodic}
+Let $P\ge1$, and suppose that for every $r\bmod P$ the procedure of \S\ref{sec:refine} ends without error, every leaf
+has a main group, and (H3) holds for each main group. Let $M^*$ be the least common multiple of the moduli of the
+leaves. Then there is an explicit $n_1$ such that $\sgn a(n)=\sgn a(n+M^*)$ for all $n\ge n_1$. If, for every $r$,
+all leaves of the class $r\bmod P$ have the same sign $s_r$ of $\Lambda$, then $\sgn a(n)=s_{n\bmod P}$ for $n\ge n_1$,
+and $\sgn a(n)$ is purely periodic with this pattern if and only if $\sgn a(n)=s_{n\bmod P}$ for $0\le n<n_1$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:criterion}(b) to each of the finitely many leaves, and let $n_1$ be the largest of the
+resulting thresholds $\lceil N_0-\alpha\rceil$. The leaves partition the integers $n\ge0$ into residue classes modulo
+divisors of $M^*$, and $\sgn a(n)$ is constant on each leaf for $n\ge n_1$.
+\end{proof}
+
+\begin{remark}
+The procedure can fail in two ways: a leaf without main group (all terms with $k\le K_0$ vanish on it), or a
+violation of (H3). The first happens on classes where $a(n)$ vanishes identically or grows only polynomially
+(\S\S\ref{sec:zero}--\ref{sec:holo}), and possibly on classes where the dominant terms all have $k>K_0$; the second can be
+removed by enlarging $K_0$. We do not know whether every class on which $a(n)$ grows exponentially has a main group
+for some $K_0$, because the cancellations in (H2) might in principle continue indefinitely (see
+\S\ref{sec:remarks}). For the rows of the table this never occurs.
+\end{remark}
+
+\subsection{Application to the table}\label{sec:application}
+
+\begin{computation}[certificates for the exponentially growing classes]\label{comp:cert}
+\emph{Input:} the 441 rows of Table~A.1 recorded as certified in Table~\ref{tab:rows} and in
+Remark~\ref{rem:jyz} (372 of the 375 rows of Table~\ref{tab:rows} and 69 rows of \cite{JYZ}), with their patterns; and
+the rows $1^52^23^{-3}$ and $1^22^13^{-2}4^2$ with the pattern of Table~A.1 restricted to the classes
+$n\not\equiv2\pmod3$.
+
+\emph{Programs:} \script{scripts/certify\_pos.py} ($w\ge0$) and \script{scripts/certify\_neg\_finite.py} ($w<0$),
+driven by \script{batch\_certify\_pos.py} and \script{batch\_certify\_neg\_finite.py}; ball arithmetic with 200-bit
+precision (Arb, through python-flint).
+
+\emph{What is computed}, for $K_0=60$ and one pair $(r,s)$ per row:
+\begin{enumerate}
+\item all principal terms with $k\le60$, their rates, the groups, and the phases $\varphi_{h,t}(n)$ as exact
+rationals;
+\item the procedure of \S\ref{sec:refine} on every class $r$ with $s_r\ne0$, with the exact tests of
+Lemma~\ref{lem:cyclo}; it is checked that every leaf has a main group and that $\sgn\Lambda=s_r$;
+\item (H3); upper bounds for $S_{\max}$ or $S'_{\max}$ and for $B_{\max}$ (by \eqref{eq:Bmaj} with $n_1=400$);
+$K^{\max}_{k,t}$ (as upper endpoints of balls); $C_w$ and $y_{\min}$;
+\item for each leaf, an $N_0$ satisfying (i)--(iv) of Lemma~\ref{lem:threshold}, each condition verified in ball
+arithmetic, found by doubling and bisection;
+\item the row threshold $n_0=\max_{\text{leaves}}\lceil N_0-\alpha\rceil$.
+\end{enumerate}
+
+\emph{Result:} every step succeeds. The pairs used are $(r,s)=(\frac14,1)$ for 429 rows, $(\frac12,\frac12)$ for 12,
+$(\frac12,4)$ for one and $(\frac18,\frac12)$ for one (the row $1^22^13^{-2}4^2$). There are 3168 leaves, refining the
+3162 classes with $s_r\ne0$; a class is split ($M>P$) only in two rows. On 931 leaves (in 304 rows) the main group is
+not the fastest group, and on 90 of them (in 36 rows) a faster group cancels only as a combination of several terms;
+on 23 leaves (in 6 rows) this makes $\kreq$ larger than every modulus of the main group. The thresholds are
+$n_0\le6626$; they are listed in Table~\ref{tab:rows}, and the two rows of \S\S\ref{sec:holo1}--\ref{sec:holo2} have
+$n_0=172$ and $141$.
+
+\emph{Output:} \script{data/certify\_w\_pos.csv}, \script{data/certify\_w\_neg\_finite.csv} and their logs;
+\script{data/certify\_pos\_holo\_rows.log}; the per-leaf certificates (main group, $\Lambda$, $\kreq$, $N_0$, the value of
+$\Phi/\ell$ at $x_0$) in \script{repro/certificates/}, written by \script{repro/dump\_certificates.py}, which reruns the
+computation and checks that it reproduces every $n_0$.
+\end{computation}
+
+\begin{theorem}\label{thm:cert}
+Consider a row covered by Computation~\ref{comp:cert} with its pattern, or one of the rows and patterns of
+Proposition~\ref{prop:v1}(b), (c) certified in Computation~\ref{comp:v1}. For each class $r$ with $s_r\ne0$ (for the
+two rows of \S\S\ref{sec:holo1}--\ref{sec:holo2}: each class $n\not\equiv2\pmod 3$), $\sgn a(n)=s_r$ for all
+$n\equiv r\pmod P$ with $n\ge n_0$, where $n_0$ is the threshold that the computation reports for the row.
+\end{theorem}
+
+\begin{proof}
+By Computation~\ref{comp:cert} (for the rows of Proposition~\ref{prop:v1}: Computation~\ref{comp:v1}, which runs the
+same programs with the same parameters), Lemma~\ref{lem:refine} and Lemma~\ref{lem:threshold}, applied to each leaf.
+\end{proof}
+
+For the 199 rows of Table~\ref{tab:rows} of negative weight the median threshold is $292$ and the largest is $6454$
+(for $1^3 2^2 3^{-6} 4^{-9} 5^{-5}$, of weight $-\frac{15}2$); for the 173 rows of weight $\ge0$ the median is $470$
+and the largest $6626$ (Remark~\ref{rem:closest}). For the 69 rows of \cite{JYZ} the largest threshold is $1385$.

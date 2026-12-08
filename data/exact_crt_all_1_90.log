@@ -1,0 +1,91 @@
+[1/447 1s] proved (JYZ)  w=-2    1^2 2^-3 3^-3                +-               n<=10000: violations 0 []; max digits 118
+[2/447 3s] proved (JYZ)  w=2     1^2 2^-2 3^4                 +-               n<=10000: violations 0 []; max digits 47
+[3/447 4s] proved (JYZ)  w=1     1^3 2^-2 3^1                 +-               n<=10000: violations 0 []; max digits 45
+[4/447 5s] proved (JYZ)  w=3/2   1^3 2^-2 3^2                 +-               n<=10000: violations 0 []; max digits 33
+[5/447 6s] proved (JYZ)  w=2     1^3 2^-2 3^3                 +-               n<=10000: violations 0 []; max digits 5
+[6/447 8s] proved (JYZ)  w=-2    1^4 2^-4 3^-4                +-               n<=10000: violations 0 []; max digits 122
+[7/447 9s] open          w=1/2   1^-1 2^4 3^-3 4^1            ++-              n<=10000: violations 0 []; max digits 101
+[8/447 10s] proved (JYZ)  w=1/2   1^3 2^-2                     +-               n<=10000: violations 0 []; max digits 54
+[9/447 12s] open          w=1/2   1^-1 2^4 3^-4 4^2            ++-              n<=10000: violations 0 []; max digits 117
+[10/447 14s] open          w=3/2   1^-1 2^5 3^-3 4^2            ++-              n<=10000: violations 0 []; max digits 98
+[11/447 15s] open          w=0     1^-1 2^3 3^-3 4^1            ++-              n<=10000: violations 0 []; max digits 103
+[12/447 17s] proved (JYZ)  w=5/2   1^4 2^-3 3^4                 +-               n<=10000: violations 0 []; max digits 48
+[13/447 18s] open          w=1     1^-1 2^5 3^-3 4^1            ++-              n<=10000: violations 0 []; max digits 98
+[14/447 19s] open          w=1/2   1^4 3^-3                     +-+              n<=10000: violations 0 []; max digits 81
+[15/447 21s] open          w=1/2   1^-1 2^4 3^-2                ++-              n<=10000: violations 0 []; max digits 81
+[16/447 23s] open          w=3/2   1^-1 2^5 3^-4 4^3            ++-              n<=10000: violations 0 []; max digits 115
+[17/447 24s] open          w=1/2   1^4 2^-1 3^-2                +-+              n<=10000: violations 0 []; max digits 57
+[18/447 25s] open          w=0     1^-1 2^3 3^-2                ++-              n<=10000: violations 0 []; max digits 84
+[19/447 27s] open          w=-1    1^3 2^-2 3^-3                +-+              n<=10000: violations 0 []; max digits 94
+[20/447 28s] open          w=0     1^3 2^-1 3^-2                +-+              n<=10000: violations 0 []; max digits 67
+[21/447 29s] open          w=1/2   1^-1 2^5 3^-3                ++-              n<=10000: violations 0 []; max digits 99
+[22/447 30s] open          w=2     1^4 3^-2 4^2                 +-+              n<=10000: violations 0 []; max digits 47
+[23/447 32s] open          w=5/2   1^4 3^-2 4^3                 +-+              n<=10000: violations 0 []; max digits 44
+[24/447 33s] open          w=5/2   1^4 3^-3 4^4                 +-+              n<=10000: violations 0 []; max digits 76
+[25/447 35s] open          w=-1/2  1^4 2^-2 3^-3                +-+              n<=10000: violations 0 []; max digits 87
+[26/447 36s] proved (JYZ)  w=0     2^2 3^-1 4^-1                +0-              n<=10000: violations 0 []; max digits 53
+[27/447 36s] proved (JYZ)  w=1     2^3 3^-1                     +0-              n<=10000: violations 0 []; max digits 45
+[28/447 38s] open          w=3/2   1^4 3^-2 4^1                 +-+              n<=10000: violations 0 []; max digits 50
+[29/447 38s] proved (JYZ)  w=1/2   1^3 3^-2                     +-0              n<=10000: violations 0 []; max digits 63
+[30/447 40s] proved (JYZ)  w=-1/2  1^1 2^-1 3^-2 4^1            +-0              n<=10000: violations 0 []; max digits 81
+[31/447 41s] proved (JYZ)  w=-1/2  1^2 2^-1 3^-2                +-0              n<=10000: violations 0 []; max digits 75
+[32/447 42s] open          w=1/2   1^2 2^1 3^-2                 +--              n<=10000: violations 0 []; max digits 68
+[33/447 43s] open          w=1     1^2 2^2 3^-2                 +--              n<=10000: violations 0 []; max digits 64
+[34/447 44s] open          w=3/2   1^3 2^2 3^-2                 +--              n<=10000: violations 0 []; max digits 53
+[35/447 45s] open          w=2     1^3 2^3 3^-2                 +--              n<=10000: violations 0 []; max digits 47
+[36/447 46s] proved (JYZ)  w=0     1^1 2^1 3^-2                 +--              n<=10000: violations 0 []; max digits 76
+[37/447 47s] open          w=1/2   1^1 2^2 3^-2                 +--              n<=10000: violations 0 []; max digits 72
+[38/447 48s] open          w=0     1^1 2^3 3^-4                 +--              n<=10000: violations 0 []; max digits 111
+[39/447 49s] open          w=1     1^2 2^3 3^-3                 +--              n<=10000: violations 0 []; max digits 86
+[40/447 50s] open          w=1     1^2 2^4 3^-4                 +--              n<=10000: violations 0 []; max digits 104
+[41/447 51s] open          w=1     1^3 2^1 3^-2                 +--              n<=10000: violations 0 []; max digits 58
+[42/447 54s] open          w=-3/2  1^-1 2^1 3^3 4^-4 5^-2       +++-             n<=10000: violations 0 []; max digits 100
+[43/447 55s] open          w=1/2   1^-1 3^4 4^-3 5^1            +++-             n<=10000: violations 0 []; max digits 91
+[44/447 56s] open          w=5/2   1^3 2^4 3^-2                 +--              n<=10000: violations 0 []; max digits 40
+[45/447 58s] open          w=5/2   1^4 2^3 3^-2                 +--              n<=10000: violations 0 []; max digits 30
+[46/447 59s] open          w=3     1^4 2^4 3^-2                 +--              n<=10000: violations 0 []; max digits 9
+[47/447 61s] proved (JYZ)  w=1/2   1^-1 2^4 3^1 4^-3            ++--             n<=10000: violations 0 []; max digits 58
+[48/447 62s] open          w=1/2   1^-1 2^4 3^2 4^-4            ++--             n<=10000: violations 0 []; max digits 78
+[49/447 64s] proved (JYZ)  w=0     1^-1 2^1 3^3 4^-3            +++-             n<=10000: violations 0 []; max digits 85
+[50/447 66s] open          w=-1/2  1^-3 2^8 4^-5 5^-1           +++-             n<=10000: violations 0 []; max digits 71
+[51/447 69s] proved (JYZ)  w=-1/2  1^-3 2^8 3^1 4^-7            +++-             n<=10000: violations 0 []; max digits 103
+[52/447 70s] proved (JYZ)  w=0     1^-1 2^3 3^1 4^-3            ++--             n<=10000: violations 0 []; max digits 69
+[53/447 72s] open          w=0     1^-1 2^3 3^2 4^-4            ++--             n<=10000: violations 0 []; max digits 86
+[54/447 74s] proved (JYZ)  w=-1/2  1^-1 2^4 4^-4                ++--             n<=10000: violations 0 []; max digits 80
+[55/447 75s] proved (JYZ)  w=0     1^-1 2^2 4^-2 5^1            ++0+             n<=10000: violations 0 []; max digits 58
+[56/447 76s] proved (JYZ)  w=-1    1^1 2^1 3^-1 4^-3            +--+             n<=10000: violations 0 []; max digits 80
+[57/447 77s] proved (JYZ)  w=-1/2  1^1 2^1 4^-3                 +--+             n<=10000: violations 0 []; max digits 80
+[58/447 78s] proved (JYZ)  w=-1/2  1^1 2^2 3^-1 4^-3            +--+             n<=10000: violations 0 []; max digits 72
+[59/447 79s] proved (JYZ)  w=0     1^1 2^2 4^-3                 +--+             n<=10000: violations 0 []; max digits 71
+[60/447 81s] proved (JYZ)  w=1/2   1^1 2^3 4^-3                 +--+             n<=10000: violations 0 []; max digits 61
+[61/447 82s] proved (JYZ)  w=0     1^1 2^4 3^-1 4^-4            +--+             n<=10000: violations 0 []; max digits 73
+[62/447 83s] proved (JYZ)  w=1     1^1 2^4 4^-3                 +--+             n<=10000: violations 0 []; max digits 48
+[63/447 85s] open          w=-1    1^2 3^-1 4^-3                +--+             n<=10000: violations 0 []; max digits 85
+[64/447 86s] proved (JYZ)  w=-3/2  1^1 3^-1 4^-3                +--+             n<=10000: violations 0 []; max digits 88
+[65/447 87s] open          w=1/2   1^2 3^1 4^-2                 +--+             n<=10000: violations 0 []; max digits 64
+[66/447 88s] open          w=-1/2  1^2 2^1 3^-1 4^-3            +--+             n<=10000: violations 0 []; max digits 77
+[67/447 89s] proved (JYZ)  w=1/2   1^2 2^1 4^-2                 +--+             n<=10000: violations 0 []; max digits 54
+[68/447 90s] open          w=0     1^2 2^2 3^-1 4^-3            +--+             n<=10000: violations 0 []; max digits 67
+[69/447 92s] proved (JYZ)  w=0     1^1 2^3 3^-1 4^-3            +--+             n<=10000: violations 0 []; max digits 62
+[70/447 93s] proved (JYZ)  w=3/2   1^2 2^4 4^-3                 +--+             n<=10000: violations 0 []; max digits 40
+[71/447 95s] open          w=1/2   1^2 2^3 3^-1 4^-3            +--+             n<=10000: violations 0 []; max digits 57
+[72/447 96s] proved (JYZ)  w=1     1^2 2^3 4^-3                 +--+             n<=10000: violations 0 []; max digits 55
+[73/447 98s] open          w=1/2   1^2 2^4 3^-1 4^-4            +--+             n<=10000: violations 0 []; max digits 69
+[74/447 98s] proved (JYZ)  w=0     1^2 4^-2                     +--+             n<=10000: violations 0 []; max digits 65
+[75/447 99s] open          w=3/2   1^3 2^2 4^-2                 +--+             n<=10000: violations 0 []; max digits 29
+[76/447 101s] open          w=3/2   1^3 2^3 4^-3                 +--+             n<=10000: violations 0 []; max digits 49
+[77/447 102s] open          w=2     1^3 2^4 4^-3                 +--+             n<=10000: violations 0 []; max digits 30
+[78/447 103s] proved (JYZ)  w=1     1^2 2^2 4^-2                 +--+             n<=10000: violations 0 []; max digits 39
+[79/447 104s] open          w=1     1^3 2^1 4^-2                 +--+             n<=10000: violations 0 []; max digits 48
+[80/447 105s] open          w=1/2   1^3 2^-1 4^-2 5^1            +-++             n<=10000: violations 0 []; max digits 71
+[81/447 107s] proved (JYZ)  w=0     1^4 2^-1 4^-3                +-++             n<=10000: violations 0 []; max digits 85
+[82/447 108s] proved (JYZ)  w=-1    1^4 4^-6                     +-++             n<=10000: violations 0 []; max digits 120
+[83/447 110s] proved (JYZ)  w=-2    1^4 2^1 4^-9                 +-++             n<=10000: violations 0 []; max digits 146
+[84/447 111s] proved (JYZ)  w=-1/2  1^1 3^1 4^-3                 +---             n<=10000: violations 0 []; max digits 87
+[85/447 113s] open          w=0     1^-2 2^3 3^6 5^-7            +++--            n<=10000: violations 0 []; max digits 125
+[86/447 115s] open          w=0     1^-2 2^4 3^3 5^-5            +++--            n<=10000: violations 0 []; max digits 105
+[87/447 118s] open          w=1/2   1^-2 2^4 3^4 5^-5            +++--            n<=10000: violations 0 []; max digits 105
+[88/447 120s] open          w=1/2   1^-2 2^4 3^5 5^-6            +++--            n<=10000: violations 0 []; max digits 115
+[89/447 123s] open          w=1/2   1^-2 2^4 3^7 5^-8            +++--            n<=10000: violations 0 []; max digits 133
+[90/447 124s] open          w=0     1^-1 2^1 3^3 5^-3            +++--            n<=10000: violations 0 []; max digits 81
+TOTAL violations: 0 (rows 1..90 of 447, n <= 10000)

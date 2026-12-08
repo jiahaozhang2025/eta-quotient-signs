@@ -1,0 +1,85 @@
+\section{Expansions at the cusps}\label{sec:cusp}
+Throughout, $F=\prod_d(q^d;q^d)_\infty^{e_d}=\sum a(n)q^n$, $\mathcal D=\{d:e_d\ne0\}$ (a finite set),
+$L=\lcm\mathcal D$, $w=\frac12\sum e_d$, $\nu=1-w$, $\alpha=\frac1{24}\sum de_d$ and $N=n+\alpha$. Products and sums
+over $d$ run over $\mathcal D$. Powers $z^{u}$ with $\Re z>0$ and $u\in\R$ are principal values.
+
+Let $\cP(q)=1/(q;q)_\infty$. For coprime integers $h,k$ with $k\ge1$, let $h'$ satisfy $hh'\equiv-1\pmod k$. For
+$\Re z>0$, $q=e^{2\pi i(h+iz)/k}$ and $q_1=e^{2\pi i(h'+i/z)/k}$ one has
+\begin{equation}\label{eq:T}
+  \cP(q)=\omega_{h,k}\,z^{1/2}\exp\Bigl(\frac{\pi}{12k}\Bigl(\frac1z-z\Bigr)\Bigr)\cP(q_1),\qquad
+  \omega_{h,k}=e^{\pi i s(h,k)},
+\end{equation}
+where $s(h,k)$ is the Dedekind sum. This is \cite[Thm.~5.1]{Apostol}, whose variable $z$ is $kz$ in our notation.
+
+For $d\in\mathcal D$ put $g_d=\gcd(d,k)$, $h_d=dh/g_d$, $k_d=k/g_d$ and $z_d=dz/g_d$. Then $\gcd(h_d,k_d)=1$ and
+$q^d=e^{2\pi i(h_d+iz_d)/k_d}$. Let $h_d'$ satisfy $h_dh_d'\equiv-1\pmod{k_d}$. Define coefficients $c_d(j)$ by
+$\cP(x)^{-e_d}=(x;x)_\infty^{e_d}=\sum_{j\ge0}c_d(j)x^j$, and for $j=(j_d)_{d\in\mathcal D}\in\N_0^{\mathcal D}$ put
+$c_j=\prod_dc_d(j_d)\in\Z$.
+
+\begin{proposition}\label{prop:cusp}
+Let $\Delta(k)=-\sum_d e_dg_d^2/d$. For $\Re z>0$ and $q=e^{2\pi i(h+iz)/k}$,
+\begin{equation}\label{eq:cuspexp}
+  F(q)=\psi_{h,k}\,z^{-w}\,e^{2\pi\alpha z/k}\sum_{j\in\N_0^{\mathcal D}}c_j\,e^{2\pi i\Theta_j(h,k)}\,
+       \exp\Bigl(\frac{2\pi\mu_j(k)}{kz}\Bigr),\qquad
+  \mu_j(k)=\frac{\Delta(k)}{24}-\sum_d j_d\frac{g_d^2}{d},
+\end{equation}
+where $\psi_{h,k}=\prod_d\omega_{h_d,k_d}^{-e_d}(d/g_d)^{-e_d/2}$ and $\Theta_j(h,k)=\sum_dj_dh_d'/k_d$. The series
+converges absolutely. In particular $|\psi_{h,k}|=\rho_k:=\prod_d(d/g_d)^{-e_d/2}$.
+\end{proposition}
+
+\begin{proof}
+Apply \eqref{eq:T} to $\cP(q^d)$ with $(h,k,z)$ replaced by $(h_d,k_d,z_d)$, and raise to the power $-e_d$:
+\[
+  (q^d;q^d)_\infty^{e_d}=\omega_{h_d,k_d}^{-e_d}\,z_d^{-e_d/2}\,
+  \exp\Bigl(-\frac{\pi e_d}{12k_d}\Bigl(\frac1{z_d}-z_d\Bigr)\Bigr)\sum_{j_d\ge0}c_d(j_d)\,e^{2\pi ij_dh_d'/k_d}
+  e^{-2\pi j_d/(k_dz_d)} .
+\]
+Since $d/g_d>0$, $z_d^{-e_d/2}=(d/g_d)^{-e_d/2}z^{-e_d/2}$, and the product over $d$ of these factors is
+$\prod_d(d/g_d)^{-e_d/2}\cdot z^{-w}$. Next, $z_d/k_d=dz/k$ and $1/(k_dz_d)=g_d^2/(dkz)$. Hence the product of the
+exponential prefactors is
+\[
+  \exp\Bigl(\frac{\pi z}{12k}\sum_de_dd-\frac{\pi}{12kz}\sum_de_d\frac{g_d^2}{d}\Bigr)
+  =\exp\Bigl(\frac{2\pi\alpha z}{k}\Bigr)\exp\Bigl(\frac{2\pi}{kz}\cdot\frac{\Delta(k)}{24}\Bigr),
+\]
+and $e^{-2\pi j_d/(k_dz_d)}=\exp(-\frac{2\pi}{kz}j_dg_d^2/d)$. Multiplying out gives \eqref{eq:cuspexp}. Since
+$\Re(1/z_d)>0$, each $|e^{2\pi i(h_d'+i/z_d)/k_d}|<1$, so each of the finitely many series converges absolutely, and
+so does their product.
+\end{proof}
+
+We call the terms of \eqref{eq:cuspexp} with $\mu_j(k)>0$ \emph{principal} at $h/k$, and the others
+\emph{non-principal}.
+
+\begin{lemma}\label{lem:principal}
+\begin{enumerate}
+\item[(a)] For each $k$ there are finitely many $j$ with $\mu_j(k)>0$. The numbers $\Delta(k)$, $\rho_k$ and the set of
+pairs $(\mu_j(k),c_j)$ with $\mu_j(k)>0$ depend on $k$ only through $g=\gcd(k,L)$.
+\item[(b)] For a principal index $t$ (that is, $\mu_t(k)>0$) and $n\in\Z$ put
+\begin{equation}\label{eq:K}
+  K_{k,t}(n)=\sum_{\substack{h\bmod k\\ \gcd(h,k)=1}}e^{-2\pi inh/k}\,\psi_{h,k}\,c_t\,e^{2\pi i\Theta_t(h,k)}
+  =c_t\rho_k\sum_{h}\exp\bigl(\pi i\varphi_{h,t}(n)\bigr),
+\end{equation}
+with $\varphi_{h,t}(n)=-\sum_de_ds(h_d,k_d)+2\Theta_t(h,k)-2nh/k\in\Q$. Then $K_{k,t}(n)$ depends only on $n\bmod k$, is
+a real number, and satisfies $|K_{k,t}(n)|\le\varphi(k)\rho_k|c_t|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $g_d\ge1$, $\mu_j(k)\le\Delta(k)/24-\sum_dj_d/d$, so $\mu_j(k)>0$ only for finitely many $j$. For
+$d\in\mathcal D$ we have $d\mid L$, so $g_d=\gcd(d,k)=\gcd(d,\gcd(k,L))$, and every quantity in (a) is a function of
+the $g_d$.
+
+(b) The summand depends on $h$ only modulo $k$: $h_d\bmod k_d$, $h_d'\bmod k_d$ and $s(h_d,k_d)$ are determined by
+$h\bmod k$, and so is $e^{2\pi i\Theta_t}$. Dependence on $n\bmod k$ is clear. Replacing $h$ by $-h$ replaces $h_d$ by
+$-h_d$ and $h_d'$ by $-h_d'$, and $s(-h_d,k_d)=-s(h_d,k_d)$; hence $\varphi_{-h,t}(n)\equiv-\varphi_{h,t}(n)\pmod 2$.
+As $h\mapsto-h$ is an involution of $(\Z/k\Z)^\times$, the sum in \eqref{eq:K} equals its complex conjugate (note
+$c_t\in\Z$, $\rho_k>0$). The bound is the triangle inequality.
+\end{proof}
+
+\begin{remark}\label{rem:ligozat}
+Since $c_0=1$ and $\mu_0(k)=\Delta(k)/24\ge\mu_j(k)$ for all $j$, the expansion \eqref{eq:cuspexp} has a principal term
+at $h/k$ if and only if $\Delta(k)>0$. Together with Lemma~\ref{lem:vertical} below this shows that
+$\prod_d\eta(d\tau)^{e_d}$ is holomorphic at every cusp if and only if $\sum_de_d\gcd(d,k)^2/d\ge0$ for every
+$k\mid L$. For eta quotients of integral weight satisfying the hypotheses of the theorem of Gordon, Hughes and
+Newman this is Ligozat's criterion \cite[Thm.~1.65]{Ono}; the argument here needs neither hypothesis, and applies in
+every weight $w\in\frac12\Z$.
+\end{remark}

@@ -1,0 +1,23 @@
+# Material by other authors: kept on the local machine only, not in the repository.
+#   source_2409.07164v1.pdf, source.txt  = BHHK's arXiv PDF and its pdftotext output (input of scripts/parse_table.py;
+#                                         the parsed rows are in data/rows_pdf_*.txt)
+#   han_version/                         = G.-N. Han's PDF of the published table, and its text
+#   render/                              = page images of those PDFs, used for checking the table by eye
+source.txt
+source_*.pdf
+han_version/
+render/
+
+# Work directories of repro/run_all.py (each rerun copies everything there)
+repro/rerun/
+
+# LaTeX build products (the logs contain local paths)
+writeup/*.aux
+writeup/*.log
+writeup/*.out
+writeup/*.toc
+writeup/paper_draft0_before_rewrite.pdf
+
+# Python
+__pycache__/
+*.pyc

@@ -1,0 +1,197 @@
+# Independent review of the weight ≤ −1/2 certificates (2026-12-06)
+
+The reviewer was a separate agent, briefed to look for gaps adversarially. It had read access to `method.md`, `certify.py`
+and `zuckerman.py` and could run its own scripts, but did not edit project files. This is a condensed record of
+its report and of what was done about each point.
+
+## Verdict
+No gap found. The 162 open rows and 13 JYZ control rows are valid proofs, **conditional on Zuckerman's exact
+formula in the z^{−w} normalization** (method.md §2).
+
+## Findings and resolution
+
+| # | Severity | Finding | Resolution |
+|---|---|---|---|
+| 1 | minor (presentation) | BHHK Thm 2.2 as printed, with BHHK's own convention F((h+iz)/k) = χ(−iz)^{−κ}F_ρ, appears to give e^{πi/4}p(n) for F = 1/η, i.e. a missing factor i^κ. method.md also wrote "weight −κ"; in BHHK κ is the weight itself. | method.md §2 reworded: the dependency is now stated as Zuckerman's theorem in the z^{−w} normalization (the one confirmed numerically), and the reviewer's i^κ remark is recorded as unverified by me. Notation fixed. |
+| 2 | minor (interval rigor) | `certify.py` took `max()` over Arb balls. When balls overlap, Python's max can return a ball whose upper end is below the true maximum, by about 2^−190 relative. | Fixed: Kmax is now the maximum of the exact upper endpoints. |
+| 3 | minor/risk (provenance) | The pattern certified for each row was the shortest header pattern its computed signs obey, not the printed row-to-header assignment. | Fixed: `data/pattern_provenance.csv` now records the printed pattern for all 447 rows. 368 rows equal the v1 HTML header assignment. The other 79 (the 18 rows whose v1 header was wrong and the 61 rows past the truncated HTML) were checked by eye on the rendered 2025 PDF, pp. 19–23. All 447 agree. |
+| 4 | minor | `batch_certify.py` did not check that the exact data obey the pattern. | Fixed: both batch scripts now assert that the pattern equals the printed one and appears in the `matched` column (exact coefficients, n ≤ 10⁴). |
+
+## What the reviewer checked independently
+- **§1 cusp expansions:** compared directly in mpmath for 5 rows, k up to 60, all h, two values of z. Worst
+  relative difference was 3e−28.
+- **§2:** the circle-method integral was re-derived. Summing k ≤ 120 reproduces exact a(n) at n = 5, 37 and 523 for
+  three rows.
+- **§3 Bessel bounds (U), (U0), (L):** re-proved, then tested for ν = 1/2…19/2 and y from 1e−4 to 1e3.
+- **§4 exact tests:**
+  - `sqrt_cyclo` is correct for all squarefree m ≤ 400.
+  - exact_w = k^{ν−1}ρ_k for every explicit term.
+  - `cyclo_is_zero` agrees with numerics on 300 random cases.
+- **§5:** every error term is accounted for, and the constants, the monotonicity and the binary search are right.
+- **Subclass logic:** the subclasses cover each residue class completely. Undecidable cases raise errors rather than
+  certify.
+- **Reruns:**
+  - all 175 certificates reproduce n₀;
+  - 8 removed v1 rows certified against their wrong v1 patterns all fail with CONFLICT;
+  - an independent plain-integer expansion confirms every pattern for n ≤ 1000;
+  - `selfcheck.py` on 4 rows finds no violation (worst ratio 0.967).
+
+## Not checked by anyone yet
+- Zuckerman's original paper and its hypotheses.
+- Whether the 162 rows are really open, i.e. not proved elsewhere besides JYZ.
+
+
+---
+
+# Review 3: weight ≥ 0 certificates (`method_pos.md`, `certify_pos.py`), 2026-12-06
+
+**Verdict: no gap affecting any of the 216 PROVED weight ≥ 0 certificates (173 open rows).** One latent soundness hole
+and three minor items were found; all are fixed. The batch was rerun with no change to any n₀ or verdict
+(`data/certify_w_pos_before_review3.csv` vs `data/certify_w_pos.csv`).
+
+| # | finding | resolution |
+|---|---|---|
+| 1 | **Latent gap.** A faster group that cancels only as a group needs all its arcs in the Farey sum, but N ≥ s·k² was enforced only for the main group. No current w ≥ 0 subclass triggers it. 23 subclasses of w ≤ −1/2 rows would, if those rows were rerun with this method. | `certify_pos.py` now requires N ≥ s·k² for the largest modulus among the main group and the non-termwise-vanishing faster terms; documented in method_pos.md §5. |
+| 2 | S_max, B_max took the max of balls with `>` (it could pick the wrong ball if two overlap) | fold upper endpoints |
+| 3 | §1 said dφ = dz/(ik); orientation not explained | wording fixed |
+| 4 | the batch did not cross-check zero residues against `zero_proofs.csv` | assert added (verdict downgraded if not PROVED) |
+| 5 | Note: the bounds are nearly sharp in places (ratio up to 0.99 at n ≈ 1500); the range K₀ < k ≤ Q is never active at the certified n₀ | no change; do not tighten constants |
+
+How the reviewer checked:
+- re-derived §1–§5 by hand;
+- independent mpmath code with its own Dedekind sums: the cusp expansion matches the product to 1e−26;
+- |a − S_Q| ≤ E_P + E_R for 6 rows (w = 0 … 4) at four (r, s) settings;
+- on every arc, the principal integral stays within 0.94 of the completion bound;
+- a pointwise chain test on about 13,000 points in 9 rows, with K₀ = 60 and 4–10: no violations;
+- reproduced n₀ for two rows.
+
+Not checked: the `certify.Row` internals (they were covered by review 1).
+
+# Review 4: holomorphic residue identities (`holomorphic_residues.md`, `holo_identity.py`), 2026-12-06
+
+**Verdict: no GAP, no RISK.** Full report: `review_holo.md`; the reviewer's scripts are in `review_holo/`.
+
+How the reviewer checked:
+- Recomputed every multiplier statement with Knopp's Jacobi-symbol formula, with no Dedekind sums.
+- Checked the Eisenstein transformations numerically to 1e−46 and the identities as functions near cusps.
+- Recounted the cusps independently.
+- Recomputed coefficients by a log-derivative recurrence: exact to n = 3000 and modulo two primes to 40000.
+- Redid the sign algebra by hand.
+
+The notes are all applied:
+- asserts for the Eisenstein hypotheses, the constant-term weighting, a nonzero residue class, and integral α ≥ 0;
+- doc wording on the holomorphy of Θ_R and on what D's multiplier is;
+- the row-3 n₀ (141 needs `60 1/8 1/2`), with logs saved in `data/certify_pos_holo_rows.log`;
+- headline wording;
+- the citation of Thm 4.6.2 for weight 2.
+
+Row `1^4 2^4 3^-2` (`holo_row144.py`) was added after this review; it is covered by review 5.
+
+# Review 5: Hecke-decomposition proof of `1^4 2^4 3^-2` (`holo_row144.py`), 2026-12-06
+
+**Verdict: no GAP, no RISK; the PROVED verdict stands.** Full report: `review_row144.md`; the reviewer's scripts are in
+`review_row144/`. All notes are applied and the script was rerun: PROVED, `data/holo_row144.log`.
+
+| # | note | resolution |
+|---|---|---|
+| 1 | The case-A admissibility filter (purely imaginary a, \|a\| ≤ 6) decides the two T₅ = −2 components, but the write-up did not say so | write-up §3 step 7 states both filters, why the true case always survives, and the case-A bound |
+| 2 | The threshold was off by one: N ≥ 114 means n ≥ 29, not 28 | fixed in the script (ceiling) and in all documents; harmless, since the exact check runs to 250000 |
+| 3 | The W(b) closed form was asserted but not derived | derivation added (§3 step 6); the reviewer confirmed it exactly for b ≤ 200 |
+| 4 | Level 864 for the depleted series was not justified | justified in step 4 (144 would suffice) |
+| 5 | The classification wording was backwards | the 6 components are cuspidal because T₅ ∉ {±26}; \|T₅\| ≤ 10 is only a consistency check |
+| 6 | The script did not check its own hypotheses | asserts added for BCOEF/PMAX vs the Sturm bounds, the GHN conditions and character, and Ligozat; constant term of T_m g made explicit; max of balls via upper endpoints. PMAX = 101 is now rejected |
+| 7 | Conservative choices: g is already on Γ₀(72), and Li gives \|a₃\| = √3 | no change |
+
+How the reviewer checked:
+- Independent coefficients by an exact recurrence (n ≤ 3000) and a Jacobi/Gauss route (n ≤ 425000): no mismatches,
+  and the pattern holds to 425000.
+- mpmath check of the modularity of g.
+- The Hecke decomposition redone in a different basis.
+- g_μ(N) = λ_μ(N′)u_μ(b) verified for odd N ≤ 34693.
+- Deligne consistency of the cusp eigenvalues for p ≤ 34693.
+- The full inequality checked pointwise for N ≤ 1.7·10⁶: a margin of at least 1.887.
+- The constants 9/π² and max d(N′)/N′^{1/3} = 1.2228.
+
+Not checked: the cited theorems themselves, and which newforms the components are (no network or LMFDB access).
+
+# Review 6: weight ≤ −1/2 without Zuckerman (`method_neg_finite.md`, `certify_neg_finite.py`), 2026-12-07
+
+**Verdict: no GAP; every PROVED verdict in `data/certify_w_neg_finite.csv` is justified.** Full report:
+`review_neg_finite.md`; the reviewer's scripts are in `review_neg_finite/`. All notes are applied and the batch was
+rerun: 199/199 open and 26/26 JYZ rows PROVED. Every n₀ is ≤ 6454. The only change from the previous run is
+`1^3 2^2 3^-6 4^-9 5^-5`, whose n₀ went from 15811 to 6454 at the new grid point (1/2, 4). The previous run is kept as
+`data/certify_w_neg_finite_before_review6.csv`.
+
+| # | label | note | resolution |
+|---|---|---|---|
+| 1 | LATENT | The batch's `kreq>kmain` note compared row-wide maxima, so it never fired. 23 subclasses in 6 rows have kreq > k_main. The requirement itself was enforced and never binds (N₀ ≥ 114, s·kreq² ≤ 16) | note computed per subclass; it now reports the 23 subclasses |
+| 2 | MINOR | The outlier's CSV verdict still said "needs exact check to n0" | resolved by #4: it is PROVED within 10⁴ |
+| 3 | MINOR | method §4 said the exact check stops at 10⁴, without the 32768 extension; README not updated | wording fixed; README updated |
+| 4 | MINOR | One uniform C_w from y_min makes the (a) bound loose for large m; s = 4 raises y_min | (1/2, 4) added to the grid; the outlier's n₀ is now 6454 |
+| 5 | MINOR | `validate_neg.py` cannot separate I_{w−1} from I_{1−w} | stated in method §5; the order is settled by Lemma A and `check_bessel_neg.py` |
+| 6 | MINOR | The sin(νπ) wording | now says that only \|sin νπ\| = 1 is used |
+
+How the reviewer checked:
+- Re-derived §1–4 and matched them to the code line by line.
+- Independent mpmath recomputation of S′_max (agrees to 1e−45) and C_w (12 digits).
+- Quadrature of the ray and arc integrals in 2814 cases: worst ratio 0.92 of the bound.
+- Bessel bounds checked in 372 (w, μ_min·s) cases.
+- Whole-chain pointwise test at 45,768 points with exact a(n): max ratio 0.985, and the sign is right wherever the
+  chain certifies.
+- Reruns at 7 parameter sets and K₀ ∈ {30, 60, 100}: all 225 rows certify, and none flips.
+- An independent multimodular (CRT) exact sign check of all 225 rows to n = 10001 (the outlier to 32768), and of 11
+  rows to 30000.
+
+Not checked by the reviewer: the w-independent parts reviewed in reviews 1 and 3 (Farey dissection, cusp expansion,
+B′ majorant, Row internals), apart from spot checks.
+
+## Write-up accuracy check (2026-12-07)
+An independent agent checked `writeup/paper.tex` against these notes, the data and the scripts. The full table of
+findings and fixes is in `writeup/NOTES.md`. Three findings correct these project notes, not only the draft:
+- **README item 1 (v1 rows) was wrong.** Three of the 21 removed v1 rows are true as printed in v1: `2^-1 3^-1 4^2`
+  (+0+), `1^-1 3^3 4^-1` (+++0) and `1^-4 2^10 4^-5` (+++0). Each obeys its v1 header for n ≤ 20000 (re-checked by me
+  with `signs.EtaCoeffs`). `certify_pos.py` and `zero_proof.py` prove them, with n₀ = 92, 130 and 653.
+- **`zero_residues.md` §6:** the largest coefficient bound is 384 (JYZ row `1^-3 2^9 3^1 4^-6`), not 96. Over the
+  open rows it is 60. Harmless: the exact data go to 10⁴.
+- **Median n₀ for w ≤ −1/2:** 292 over the 199 open rows; the 287 quoted earlier included the 26 JYZ controls.
+- **Exact signs for all 447 rows by CRT (2026-12-07).** Review 6's multimodular check (`review_neg_finite/exact_crt.py`)
+  covered only the 225 rows of weight ≤ −1/2. `scripts/exact_crt_all.py` ran it on all 447 rows for n ≤ 10⁴:
+  0 violations, largest coefficient 190 digits (logs `data/exact_crt_all_*.log`). The first run stopped after
+  row 251 when its background shell exited; rows 252–447 were rerun in four chunks.
+
+# Review 7: referee review of the full paper (`writeup/paper.tex`), 2026-12-08
+
+**Setup.** A fresh agent read the paper source, the programs, the data and the logs. It was told not to open
+`proofs/`, `writeup/NOTES.md`, `README.md` or the earlier review files, so it saw none of our own conclusions. It
+modified nothing, and its only writes were scratch scripts.
+
+**Verdict.** The mathematics is sound; minor revision. It checked every lemma, proposition and theorem in §§2–7 line
+by line and found no mathematical error. The code implements what each Computation says, with the stated parameters.
+It found one real defect in the proof chain (finding 1) and a dozen minor points. All are fixed.
+
+| # | kind | finding | fix |
+|---|---|---|---|
+| 1 | GAP | The proof of Thm 1.1 cited Comp. `comp:exact`(b), the multimodular CRT check. CRT gives the true a(n) only if \|a(n)\| < M/2 is known in advance. The code checks \|a(n)\| < M/2^40 only *after* reconstruction, which is evidence, not proof. No simple a-priori bound closes the gap: the saddle-point majorant exceeds M/2 for 10 rows at n = 10⁴. The exact `fmpz` computation (a) is a valid proof and gives the same signs. | New `scripts/check_signs.py`: exact `fmpz_series`/`fmpz_poly` coefficients (routines of `signs.py`) and an explicit check sgn a(n) = s_{n mod P} for all 447 rows, n ≤ 10⁴. Result: 0 violations; largest \|a(n)\| has 190 digits (`data/check_signs_10000.log`, 34 s). Comp. `comp:exact`(a) is now this program. §8.4 cites (a). (b) and (c) are labelled cross-checks, and (b) says why it is not a proof. The driver step `signs` runs `check_signs.py` and is now in `--quick`. Comp. `comp:v1` and `comp:row144` already used exact `fmpz` coefficients (checked). |
+| 2 | ERROR | Remark `rem:jyz`: "29 of them whose pattern contains a 0" should be 28. One of the 29 JYZ zero rows, `1^4 2^2 4^-2`, is a BHHK-holomorphic row and is not among the 69 certified. | 28. |
+| 3 | ERROR | §8.4 case 1: "(79 rows)" should be 78, for the same reason. | 78. Case 4 now also notes that Prop `prop:zero` proves the zero classes of `1^4 2^2 4^-2` independently. |
+| 4 | MINOR | Prop `prop:v1` cites Thm `thm:cert` and Prop `prop:zero` for rows outside Table A.1, but both were stated only for Table A.1 rows. | Both statements (and the proof of `thm:cert`) now include the rows and patterns of Prop `prop:v1` handled by Comp. `comp:v1`, which runs the same programs. |
+| 5 | MINOR | "Ligozat's formula [Ono, Thm 1.65]" was applied to θ³ (weight 3/2); Ono states it for integral-weight eta quotients under the hypotheses of Thm 1.64. | Comp. `comp:holo2` step 3 now cites Remark `rem:ligozat`. That remark proves the criterion from Prop `prop:cusp` and Lemma `lem:vertical` in every weight, and says how it relates to Ono's statement. The uses at weight 3 on Γ₀(144) stay as they were. |
+| 6 | MINOR | Author notes ("[Theorem numbers … confirmed only from papers citing the book]", "[… cited from the arXiv version]") were printed in the bibliography. | Removed from the paper; kept in `writeup/NOTES.md` item 8 for the user. |
+| 7 | MISMATCH | Comp. `comp:exact`(b) said "about 14 minutes", but the recorded logs summed to about 41 minutes. `data/exact_crt_all_1_251.log` was a renamed, truncated full run (no TOTAL line, a hand-added note). | The recorded CRT logs are replaced by the five genuine chunk logs of the full repro run of 2026-12-08 (812 s in all). Every per-row line is identical to the old logs (checked; the driver also compared them). The old logs were moved to `data/superseded_2026-12-07/`, with a README. |
+| 8 | MINOR | Threshold for `1^4 2^4 3^-2`: the proof said N ≥ 113, while Comp. `comp:row144` and the remark said N ≥ 114. | The proof now says D > 112.3, i.e. n ≥ 28, in particular n ≥ 29. The computation and the remark say the program's threshold is D ≥ 114 (also n ≥ 29). |
+| 9 | MINOR | Lemma `lem:Bmaj`: J_t was a scalar but X^{J_t} was defined through a multi-index. | Written e^{−2πξJ_t}, with J_t ≥ 0 noted. The proof shows ∏ X_d^{j_d} = e^{−2πξJ_j}. |
+| 10 | MINOR | Notation clashes: η as χ₋₃; α as a root; μ, ρ_b; N = 4n+1 in §7.3 against N = n+α; b as both coefficient and exponent. | §7.1: χ₋₃ is now ω. §7.3: D = 4n+1 = 3^ν D′ (ν = 3-adic valuation), coefficients b(D), ϱ_ν, roots β₁, β₂, constants C₁, C₂. Comp. `comp:holo1` now says why 864 is used (every level uvt divides it). Kept on purpose: (r, s) as dissection parameters, which match the code; μ as the index of the §7.3 components. |
+| 11 | MINOR | Lemma `lem:valence`: κ is the index in SL₂(ℤ) and −I ∉ Γ′, so the bound is twice the usual Sturm bound. | A remark after the lemma says so. |
+| 12 | MINOR | The proof of Prop `prop:zero` uses Lemma `lem:vertical` for G_r without checking its expansion hypothesis. | New paragraph in §6.2: with z′ = i/(cτ′+d), Prop `prop:cusp` (valid for complex z with Re z > 0) gives the required absolutely convergent expansion of (cτ′+d)^{−w} G_r(gτ′); the factor e^{2παz/k} cancels against q^α. |
+| 13 | NOTE | In case A of Lemma `lem:row144struct`, the data u(1..8) also fit the recurrence; only Deligne's bound excludes it. | A sentence added (checked: a = ∓4√−3 reproduces u(4) = −54/7). |
+
+**Checked after the fixes.**
+- The paper compiles twice with no errors, no overfull boxes and no undefined references; it is now 41 pages.
+- Driver steps `signs` (with `check_signs`) and `exact_crt` PASS against the new recorded files.
+- `repro/run_all.py --quick` (6 steps, now including `check_signs`) PASS on 2026-12-08. The other steps are unchanged
+  since the full run of the same day (13/13 PASS, `repro/full_run_2026-12-08.txt`).
+- §7.3 rename: the diff was read line by line. The conductors u, v in "uvt" were left untouched; a first attempt that
+  used v for the exponent was reverted for that reason.
+
+**Not checked by the referee:** the journal versions of [Ono], [HHMWXY] and [BHHKhol] (theorem numbers); the 2026
+arXiv references (no internet use).

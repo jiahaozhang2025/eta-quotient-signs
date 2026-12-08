@@ -1,0 +1,3 @@
+1^3 2^2 3^-6 4^-9 5^-5       +--+--++--++   w=-15/2  tested=2970 certified-points=557 max E/T=5.432e-05 at (n,M,r2,x)=(2999, 12, 11, 198.55925995585875) violations=0
+1^3 2^-4 3^-2 5^-10          +-+-+--+++     w=-13/2  tested=2964 certified-points=2635 max E/T=8.461e-01 at (n,M,r2,x)=(2999, 10, 9, 197.91142563834595) violations=0
+total violations: 0

@@ -1,0 +1,83 @@
+\section{Bessel function bounds}\label{sec:bessel}
+Put $f(y)=e^y/\sqrt{2\pi y}$ for $y>0$. We use the integral representation
+\begin{equation}\label{eq:Iint}
+  I_\nu(y)=\frac{(y/2)^\nu}{\sqrt\pi\,\Gamma(\nu+\frac12)}\int_{-1}^1e^{yt}(1-t^2)^{\nu-1/2}\,dt\qquad(\nu>-\tfrac12,\ y>0)
+\end{equation}
+\cite[10.32.2]{DLMF}, and write $P(\sigma,u)=\gamma(\sigma,u)/\Gamma(\sigma)$ for the regularized lower incomplete gamma
+function.
+
+\begin{lemma}\label{lem:bessel}
+Let $\nu\ge\frac12$.
+\begin{enumerate}
+\item[(U)] $I_\nu(y)\le f(y)$ for all $y>0$.
+\item[(L)] For $x\ge x_0\ge1$, $I_\nu(x)\ge f(x)\,\ell_\nu(x_0)$, where
+$\ell_\nu(x_0)=\bigl(1-\frac1{2\sqrt{x_0}}\bigr)^{\nu-1/2}P\bigl(\nu+\frac12,\sqrt{x_0}\bigr)$ is increasing in $x_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Substitute $t=1-u$ in \eqref{eq:Iint}: the integral becomes $e^y\int_0^2e^{-yu}(u(2-u))^{\nu-1/2}du$.
+
+(U): Since $\nu-\frac12\ge0$ and $u(2-u)\le2u$, the integral is at most
+$e^y\int_0^\infty e^{-yu}(2u)^{\nu-1/2}du=e^y2^{\nu-1/2}\Gamma(\nu+\frac12)y^{-\nu-1/2}$, and
+$\frac{(y/2)^\nu}{\sqrt\pi}2^{\nu-1/2}y^{-\nu-1/2}=(2\pi y)^{-1/2}$.
+
+(L): Keep only $0\le u\le u_0:=x^{-1/2}\le1$. There $u(2-u)\ge u(2-u_0)$, so the integral is at least
+$e^x(2-u_0)^{\nu-1/2}\int_0^{u_0}e^{-xu}u^{\nu-1/2}du=e^x(2-u_0)^{\nu-1/2}x^{-\nu-1/2}\gamma(\nu+\frac12,\sqrt x)$. Hence
+$I_\nu(x)\ge f(x)(1-\frac{u_0}2)^{\nu-1/2}P(\nu+\frac12,\sqrt x)=f(x)\ell_\nu(x)$. Both factors of $\ell_\nu$ increase,
+so $\ell_\nu(x)\ge\ell_\nu(x_0)$.
+\end{proof}
+
+The main terms of Theorem~\ref{thm:dissection} involve $I_{w-1}$, whose order is negative when $w<1$. The weights
+that occur are half-integers.
+
+\begin{lemma}\label{lem:besselall}
+For each half-integer $w$ there are a constant $C_w$, a number $y_{\min}\ge0$ and an increasing function
+$\ell=\ell^{(w)}$ such that
+\[
+  |I_{w-1}(y)|\le C_w\,f(y)\quad(y\ge y_{\min}),\qquad I_{w-1}(x)\ge f(x)\,\ell(x_0)\quad(x\ge x_0\ge1),
+\]
+namely:
+\begin{center}
+\begin{tabular}{llll}
+\hline
+weight & $C_w$ & $y_{\min}$ & $\ell(x_0)$\\
+\hline
+$w\ge\frac32$ & $1$ & $0$ & $\ell_{w-1}(x_0)$\\
+$w=1$ & $\pi/2$ & $0$ & $\operatorname{erf}(\pi\sqrt{x_0/2})$\\
+$w=\frac12$ & $2$ & $0$ & $1$\\
+$w\le0$ integral & $1$ & $0$ & $\ell_{1-w}(x_0)$\\
+$w<0$ half-integral & $1+2e^{-2y_*}p_m(y_*)$ & $y_*$ (any $y_*>0$) & $\ell_{1-w}(x_0)-2e^{-2x_0}p_m(x_0)$\\
+\hline
+\end{tabular}
+\end{center}
+Here, for half-integral $w<0$, $m=\frac12-w$ (so $1-w=m+\frac12$) and
+$p_m(y)=\sum_{j=0}^m\frac{(m+j)!}{j!\,(m-j)!}(2y)^{-j}$.
+\end{lemma}
+
+\begin{proof}
+For $w\ge\frac32$ the order is $\ge\frac12$, and Lemma~\ref{lem:bessel} applies.
+
+For $w=1$: $I_0(y)=\frac1\pi\int_0^\pi e^{y\cos\theta}d\theta$ and $\cos\theta=1-2\sin^2\frac\theta2$. Since
+$\frac\theta\pi\le\sin\frac\theta2\le\frac\theta2$ on $[0,\pi]$,
+\[
+  \frac{e^y}\pi\int_0^\pi e^{-y\theta^2/2}d\theta\le I_0(y)\le\frac{e^y}\pi\int_0^\infty e^{-2y\theta^2/\pi^2}d\theta .
+\]
+The right side is $\frac\pi2f(y)$ and the left side is $\operatorname{erf}(\pi\sqrt{y/2})f(y)$.
+
+For $w=\frac12$: $I_{-1/2}(y)=\sqrt{2/(\pi y)}\cosh y=f(y)(1+e^{-2y})$ \cite[10.39.1]{DLMF}.
+
+For $w\le0$ integral: $I_{w-1}=I_{1-w}$ \cite[10.27.1]{DLMF}, of order $\ge1$.
+
+For $w<0$ half-integral: $I_{-\nu}=I_\nu+\frac2\pi\sin(\nu\pi)K_\nu$ \cite[10.27.2]{DLMF} with $\nu=1-w=m+\frac12$,
+and $K_{m+1/2}(y)=\sqrt{\pi/(2y)}\,e^{-y}p_m(y)$ \cite[10.47.9, 10.49.1, 10.49.12]{DLMF}. Hence
+$\frac2\pi K_{m+1/2}(y)=f(y)\cdot2e^{-2y}p_m(y)$, and $|\sin(\nu\pi)|=1$. The function $e^{-2y}p_m(y)$ is decreasing,
+since every term of $p_m$ is a positive multiple of a nonpositive power of $y$. So for $y\ge y_*$,
+$|I_{w-1}(y)|\le I_{m+1/2}(y)+f(y)2e^{-2y_*}p_m(y_*)\le C_wf(y)$ by (U), and for $x\ge x_0\ge1$,
+$I_{w-1}(x)\ge I_{m+1/2}(x)-f(x)2e^{-2x_0}p_m(x_0)\ge f(x)\ell(x_0)$ by (L). The function $\ell$ is increasing as a sum
+of increasing functions.
+\end{proof}
+
+In the application, every Bessel argument in \eqref{eq:dissection} satisfies
+$y=4\pi\sqrt{\mu_tN}/k\ge4\pi\sqrt{\mu_ts}$, because $k\le Q\le\sqrt{N/s}$. For half-integral $w<0$ we therefore take
+$y_*=y_{\min}=4\pi\sqrt{\mu_{\min}s}$, where $\mu_{\min}$ is the least principal $\mu_t(g)$ over all $g\mid L$.

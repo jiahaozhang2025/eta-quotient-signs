@@ -1,0 +1,30 @@
+1^5 2^2 3^-3, n = 2 mod 6: G_r = Eisenstein combination
+    Gamma0(864) cap Gamma1(6): index 3456, 1829 generators, 48 cusp classes; translates share each multiplier
+    multiplier of g = chi_12(d) on Gamma': True; Eisenstein levels divide 864: True
+    constant term of E' = L(1-k, B) * 0 / 2 (needs 0): True
+    principal parts of g_R vanish at all cusps: True
+    coefficients of D with exponent <= 576.0 all zero: True
+    => PROVED  (1.0s)
+1^5 2^2 3^-3, n = 5 mod 6: G_r = Eisenstein combination
+    Gamma0(864) cap Gamma1(6): index 3456, 1829 generators, 48 cusp classes; translates share each multiplier
+    multiplier of g = chi_12(d) on Gamma': True; Eisenstein levels divide 864: True
+    constant term of E' = L(1-k, B) * 0 / 2 (needs 0): True
+    principal parts of g_R vanish at all cusps: True
+    coefficients of D with exponent <= 576.0 all zero: True
+    => PROVED  (0.7s)
+1^2 2^1 3^-2 4^2, exponent 4n+1 = 9 mod 24: g_R = -1(Theta_R/24 + Theta9_R/8)
+    Gamma0(576) cap Gamma1(24): index 9216, 5164 generators, 192 cusp classes; translates share each multiplier
+    comparison ((1, -6), (2, 15), (4, -6)): same multiplier as g: True; holomorphic at all cusps: True
+    comparison ((9, -6), (18, 15), (36, -6)): same multiplier as g: True; holomorphic at all cusps: True
+    principal parts of g_R vanish at all cusps: True
+    coefficients of D with exponent <= 1152.0 all zero: True
+    => PROVED  (11.9s)
+1^2 2^1 3^-2 4^2, exponent 4n+1 = 21 mod 24: g_R = 1(Theta_R/24 + Theta9_R/8)
+    Gamma0(576) cap Gamma1(24): index 9216, 5164 generators, 192 cusp classes; translates share each multiplier
+    comparison ((1, -6), (2, 15), (4, -6)): same multiplier as g: True; holomorphic at all cusps: True
+    comparison ((9, -6), (18, 15), (36, -6)): same multiplier as g: True; holomorphic at all cusps: True
+    principal parts of g_R vanish at all cusps: True
+    coefficients of D with exponent <= 1152.0 all zero: True
+    => PROVED  (7.5s)
+row 1^5 2^2 3^-3: closed formulas on n = 2, 5 mod 6 agree with a(n) for n <= 10000: True
+row 1^2 2^1 3^-2 4^2: a(n) = -chi_8(4n+1)(r3/24 + r3(./9)/8) for n = 2 mod 3, n <= 10000: True

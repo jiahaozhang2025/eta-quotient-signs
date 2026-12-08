@@ -1,0 +1,398 @@
+\section{Classes with polynomial growth}\label{sec:holo}
+In three rows some classes have no exponentially growing term: for $1^5 2^2 3^{-3}$ and $1^2 2^1 3^{-2} 4^2$ the
+classes $n\equiv2\pmod 3$, and for $1^4 2^4 3^{-2}$ every class (the quotient is holomorphic at every cusp). On these
+classes the restricted series is a holomorphic modular form, and we determine it exactly. The other classes of the first
+two rows are covered by Theorem~\ref{thm:cert}, with $n_0=172$ and $n_0=141$.
+
+The identities below are proved by the method of \S\ref{sec:zero}. We use the notation of that section; for a $q$-series
+$X=\sum x(m)q^m$ with integral exponents and for $P$, $R$ we write $X_R=\sum_{m\equiv R\ (P)}x(m)q^m$.
+
+\begin{lemma}\label{lem:identity}
+Let $g$ be an eta quotient of weight $w$ with integral exponents ($\alpha\in\Z$), let $\Gamma'=\Gamma_0(M)\cap\Gamma_1(Q')$
+be as in \S\ref{sec:zero} (with $L$ replaced by the least common multiple of all levels involved), let $\kappa$ be its
+index, and let $H$ be holomorphic on the upper half-plane. Suppose:
+\begin{enumerate}
+\item the characters $\chi_j$ of Lemma~\ref{lem:translates} for $g$ are trivial on $\Gamma'$;
+\item $H(\gamma\tau)=\frac{g(\gamma\tau)}{g(\tau)}H(\tau)$ for $\gamma\in\Gamma'$, and $H$ is holomorphic at every cusp;
+\item $g_R$ is holomorphic at every cusp of $\Gamma'$ other than $\infty$;
+\item the coefficients of $D=g_R-H$ with exponent $\le\max(0,w\kappa/12)$ vanish.
+\end{enumerate}
+Then $g_R=H$.
+\end{lemma}
+
+\begin{proof}
+By (1) and Lemma~\ref{lem:translates}, $g_R$ transforms like $g$, and so does $D$ by (2). As in the proof of
+Proposition~\ref{prop:zero}, $g(\gamma\tau)/g(\tau)=v'(\gamma)(c\tau+d)^w$ with $v'(\gamma)^{24}=1$. By (2) and (3), $D$ is
+holomorphic at every cusp other than $\infty$, and by (4) also at $\infty$, with $\ord_\infty D>\max(0,w\kappa/12)$
+unless $D\equiv0$. Lemma~\ref{lem:valence} gives $D\equiv0$.
+\end{proof}
+
+\subsection{The row \texorpdfstring{$1^5 2^2 3^{-3}$}{1\^{}5 2\^{}2 3\^{}-3}}\label{sec:holo1}
+Here $G=F=\eta(\tau)^5\eta(2\tau)^2\eta(3\tau)^{-3}$, $w=2$, $\alpha=0$, the pattern is ${+}{-}{+}{+}{-}{-}$ with $P=6$, and
+we take $R=r\in\{2,5\}$. For primitive Dirichlet characters $A$ modulo $u$ and $B$ modulo $v$ with $(A,B)\ne(1,1)$ and
+$(AB)(-1)=1$, let $E_2^{A,B}$ be the Eisenstein series of \cite[\S4.6]{DS}, normalized as there:
+\[
+  E_2^{A,B}(\tau)=\delta(A)L(-1,B)+2\sum_{n\ge1}\sigma^{A,B}(n)q^n,\qquad \sigma^{A,B}(n)=\sum_{d\mid n}A(n/d)B(d)\,d,
+\]
+where $\delta(A)=1$ if $A=1$ and $0$ otherwise. By \cite[Thm.~4.6.2]{DS}, $E_2^{A,B}(t\tau)\in M_2(\Gamma_0(uvt),AB)$. Put
+$E^{A,B}_t(\tau)=\frac12E_2^{A,B}(t\tau)$.
+
+\begin{proposition}\label{prop:holo1}
+For $r\in\{2,5\}$, $G_r=\sum_{(A,B),t}x^{(r)}_{A,B,t}E^{A,B}_t$, with the coefficients of Table~\ref{tab:eis2}. In
+particular, $a(n)=\sum_{(A,B),t}x^{(r)}_{A,B,t}\,\sigma^{A,B}(n/t)$ for $n\equiv r\pmod 6$, where $\sigma^{A,B}(n/t)=0$ if
+$t\nmid n$.
+\end{proposition}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l|rr|rrrr}
+\hline
+ & \multicolumn{2}{c|}{$r=2$} & \multicolumn{4}{c}{$r=5$}\\
+$(A,B)$ & $t=2$ & $t=6$ & $t=1$ & $t=2$ & $t=3$ & $t=6$\\
+\hline
+$(1,\chi_{12})$ & $-\frac12$ & $\frac12$ & $\frac12$ & $-\frac12$ & $-\frac12$ & $\frac12$\\
+$(\chi_{12},1)$ & $2$ & $-6$ & $-1$ & $2$ & $3$ & $-6$\\
+$(\chi_{-3},\chi_{-4})$ & $-\frac12$ & $-\frac32$ & $-\frac12$ & $-\frac12$ & $-\frac32$ & $-\frac32$\\
+$(\chi_{-4},\chi_{-3})$ & $2$ & $2$ & $1$ & $2$ & $1$ & $2$\\
+\hline
+\end{tabular}
+\caption{The coefficients $x^{(r)}_{A,B,t}$ of Proposition~\ref{prop:holo1}; for $r=2$ the coefficients with $t\in\{1,3\}$ are $0$.}
+\label{tab:eis2}
+\end{table}
+
+\begin{computation}\label{comp:holo1}
+\emph{Program:} \script{scripts/holo\_identity.py}; \emph{output:} \script{data/holo\_identity.log}. For $r=2$ and $r=5$
+the program
+\begin{enumerate}
+\item takes the first group of the list of Computation~\ref{comp:zero} with $864\mid M$ for which $\chi_j$ is trivial on
+all Schreier generators: $\Gamma'=\Gamma_0(864)\cap\Gamma_1(6)$, of index $3456$, with $1829$ Schreier generators and
+$48$ cusp classes (the condition $864\mid M$ makes every $E^{A,B}_t$ of Table~\ref{tab:eis2}, whose level $uvt$ divides
+$864$, a modular form for $\Gamma'$ with the character $AB=\chi_{12}$);
+\item checks that the multiplier of $G$ with respect to $(c\tau+d)^2$, computed from \eqref{eq:etamult}, equals
+$\chi_{12}(d)$ on every generator;
+\item checks that each pair $(A,B)$ in Table~\ref{tab:eis2} consists of primitive characters with $AB=\chi_{12}$ and
+$(AB)(-1)=1$, that $uvt\mid864$, and that $\sum_{A=1}x^{(r)}_{A,B,t}=0$ (all terms with $A=1$ have $B=\chi_{12}$);
+\item checks that every principal-part coefficient \eqref{eq:Clambda} of $G_r$ vanishes at each of the $48$ cusp classes;
+\item checks that the coefficients of $G_r-\sum x^{(r)}_{A,B,t}E^{A,B}_t$ vanish for all exponents $\le2\cdot3456/12=576$.
+\end{enumerate}
+All checks pass. The program also compares the formulas of Theorem~\ref{thm:formulas}(a) with the exact $a(n)$ for
+$n\le10^4$; they agree (this comparison is not used in the proof).
+\end{computation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:holo1}]
+Let $H=\sum x^{(r)}_{A,B,t}E^{A,B}_t$. By step~3 and \cite[Thm.~4.6.2]{DS}, $H\in M_2(\Gamma_0(864),\chi_{12})$, and its
+constant term is $\frac12L(-1,\chi_{12})\sum_{A=1}x^{(r)}_{A,B,t}=0$. The multiplier of $G$ with respect to
+$(c\tau+d)^2$ is a character of $\Gamma'$ (the weight is integral), so by step~2 it equals $\chi_{12}(d)$ on $\Gamma'$,
+and $H$ satisfies hypothesis~(2) of Lemma~\ref{lem:identity}. Steps 1, 4 and 5, with Lemma~\ref{lem:vertical}, give
+hypotheses (1), (3) and (4).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:formulas}\textup{(a)}]
+Write $\chi=\chi_{12}$, $\varepsilon=\chi_{-4}$, $\omega=\chi_{-3}$, so $\chi=\varepsilon\omega$ on integers prime to $6$.
+For $\gcd(m,6)=1$, $T(m)=\prod_{p^k\Vert m}\bigl(1+\chi(p)p^{-1}+\dots+\chi(p)^kp^{-k}\bigr)>0$, since every factor is
+at least $1-p^{-1}$. Put $U(m)=\sum_{d\mid m}\chi(m/d)d=mT(m)$. For $\gcd(m,6)=1$, using $B(m/d)=B(m)B(d)$ for the real
+characters involved,
+\[
+  \sigma^{1,\chi}(m)=\chi(m)U(m),\quad \sigma^{\chi,1}(m)=U(m),\quad \sigma^{\omega,\varepsilon}(m)=\varepsilon(m)U(m),\quad
+  \sigma^{\varepsilon,\omega}(m)=\omega(m)U(m).
+\]
+If $n\equiv5\pmod 6$, only the terms with $t=1$ contribute, and $\omega(n)=-1$, $\chi(n)=-\varepsilon(n)$; so
+\[
+  a(n)=U(n)\Bigl[\frac{\chi(n)}2-1-\frac{\varepsilon(n)}2+\omega(n)\Bigr]=-(2+\varepsilon(n))\,n\,T(n)<0 .
+\]
+If $n\equiv2\pmod 6$, only the terms with $t=2$ contribute, at $m=n/2=2^jm'$ with $m'$ odd, $3\nmid m'$ and
+$m\equiv1\pmod 3$, so that $\omega(m')=(-1)^j$. Since $\chi(2)=\varepsilon(2)=0$ and $\omega(2)=-1$, the divisor sums reduce
+to $m'$:
+\begin{gather*}
+  \sigma^{1,\chi}(m)=\chi(m')U(m'),\qquad \sigma^{\chi,1}(m)=2^jU(m'),\\
+  \sigma^{\omega,\varepsilon}(m)=(-1)^j\varepsilon(m')U(m'),\qquad \sigma^{\varepsilon,\omega}(m)=(-2)^j\omega(m')U(m').
+\end{gather*}
+With $(-1)^j\varepsilon(m')=\chi(m')$ and $(-2)^j\omega(m')=2^j$ this gives
+\[
+  a(n)=\Bigl(-\frac12\chi(m')+2\cdot2^j-\frac12\chi(m')+2\cdot2^j\Bigr)U(m')=(2^{j+2}-\chi(m'))\,m'\,T(m')\ge3m'T(m')>0 .
+\]
+\end{proof}
+
+\subsection{The row \texorpdfstring{$1^2 2^1 3^{-2} 4^2$}{1\^{}2 2\^{}1 3\^{}-2 4\^{}2}}\label{sec:holo2}
+Here $w=\frac32$, $\alpha=\frac14$ and the pattern is ${+}{-}{-}{+}{-}{+}$. Let
+\[
+  g(\tau)=G(4\tau)=\eta(4\tau)^2\eta(8\tau)\eta(12\tau)^{-2}\eta(16\tau)^2=\sum_na(n)q^{4n+1},
+\]
+an eta quotient with integral exponents, and take $P=24$. The classes $n\equiv2$ and $n\equiv5\pmod 6$ correspond to the exponents $D=4n+1\equiv9$ and
+$D\equiv21\pmod{24}$. Let $\theta(\tau)=\sum_{m\in\Z}q^{m^2}=\eta(2\tau)^5\eta(\tau)^{-2}\eta(4\tau)^{-2}$,
+$\Theta=\theta^3=\sum_{m\ge0}r_3(m)q^m$, and $\Theta^{(9)}(\tau)=\Theta(9\tau)$.
+
+\begin{proposition}\label{prop:holo2}
+For $R\in\{9,21\}$, $g_R=-\chi_8(R)\bigl(\frac1{24}\Theta_R+\frac18\Theta^{(9)}_R\bigr)$.
+\end{proposition}
+
+\begin{computation}\label{comp:holo2}
+\emph{Program:} \script{scripts/holo\_identity.py}; \emph{output:} \script{data/holo\_identity.log}. For $R=9$ and
+$R=21$ the program
+\begin{enumerate}
+\item takes the first group of the list of Computation~\ref{comp:zero} for which $\chi_j$ is trivial on all Schreier
+generators, for each of $g$, $\Theta$ and $\Theta^{(9)}$: $\Gamma'=\Gamma_0(576)\cap\Gamma_1(24)$, of index $9216$, with
+$5164$ Schreier generators and $192$ cusp classes;
+\item checks that the weight-$0$ eta quotients $\Theta/g$ and $\Theta^{(9)}/g$ have multiplier $1$ on every generator;
+\item checks, by the criterion of Remark~\ref{rem:ligozat} (valid in weight $\frac32$), that $\Theta$ and $\Theta^{(9)}$ have nonnegative order at
+every cusp of $\Gamma_0(576)$;
+\item checks that every principal-part coefficient of $g_R$ vanishes at each of the $192$ cusp classes;
+\item checks that the coefficients of $g_R+\chi_8(R)(\Theta_R/24+\Theta^{(9)}_R/8)$ vanish for all exponents
+$\le\frac32\cdot9216/12=1152$.
+\end{enumerate}
+All checks pass. The program also compares the formula of Theorem~\ref{thm:formulas}(b) with the exact $a(n)$ for
+$n\le10^4$; they agree (not used in the proof).
+\end{computation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:holo2}]
+Let $H=-\chi_8(R)(\Theta_R/24+\Theta^{(9)}_R/8)$. By step~1 and Lemma~\ref{lem:translates}, $\Theta_R$ and
+$\Theta^{(9)}_R$ transform like $\Theta$ and $\Theta^{(9)}$; by step~2 (the multiplier of a weight-$0$ eta quotient is a
+character) these transform like $g$. By step~3, $\Theta$ and $\Theta^{(9)}$ are holomorphic at every cusp; so are their
+translates by $j/24$, since for $\sigma\in\SL$ one can write $\left(\begin{smallmatrix}1&j/24\\0&1\end{smallmatrix}\right)\sigma=\sigma'\beta$ with
+$\sigma'\in\SL$ and $\beta$ rational upper triangular, and hence so are $\Theta_R$ and $\Theta^{(9)}_R$. This is
+hypothesis~(2) of Lemma~\ref{lem:identity}; steps 1, 4 and 5 give (1), (3) and (4).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:formulas}\textup{(b)}]
+The coefficient of $q^D$ in $\Theta^{(9)}$ is $r_3(D/9)$, or $0$ if $9\nmid D$, and $\chi_8(R)=\chi_8(D)$ for
+$D\equiv R\pmod{24}$; so Proposition~\ref{prop:holo2} is the stated formula.
+\end{proof}
+
+\begin{corollary}\label{cor:holo2sign}
+For $n\equiv2\pmod 6$, $a(n)<0$; for $n\equiv5\pmod 6$, $a(n)>0$.
+\end{corollary}
+
+\begin{proof}
+By the three-square theorem of Legendre and Gauss \cite[Ch.~IV, Appendix]{Serre}, an integer $D\ge1$ is a sum of three
+squares unless $D=4^a(8b+7)$. Here $D=4n+1\equiv1\pmod 4$, so $r_3(D)\ge1$ and $a(n)$ has the sign of $-\chi_8(D)$. If
+$n\equiv2\pmod 6$ then $D\equiv9\pmod{24}$, so $D\equiv1\pmod 8$ and $\chi_8(D)=1$; if $n\equiv5\pmod 6$ then
+$D\equiv21\pmod{24}$, $D\equiv5\pmod 8$ and $\chi_8(D)=-1$.
+\end{proof}
+
+\subsection{The row \texorpdfstring{$1^4 2^4 3^{-2}$}{1\^{}4 2\^{}4 3\^{}-2}}\label{sec:row144}
+Here $w=3$, $\alpha=\frac14$, and the pattern is ${+}{-}{-}$ ($P=3$). Let
+\[
+  g(\tau)=G(4\tau)=\eta(4\tau)^4\eta(8\tau)^4\eta(12\tau)^{-2}=\sum_{D\ge1}b(D)q^D,\qquad b(4n+1)=a(n),
+\]
+and $b(D)=0$ for $D\not\equiv1\pmod 4$. By the theorem of Gordon, Hughes and Newman \cite[Thm.~1.64]{Ono} (the
+conditions are $\sum\delta e_\delta=24\equiv0$ and $\sum(144/\delta)e_\delta=192\equiv0\pmod{24}$, and
+$\prod\delta^{e_\delta}=2^{16}/3^2$ is a square, so the character is $(\frac{-1}{d})$) and Ligozat's formula
+\cite[Thm.~1.65]{Ono}, $g$ is a holomorphic modular form: $g\in M_3(\Gamma_0(144),\chi_{-4})$. Every class of this row
+is of polynomial growth, so neither \S\ref{sec:cert} nor \S\ref{sec:zero} applies. We split $g$ into Hecke
+eigencomponents.
+
+\emph{Facts used.} Write $\chi=\chi_{-4}$ and $k=3$. We use the following standard facts about
+$M_k(\Gamma_0(144),\chi)$.
+\begin{enumerate}
+\item[(F1)] The Hecke operators $T_m$, $\gcd(m,6)=1$, preserve $M_k(\Gamma_0(144),\chi)$, commute, and act on
+coefficients by $(T_mh)(D)=\sum_{d\mid\gcd(m,D)}\chi(d)d^{k-1}h(mD/d^2)$ \cite[Ch.~5]{DS}.
+\item[(F2)] $M_k=E_k\oplus S_k$. The Eisenstein space $E_k(\Gamma_0(144),\chi)$ has the basis $E_k^{A,B}(t\tau)$, where
+$A$, $B$ are primitive modulo $u$, $v$, $AB=\chi$ and $uvt\mid144$ \cite[Thm.~4.5.2]{DS}; $E_k^{A,B}$ is an
+eigenform of $T_p$, $p\nmid6$, with eigenvalue $A(p)+B(p)p^{k-1}$ \cite[Ch.~5]{DS}. Its normalized coefficients are
+$\sigma^{A,B}_{k-1}(n)=\sum_{d\mid n}A(n/d)B(d)d^{k-1}$.
+\item[(F3)] (Atkin--Lehner--Li) $S_k(\Gamma_0(144),\chi)=\bigoplus_f\bigoplus_{t\mid144/M_f}\C f(t\tau)$, where $f$ runs
+over the newforms of levels $M_f\mid144$, and distinct newforms have distinct eigenvalues for some $T_p$, $p\nmid6$
+\cite{AL,Li}. A newform has multiplicative coefficients with $a_f(p^{j+1})=a_f(p)a_f(p^j)-\chi(p)p^{k-1}a_f(p^{j-1})$ for
+$p\nmid M_f$, and $a_f(p^j)=a_f(p)^j$ for $p\mid M_f$; if $p\mid M_f$, $p\nmid\mathrm{cond}(\chi)$, then $a_f(p)=0$ if
+$p^2\mid M_f$ and $a_f(p)^2=\chi'(p)p^{k-2}$ for a character $\chi'$ if $p\Vert M_f$ \cite{Li}.
+\item[(F4)] (Deligne \cite{Deligne}) For a newform $f$ of weight $k$ and $\gcd(n,M_f)=1$,
+$|a_f(n)|\le d(n)n^{(k-1)/2}$, and the roots of $X^2-a_f(p)X+\chi(p)p^{k-1}$ have absolute value $p^{(k-1)/2}$.
+\end{enumerate}
+By (F2) and (F3), $M_k(\Gamma_0(144),\chi)$ is the direct sum of the \emph{anemic eigenspaces}, the simultaneous
+eigenspaces of all $T_p$ with $p\nmid6$; each is spanned either by the $E_k^{A,B}(t\tau)$ for one pair $(A,B)$ or by the
+$f(t\tau)$ for one newform $f$. (The Eisenstein eigenvalues differ from cuspidal ones for large $p$ by (F4), and
+different pairs have different eigenvalues because $A$ and $B$ are determined by $A(p)+B(p)p^{k-1}$ for all $p$.) We
+call the eigenvalue system of such a space an \emph{eigensystem}.
+
+The eigensystems of $E_3(\Gamma_0(144),\chi_{-4})$ are the four pairs
+\[
+  (1,\chi_{-4}),\quad(\chi_{-4},1),\quad(\chi_{-3},\chi_{12}),\quad(\chi_{12},\chi_{-3}),
+\]
+since $AB=\chi_{-4}$ and $uv\mid144$ leave only these (a pair involving a character of conductor $8$, $16$ or $9$ has
+$uv\in\{64,81,\dots\}$, which does not divide $144$). They give $9+9+3+3=24$ basis series, and $(T_5,T_7)$ eigenvalues
+$(26,-48)$, $(26,48)$, $(-26,-48)$, $(-26,48)$ respectively. Cusp eigensystems have $|T_5|\le10$ by (F4).
+
+\begin{lemma}[effective multiplicity one]\label{lem:mult1}
+Two eigensystems of $M_3(\Gamma_0(144),\chi_{-4})$ whose $T_p$-eigenvalues agree for all primes $5\le p\le431$ are
+equal.
+\end{lemma}
+
+\begin{proof}
+Let $h_1$, $h_2$ be the normalized eigenforms ($f$, or $\frac12E_3^{A,B}$) of the two systems; both lie in
+$M_3(\Gamma_0(144),\chi)$. For $p\mid144$ the operator $U_p$ preserves this space and $V_p$ maps it to level $144p$, so the
+$6$-depleted series $h_i^{(6)}=\sum_{\gcd(n,6)=1}a_{h_i}(n)q^n$, obtained by $h\mapsto h-V_2U_2h$ and then
+$h\mapsto h-V_3U_3h$, lie in $M_3(\Gamma_0(864),\chi)$. Their coefficients at $n$ prime to $6$ are determined by the
+eigenvalues at the primes dividing $n$, through multiplicativity and the recurrence in (F3) (or the multiplicative
+formula for $\sigma^{A,B}_2$). Every $n\le432$ prime to $6$ has all prime factors in $[5,431]$, so $h_1^{(6)}$ and
+$h_2^{(6)}$ agree up to $q^{432}$. Since $[\SL:\Gamma_0(864)]=1728$ and $3\cdot1728/12=432$, Lemma~\ref{lem:valence}
+gives $h_1^{(6)}=h_2^{(6)}$, so the eigenvalues agree at every $p\nmid6$.
+\end{proof}
+
+\begin{computation}\label{comp:row144}
+\emph{Programs:} \script{scripts/holo\_row144.py} (output \script{data/holo\_row144.log}) and
+\script{scripts/holo\_row144\_data.py} (output \script{data/holo\_row144\_components.log}). All arithmetic is exact, in
+$\Q$ and $\Q(\sqrt{-3})$.
+\begin{enumerate}
+\item The program computes $a(n)$ exactly for $n\le250000$, hence $b(D)$ for $D\le10^6+1$, and checks the conditions of
+Gordon--Hughes--Newman and Ligozat stated above.
+\item Let $V$ be the span of $T_mg$ for $m\in\{1,5,7,11,13,17,19,23,25,29\}$. Using (F1), it computes the coefficients
+$0,\dots,80$ of these ten forms and finds that they are linearly independent, so $\dim V=10$.
+\item For each of the $81$ primes $5\le p\le431$ and each basis element $h$ of $V$, it computes the coefficients
+$0,\dots,80$ of $T_ph$ (this needs $b(D)$ for $D\le431\cdot29\cdot80<10^6$) and finds that they are those of an
+element of $V$.
+\item On $V$, the operator $T=T_5+\frac1{10}T_7$ has ten distinct eigenvalues, all in $\Q(\sqrt{-3})$. The program
+computes the decomposition $g=\sum_{\mu}g_\mu$ into $T$-eigenvectors, the eigenvalues of $T_5,T_7,T_{11},T_{13}$ on
+each $g_\mu$, and the values $u_\mu(\nu)=g_\mu(3^\nu)$ for $0\le \nu\le8$. They are listed in Table~\ref{tab:row144}.
+\item For the four components with $T_5=\pm26$ it solves for the coefficients $y_t$, $t\in\{1,3,9\}$, $uvt\mid144$, in
+$u(\nu)=\sum_ty_t\,\sigma^{A,B}_2(3^\nu/t)$ from $\nu=0,1,2$ and checks the relation for $\nu\le8$.
+\item It evaluates the inequalities of Proposition~\ref{prop:row144} below in ball arithmetic for $0\le \nu\le59$, and
+checks $\sgn a(n)$ for all $n\le250000$.
+\end{enumerate}
+Results: as stated in steps 2--4 and Table~\ref{tab:row144}; the $y_t$ are $(\frac1{56},-\frac37,-\frac{81}{56})$ for
+$(\chi_{-4},1)$, $(\frac1{56},\frac37,-\frac{81}{56})$ for $(1,\chi_{-4})$ and $y_1=\frac3{56}$ for the two others; the
+threshold that the program obtains for Proposition~\ref{prop:row144} is $D\ge114$, i.e.\ $n\ge29$ (the proof below gets
+$D>112.3$ by hand); and the sign pattern holds for all
+$n\le250000$. Running times: about $40$\,s each.
+\end{computation}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llrrrrl}
+\hline
+type & eigensystem & $T_5$ & $T_7$ & $T_{11}$ & $T_{13}$ & $u(0),u(1),u(2),\dots$\\
+\hline
+Eis. & $(\chi_{-4},1)$ & $26$ & $48$ & $120$ & $170$ & $\frac1{56},-\frac27,-\frac{25}7,-\frac{218}7,-\frac{1969}7,\dots$\\
+Eis. & $(1,\chi_{-4})$ & $26$ & $-48$ & $-120$ & $170$ & $\frac1{56},\frac27,-\frac{25}7,\frac{218}7,-\frac{1969}7,\dots$\\
+Eis. & $(\chi_{-3},\chi_{12})$ & $-26$ & $-48$ & $120$ & $170$ & $\frac3{56},0,0,\dots$\\
+Eis. & $(\chi_{12},\chi_{-3})$ & $-26$ & $48$ & $-120$ & $170$ & $\frac3{56},0,0,\dots$\\
+cusp & & $8$ & $0$ & $0$ & $-10$ & $-\frac3{16},0,0,\dots$\\
+cusp & & $-8$ & $0$ & $0$ & $-10$ & $\frac3{16},0,0,\dots$\\
+cusp & & $2$ & $4\sqrt{-3}$ & $4\sqrt{-3}$ & $2$ & $\frac9{28},0,0,\dots$\\
+cusp & & $2$ & $-4\sqrt{-3}$ & $-4\sqrt{-3}$ & $2$ & $\frac9{28},0,0,\dots$\\
+cusp & & $-2$ & $4\sqrt{-3}$ & $-4\sqrt{-3}$ & $2$ & $\frac3{28},\frac67\sqrt{-3},\frac{18}7,-\frac{18}7\sqrt{-3},-\frac{54}7,\dots$\\
+cusp & & $-2$ & $-4\sqrt{-3}$ & $4\sqrt{-3}$ & $2$ & $\frac3{28},-\frac67\sqrt{-3},\frac{18}7,\frac{18}7\sqrt{-3},-\frac{54}7,\dots$\\
+\hline
+\end{tabular}
+\caption{The ten eigencomponents $g_\mu$ of $g$ for the row $1^4 2^4 3^{-2}$ (Computation~\ref{comp:row144}). The values
+$u(\nu)=g_\mu(3^\nu)$ are listed for $\nu\le4$; "$0,0,\dots$" means $u(\nu)=0$ for $1\le \nu\le8$. The $u(0)$ add up to
+$1=b(1)$.}
+\label{tab:row144}
+\end{table}
+
+\begin{lemma}\label{lem:row144struct}
+Each $g_\mu$ lies in a single anemic eigenspace. For odd $D=3^{\nu}D'$ with $\gcd(D',6)=1$ (so $\nu$ is the $3$-adic valuation of $D$):
+\begin{enumerate}
+\item if $g_\mu$ is one of the four components with $T_5=\pm26$, it lies in the Eisenstein eigenspace of the pair
+$(A,B)$ in Table~\ref{tab:row144}, and $g_\mu(D)=\sigma^{A,B}_2(D')u_\mu(\nu)$, where for all $\nu\ge0$
+\[
+  u_\mu(\nu)=\sum_{t\in\{1,3,9\},\ uvt\mid144}y_t\,\sigma^{A,B}_2(3^\nu/t);
+\]
+\item otherwise $g_\mu$ is cuspidal, attached to a newform $f$, and $g_\mu(D)=a_f(D')u_\mu(\nu)$, with $u_\mu(\nu)=0$ for
+all $\nu\ge1$ for the four components with $T_5=\pm8$ or $T_5=2$, and $|u_\mu(\nu)|=\frac67\,3^{\nu/2}$ for all $\nu\ge1$ for
+the two components with $T_5=-2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By step~3 and the Sturm bound for $\Gamma_0(144)$ ($3\cdot288/12=72<80$; Lemma~\ref{lem:valence}), $T_pV\subseteq V$ for
+$5\le p\le431$: the difference between $T_ph$ and the element of $V$ found in step~3 lies in
+$M_3(\Gamma_0(144),\chi)$ and vanishes to order $>72$. Since $T$ has distinct eigenvalues on $V$ and commutes with each
+$T_p$, each $g_\mu$ is an eigenvector of $T_p$ for $5\le p\le431$. Write $g_\mu$ as a sum of components in anemic
+eigenspaces; each nonzero component has the same $T_p$-eigenvalues for $5\le p\le431$, so by
+Lemma~\ref{lem:mult1} there is only one.
+
+(1) A component with $T_5=\pm26$ is not cuspidal (F4), so it lies in an Eisenstein eigenspace, and $(T_5,T_7)$
+identifies the pair. By (F2), $g_\mu=\sum_ty'_tE_3^{A,B}(t\tau)$ plus terms with even $t$, which do not contribute at odd
+$D$; the odd $t$ with $uvt\mid144$ are $t\in\{1,3,9\}$ for $uv=4$ and $t=1$ for $uv=36$. Multiplicativity of
+$\sigma^{A,B}_2$ gives $g_\mu(D)=\sigma^{A,B}_2(D')\sum_t y_t\sigma^{A,B}_2(3^\nu/t)$ with $y_t=2y'_t$. The system for the
+$y_t$ from $\nu=0,1,2$ is triangular with unit diagonal, so the $y_t$ of step~5 are the true ones.
+
+(2) The other components have $T_5\in\{\pm8,\pm2\}$, so they are cuspidal; by (F3),
+$g_\mu=\sum_{t\mid144/M_f}c_tf(t\tau)$, and only $t\in\{1,3,9\}$ contribute at odd $D$. Multiplicativity of $a_f$ gives
+$g_\mu(D)=a_f(D')u_\mu(\nu)$ with $u_\mu(\nu)=\sum_{t=3^i}c_ta_f(3^{\nu-i})$ ($a_f(3^{-1})=a_f(3^{-2})=0$). Put $x_j=a_f(3^j)$
+and $a=a_f(3)$. There are two cases.
+
+\emph{Case A: $3\nmid M_f$.} Then $x_{j+1}=ax_j+9x_{j-1}$ for $j\ge0$ (with $x_{-1}=0$; note $\chi_{-4}(3)=-1$), so
+$u(\nu+1)=au(\nu)+9u(\nu-1)$ for $\nu\ge2$. The roots $\beta_1,\beta_2$ of $X^2-aX-9$ have $|\beta_1|=|\beta_2|=3$ by (F4) and
+$\beta_1\beta_2=-9$, so $\beta_2=-\bar\beta_1$ and $a=\beta_1-\bar\beta_1$ is purely imaginary with $|a|\le6$.
+
+\emph{Case B: $3\mid M_f$.} Then $x_j=a^j$, so $u(\nu)=u(2)a^{\nu-2}$ for $\nu\ge2$; by (F3), $a=0$ or $|a|=\sqrt3$.
+
+If $u(1)=u(2)=0$, then $u(\nu)=0$ for all $\nu\ge1$ in either case (in case A, $u(\nu)=C_1\beta_1^{\nu-1}+C_2\beta_2^{\nu-1}$, or
+$(C_1+C_2\nu)\beta_1^{\nu-1}$ if $\beta_1=\beta_2$, and $u(1)=u(2)=0$ forces $C_1=C_2=0$). This applies to the four components with
+$T_5=\pm8$ or $T_5=2$ (Table~\ref{tab:row144}). For the two components with $T_5=-2$ we have $u(1)=\pm\frac67\sqrt{-3}$,
+$u(2)=\frac{18}7$, $u(3)=\mp\frac{18}7\sqrt{-3}$. In case A, $a=(u(3)-9u(1))/u(2)=\mp4\sqrt{-3}$, but $|a|=4\sqrt3>6$; so
+case A is impossible. (The values $u(1),\dots,u(8)$ alone do not exclude case A: the recurrence with
+$a=\mp4\sqrt{-3}$ fits them. Only the bound $|a|\le6$ from (F4) does.) Hence case B holds with $a=u(3)/u(2)=\mp\sqrt{-3}$, consistent with (F3), and
+$|u(\nu)|=\frac{18}7\,3^{(\nu-2)/2}=\frac67\,3^{\nu/2}$ for $\nu\ge2$, as also for $\nu=1$.
+\end{proof}
+
+For $\gcd(D',6)=1$ put $T_2(D')=\sum_{e\mid D'}\chi_{-4}(e)/e^2$. Since $\sigma^{A,B}_2(D')=B(D')D'^2T_2(D')$ for the
+four pairs (using $AB=\chi_{-4}$ and $B(D'/e)=B(D')B(e)$),
+\begin{equation}\label{eq:row144split}
+  b(D)=D'^2T_2(D')\,W+s(D),\qquad W=\sum_{\text{Eis.}\ \mu}B_\mu(D')u_\mu(\nu),\qquad
+  |s(D)|\le d(D')\,D'\sum_{\text{cusp}\ \mu}|u_\mu(\nu)|,
+\end{equation}
+by Lemma~\ref{lem:row144struct} and (F4).
+
+\begin{lemma}\label{lem:W}
+Let $D=4n+1=3^{\nu}D'$ with $\gcd(D',6)=1$. Then $W=\frac17$ if $\nu=0$ and $D\equiv1\pmod{12}$; $W=-\frac1{14}$ if $\nu=0$ and
+$D\equiv5\pmod{12}$; and $W=-\frac15\bigl((-1)^\nu+\frac{27}7\,9^{\nu-1}\bigr)<0$ if $\nu\ge1$. In particular $\sgn W$ is
+${+},{-},{-}$ for $n\equiv0,1,2\pmod 3$.
+\end{lemma}
+
+\begin{proof}
+For $\nu=0$ only $t=1$ contributes, $u_\mu(0)=y_1$, and $\chi_{-4}(D)=1$; so
+$W=\frac1{56}+\frac1{56}+\frac3{56}\chi_{12}(D)+\frac3{56}\chi_{-3}(D)$, which is $\frac17$ or $-\frac1{14}$. If $\nu\ge1$, the
+pairs $(\chi_{-3},\chi_{12})$ and $(\chi_{12},\chi_{-3})$ contribute $0$, since $\sigma^{A,B}_2(3^j)=0$ for $j\ge1$ when
+$A(3)=B(3)=0$. Moreover $D'\equiv3^\nu\equiv(-1)^\nu\pmod 4$, so $B(D')=(-1)^\nu$ for $(1,\chi_{-4})$ and $B(D')=1$ for
+$(\chi_{-4},1)$. With $\sigma^{1,\chi_{-4}}_2(3^j)=\sum_{i\le j}(-9)^i=(1-(-9)^{j+1})/10$ and
+$\sigma^{\chi_{-4},1}_2(3^j)=((-1)^j+9^{j+1})/10$, and with $\sum_ty_t=-1$, $81y_1-9y_3+y_9=-\frac{27}7$ for
+$(1,\chi_{-4})$ and $y_1-y_3+y_9=-1$, $81y_1+9y_3+y_9=-\frac{27}7$ for $(\chi_{-4},1)$, each pair contributes
+$\frac1{10}\bigl(-(-1)^\nu-\frac{27}7\,9^{\nu-1}\bigr)$ for $\nu\ge2$; for $\nu=1$ the two contributions are $-\frac27$ and
+$-\frac27$ directly. This gives the formula. Finally, $\nu=0$ and $D\equiv1\pmod{12}$ means $n\equiv0\pmod 3$; $\nu=0$ and
+$D\equiv5\pmod{12}$ means $n\equiv1\pmod 3$; and $3\mid D$ means $n\equiv2\pmod 3$.
+\end{proof}
+
+\begin{proposition}\label{prop:row144}
+$\sgn a(n)$ is ${+},{-},{-}$ for $n\equiv0,1,2\pmod 3$, for all $n\ge29$.
+\end{proposition}
+
+\begin{proof}
+We have $T_2(D')=\prod_{p^k\Vert D'}\sum_{i\le k}\chi_{-4}(p)^ip^{-2i}\ge\prod_{p\ge5}(1-p^{-2})=9/\pi^2>0.9118$, and
+$d(D')\le1.23\,D'^{1/3}$ for $\gcd(D',6)=1$: indeed $d(D')/D'^{1/3}=\prod_{p^e\Vert D'}(e+1)/p^{e/3}$, the factor is
+$\le1$ for $p\ge11$ (as $11^{1/3}>2.22$ and $2.22^e\ge e+1$), at most $2/5^{1/3}<1.1697$ for $p=5$ and at most
+$2/7^{1/3}<1.0456$ for $p=7$. By \eqref{eq:row144split}, $\sgn b(D)=\sgn W$ as soon as
+$D'^2\,0.9118\,|W|>1.23\,D'^{4/3}U(\nu)$, where $U(\nu)=\sum_{\text{cusp}}|u_\mu(\nu)|$, that is, as soon as
+$D'>(1.23\,\varrho_\nu)^{3/2}$ with $\varrho_\nu=U(\nu)/(0.9118|W|)$. By Table~\ref{tab:row144} and Lemma~\ref{lem:row144struct},
+$U(0)=\frac{69}{56}$ and $U(\nu)=\frac{12}7\,3^{\nu/2}\le\frac{4\sqrt3}7\,3^\nu$ for $\nu\ge1$; we use the last bound, as the
+program does. The resulting conditions on $D=3^{\nu}D'$ are:
+\begin{center}
+\begin{tabular}{lll}
+$\nu=0$, $D\equiv1\ (12)$: $D>39.7$; & $\nu=0$, $D\equiv5\ (12)$: $D>112.3$; & $\nu=1$: $D>55.7$;\\
+$\nu=2$: $D>19.7$; & $\nu\ge3$: every $D'\ge1$. &
+\end{tabular}
+\end{center}
+For $\nu\ge3$: $\varrho_\nu\le\frac{4\sqrt3}7\,3^\nu\cdot5/\bigl(0.9118(\frac{27}7\,9^{\nu-1}-1)\bigr)$, which decreases in $\nu$ and is
+$<0.48$ at $\nu=3$, so $1.23\varrho_\nu<1\le D'^{2/3}$. Hence the sign is $\sgn W$ for all $D>112.3$, that is, for all
+$n\ge28$ (as $D=4n+1$), in particular for $n\ge29$; and Lemma~\ref{lem:W} gives the pattern.
+\end{proof}
+
+\begin{theorem}\label{thm:row144}
+The row $1^4 2^4 3^{-2}$ has the sign pattern ${+}{-}{-}$: $\sgn a(n)$ is $+,-,-$ for $n\equiv0,1,2\pmod 3$, for all
+$n\ge0$.
+\end{theorem}
+
+\begin{proof}
+Proposition~\ref{prop:row144} for $n\ge29$, and Computation~\ref{comp:row144} (step~6) for $n\le250000$.
+\end{proof}
+
+\begin{remark}
+The program evaluates the conditions of Proposition~\ref{prop:row144} in ball arithmetic for each $\nu\le59$ and residue of
+$D'$ modulo $12$, with a lower bound for $T_2$ computed from the primes below $10^6$; it obtains the slightly weaker
+threshold $D\ge114$, which also gives $n\ge29$.
+It also identifies the $3$-power structure of each cusp component without using the values of
+Table~\ref{tab:row144}: it keeps every case (A or B) that fits $u(1),\dots,u(8)$ and satisfies the constraint on
+$|a|$, and takes the largest resulting bound. The true case always fits and satisfies the constraint, so this is
+sound.
+\end{remark}

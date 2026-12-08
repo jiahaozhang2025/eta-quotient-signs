@@ -1,0 +1,6 @@
+1. Eisenstein series E_2^{A,B}(t tau): transformation chi_12(d)(c tau+d)^2 on Gamma0(12 t)
+   worst relative error over 48 tests: 1.23e-46  -> OK
+   controls (must be large): no constant in E^(1,chi12): 0.386; trivial character: 2.0
+   L(-1, chi_12) = -B_2,chi/2 = -2.0
+2. G = eta^5 eta(2t)^2 / eta(3t)^3: G(gamma tau) = chi_12(d)(c tau+d)^2 G(tau) on Gamma0(24)
+   worst |v - chi_12(d)| over 12 tests (chi values [-1, 1]): 3.17e-47 -> OK
