@@ -1,0 +1,7 @@
+1^7 2^-7 3^-10 4^-2 5^3 class 0 leaf 0 mod 6: listed N0 163; least N0 under the literal mu_min reading = 360 (Phi/ell there 0.989631); n0 contribution 362
+1^7 2^-7 3^-10 4^-2 5^3 class 1 leaf 1 mod 6: listed N0 159; least N0 under the literal mu_min reading = 172 (Phi/ell there 0.993075); n0 contribution 174
+1^7 2^-7 3^-10 4^-2 5^3 class 2 leaf 2 mod 6: listed N0 159; least N0 under the literal mu_min reading = 298 (Phi/ell there 0.991568); n0 contribution 300
+1^7 2^-7 3^-10 4^-2 5^3 class 3 leaf 3 mod 6: listed N0 163; least N0 under the literal mu_min reading = 360 (Phi/ell there 0.989631); n0 contribution 362
+1^7 2^-7 3^-10 4^-2 5^3 class 4 leaf 4 mod 6: listed N0 212; least N0 under the literal mu_min reading = 289 (Phi/ell there 0.999749); n0 contribution 291
+1^7 2^-7 3^-10 4^-2 5^3 class 5 leaf 5 mod 6: listed N0 196; least N0 under the literal mu_min reading = 202 (Phi/ell there 0.994070); n0 contribution 204
+row n0 under the literal reading: 362 (listed n0 214); <= 10000: True

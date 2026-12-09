@@ -1,0 +1,17 @@
+work directory: C:\Data\math_handoff\etaquotients\repro\rerun\20261208-173127
+versions: python 3.13.7, flint 0.9.0, mpmath 1.3.0, numpy 2.3.2, FLINT 3.6.0
+signs          PASS       70s  data/rows_v2025_10000.csv, data/check_signs_10000.log   [Comp. comp:exact (a): the exact sign check used by the proofs]
+zero           PASS      115s  data/zero_proofs.csv, .log   [Comp. comp:zero, Prop. prop:zero]
+cert_pos       PASS       51s  data/certify_w_pos.csv, .log   [Comp. comp:cert (w >= 0), Thm. thm:cert]
+cert_neg       PASS      152s  data/certify_w_neg_finite.csv, .log   [Comp. comp:cert (w < 0), Thm. thm:cert]
+holo_cert      PASS        1s  data/certify_pos_holo_rows.log   [Comp. comp:cert (two rows of Sec. 7)]
+holo_identity  PASS       25s  data/holo_identity.log   [Comps. comp:holo1, comp:holo2]
+row144         PASS       41s  data/holo_row144.log   [Comp. comp:row144, Thm. thm:row144]
+row144_data    PASS       44s  data/holo_row144_components.log   [Comp. comp:row144, Table tab:row144]
+exact_crt      PASS      314s  data/exact_crt_all_*.log (per-row lines)   [Comp. comp:exact (b), cross-check]
+verify_indep   PASS       37s  data/verify_indep_1000.log   [Comp. comp:exact (c), cross-check]
+exact_ext      PASS        7s  data/exact_check_ext.log   [Comp. comp:exact (extra check)]
+dump           PASS      170s  repro/certificates/rows.csv, subclasses.csv   [Comp. comp:cert (per-leaf certificates)]
+v1             PASS      176s  data/v1_removed.csv, .log   [Comp. comp:v1, Prop. prop:v1]
+discover       PASS       38s  data/discover_table.csv, .log   [Comp. comp:discover, Prop. prop:discover]
+census         (stopped by hand: this run used discover.py before the round-8 group checks; the steps discover and census were rerun with the new code, see run_2026-12-08_round8_discover_census.txt)

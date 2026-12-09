@@ -3,7 +3,8 @@
   rows_table.tex : appendix table of the 375 rows of Table A.1 of BHHK not proved by Jin-Yao-Zhou (label tab:rows)
   jyz_table.tex  : the 72 rows of Jin-Yao-Zhou, with our independent proofs (label tab:jyz, Remark rem:jyz)
   v1_table.tex   : the 21 rows of arXiv:2409.07164v1 not in Table A.1 (label tab:v1, Proposition prop:v1),
-                   from ../data/v1_removed.csv (scripts/v1_removed.py)
+                   from ../data/v1_removed.csv (scripts/v1_removed.py) and ../data/discover_table.csv
+                   (scripts/batch_discover.py table)
 
 Run: python -X utf8 make_tables.py"""
 import csv
@@ -133,20 +134,35 @@ growing classes; for $1^4 2^4 3^{-2}$: Proposition~\ref{prop:row144}); all $n\le
     (HERE / "jyz_table.tex").write_text(head + "\n".join(lines) + "\n\\end{longtable}\n", encoding="utf-8")
     print("72 JYZ rows:", counts)
 
-    # ---- the 21 rows of the arXiv version that are not in Table A.1 (Proposition prop:v1)
+    # ---- the 21 rows of the arXiv version that are not in Table A.1 (Proposition prop:v1), with the eventual
+    #      patterns found by discovery mode (Computation comp:discover, ../data/discover_table.csv)
     v1 = list(csv.DictReader(open(DATA / "v1_removed.csv", encoding="utf-8")))
     assert len(v1) == 21
+    disc = {r["row"]: r for r in csv.DictReader(open(DATA / "discover_table.csv", encoding="utf-8"))}
     lines, counts = [], {}
     for i, r in enumerate(v1, 1):
         pat, verdict = r["v1_pattern"], r["verdict"]
         counts[verdict] = counts.get(verdict, 0) + 1
         assert verdict in ("FALSE as printed", "PROVED (true as printed)"), (r["row"], verdict)
-        n0 = r["n0"] if verdict.startswith("PROVED") else ""
+        d = disc[r["row"]]
+        assert d["status"] in ("purely periodic", "eventually periodic", "eventual (n1 beyond exact range)"), d
+        ev, n1 = d["pattern"], int(d["n1"])
+        if verdict.startswith("PROVED"):
+            assert ev == pat and d["status"] == "purely periodic"
+            last = "--"
+        elif r["eventual_pattern"]:          # the row of Proposition prop:v1(c), checked exactly to n = 86181
+            assert r["eventual_pattern"] == f"{ev} for n >= 73184"
+            assert n1 <= 86181, n1           # so the exact range of Computation comp:v1(b) reaches n1
+            last = "73183"
+        elif d["status"] == "eventual (n1 beyond exact range)":
+            last = f"$\\ge{d['last_violation']}^*$"
+        else:
+            last = d["last_violation"] if d["last_violation"] != "" else "--"
         lines.append(f"{i} & ${tex_row(r['row'])}$ & {len(pat)} & \\texttt{{{pat}}} & ${tex_frac(r['weight'])}$ & "
-                     f"{r['first_violation'] or '--'} & {n0} \\\\")
-    head = r"""\begin{tabular}{rlrlrrr}
+                     f"{r['first_violation'] or '--'} & \\texttt{{{ev}}} & {n1} & {last} \\\\")
+    head = r"""\begin{tabular}{rlrlrrlrr}
 \hline
-\# & row & $P$ & pattern & $w$ & first violation & $n_0$ \\ \hline
+\# & row & $P$ & listed pattern & $w$ & first violation & eventual pattern & $n_1$ & last exception \\ \hline
 """
     (HERE / "v1_table.tex").write_text(head + "\n".join(lines) + "\n\\hline\n\\end{tabular}\n", encoding="utf-8")
     print("21 v1 rows:", counts)

@@ -62,7 +62,7 @@ $\SL$. Cusps are $\Gamma'$-orbits on $\mathbb P^1(\Q)=\SL\cdot\infty$, and the s
 $\pm\langle T\rangle$.
 \end{proof}
 
-\subsection{Principal parts at the cusps}
+\subsection{Principal parts at the cusps}\label{sec:pp}
 \begin{lemma}\label{lem:vertical}
 Let $f$ be holomorphic on the upper half-plane, $k\in\frac12\Z$, and $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\SL$
 with $c\ge1$, and let $(c\tau'+d)^{k}=((c\tau'+d)^{1/2})^{2k}$ as in Lemma~\ref{lem:valence}. Suppose that
@@ -205,3 +205,67 @@ step~3 the exponents $n+\alpha\le\max(0,w\kappa/12)$, in particular the negative
 is holomorphic at $\infty$, and if $G_r\not\equiv0$ then $\ord_\infty G_r>\max(0,w\kappa/12)$. This contradicts
 Lemma~\ref{lem:valence} with $k=w$ and $m=24$.
 \end{proof}
+
+\subsection{Classes of subexponential growth}
+The principal parts also decide which classes grow at most polynomially.
+
+\begin{proposition}\label{prop:subexp}
+Let $F$ be any eta quotient, $P\ge1$ and $0\le r<P$, and suppose that for every $\eta>0$ there is a $C_\eta$ with
+$|a(n)|\le C_\eta e^{\eta\sqrt n}$ for all $n\equiv r\pmod P$. Then:
+\begin{enumerate}
+\item[(a)] at every cusp $a/c$ with $c\ge1$, every $C_\lambda$ of \eqref{eq:Clambda} vanishes;
+\item[(b)] $G_r$ is a modular form of weight $w$, with a multiplier system, on a subgroup of finite index of $\SL$,
+holomorphic at every cusp; $a(n)=O(N^{w})$ for $n\equiv r\pmod P$ if $w\ge0$; and if $w<0$, then $G_r\equiv0$, that
+is, $a(n)=0$ for all $n\equiv r\pmod P$.
+\end{enumerate}
+In particular, on every residue class either $a(n)$ grows at most polynomially, or $|a(n)|\ge e^{\eta\sqrt n}$ for
+some $\eta>0$ and infinitely many $n$ of the class.
+\end{proposition}
+
+\begin{proof}
+(a) Fix $a/c$ with $c\ge1$, and let $\tau=a/c+iz'/c$ with $0<z'\le1$. Then $|e^{2\pi i(n+\alpha)\tau}|=e^{-2\pi(n+\alpha)z'/c}$,
+and since $\eta\sqrt n-\pi nz'/c\le\eta^2c/(4\pi z')$ for all $n\ge0$,
+\[
+  |G_r(\tau)|\le C_\eta e^{2\pi|\alpha|/c}\sum_{n\ge0}e^{\eta\sqrt n-2\pi nz'/c}
+  \le C_\eta e^{2\pi|\alpha|/c}\,e^{\eta^2c/(4\pi z')}\Bigl(1+\frac c{\pi z'}\Bigr).
+\]
+On the other hand, by \eqref{eq:vertical} (which holds for $G_r$ and $k=w$, as shown after \eqref{eq:Clambda}),
+$z'^wG_r(\tau)=\sum_\lambda C_\lambda e^{2\pi\lambda/z'}+O(1)$ as $z'\to0^+$. If some $C_\lambda\ne0$, let $\lambda_1$ be the
+largest such $\lambda$; then the right side has absolute value at least $\frac12|C_{\lambda_1}|e^{2\pi\lambda_1/z'}$ for small
+$z'$. Taking $\eta$ with $\eta^2c/(4\pi)<2\pi\lambda_1$ contradicts the bound as $z'\to0^+$.
+
+(b) Take $\Gamma'$ as at the beginning of this section. By Lemma~\ref{lem:translates} each $\chi_j$ is a character of
+$\Gamma'$ whose values are roots of unity, and $\Gamma'$ is finitely generated (Lemma~\ref{lem:schreier}); so each
+$\chi_j$ has finite image, and $\Gamma''=\bigcap_j\ker\chi_j$ has finite index in $\SL$ and contains $T$. For
+$\gamma\in\Gamma''$, Lemma~\ref{lem:translates} and the proof of Proposition~\ref{prop:zero} give
+$G_r(\gamma\tau)=v'(\gamma)(c\tau+d)^wG_r(\tau)$, where $v'(\gamma)$ is a $24$-th root of unity.
+
+For $g\in\SL$ with lower row $(c,d)$, $c\ge1$, the function $\phi_g(\tau')=(c\tau'+d)^{-w}G_r(g\tau')$ is an absolutely
+convergent series $\sum b_{\lambda'}e^{2\pi i\lambda'\tau'}$ on the whole upper half-plane (end of \S\ref{sec:pp}), and by (a)
+and Lemma~\ref{lem:vertical} it has no terms with $\lambda'<0$. The same holds at $\infty$: some power
+$\gamma=\left(\begin{smallmatrix}1&0\\m&1\end{smallmatrix}\right)$, $m\ge1$, of
+$\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ lies in $\Gamma''$, and $G_r(\tau')=v'(\gamma)^{-1}\phi_\gamma(\tau')$;
+so $a(n)=0$ whenever $n+\alpha<0$. Hence for every $g\in\SL$ (if $c<0$ replace $g$ by $-g$; if $c=0$ use the expansion at $\infty$), $|\phi_g|$ is bounded on $\Im\tau'\ge\sqrt3/2$, for $c\ge1$ by
+$B_g=\sum|b_{\lambda'}|e^{-\pi\sqrt3\lambda'}$. Let $g_1,\dots,g_m$ represent $\Gamma''\backslash\SL$ and $B=\max_iB_{g_i}$.
+
+Let $\tau\in\mathbb H$, $y=\Im\tau$. Choose $\gamma\in\SL$ with $\tau'=\gamma^{-1}\tau$ in the standard fundamental domain
+($|\Re\tau'|\le\frac12$, $|\tau'|\ge1$), and write $\gamma=\delta g_i$ with $\delta\in\Gamma''$; let $(C,D)$ be the lower row
+of $\gamma$. By the transformation law and the cocycle relation, $|G_r(\tau)|=|C\tau'+D|^w|\phi_{g_i}(\tau')|\le
+B|C\tau'+D|^w$, and $y=\Im\tau'/|C\tau'+D|^2$. If $C=0$, then $|C\tau'+D|=1$. If $C\ne0$, then $|C\tau'+D|\ge\Im\tau'$, so
+$\Im\tau'\le1/y$ and $|C\tau'+D|^2=\Im\tau'/y\le y^{-2}$. Hence, for $w\ge0$, $|G_r(\tau)|\le B\max(1,y^{-w})$.
+Finally, $a(n)e^{-2\pi(n+\alpha)y}=\int_0^1G_r(x+iy)e^{-2\pi i(n+\alpha)x}\,dx$ for $n\equiv r\pmod P$; taking $y=1/N$
+gives $|a(n)|\le e^{2\pi}B\max(1,N^{w})$ for $N>0$.
+
+If $w<0$, then $G_r\equiv0$. Indeed, its multiplier $v'$ on $\Gamma''$ takes values in the $24$-th roots of unity. If
+$G_r\not\equiv0$, the proof of Lemma~\ref{lem:valence}, applied to $f=G_r$ on
+$\Gamma''$, would give a nonzero modular form $\Phi$ of level one and negative weight, holomorphic at $\infty$, and
+there is none.
+\end{proof}
+
+Conversely, if every $C_\lambda$ vanishes at a set of representatives of the cusps of a group $\Gamma'$ on which all
+$\chi_j$ are trivial, and $a(n)=0$ for $n\equiv r$ with $n+\alpha<0$, then $G_r$ is holomorphic at every cusp (as in the
+proof of Proposition~\ref{prop:zero}), and the last part of the proof above shows that $a(n)$ grows at most
+polynomially on the class (and vanishes on it if $w<0$). So steps 1 and 2 of Computation~\ref{comp:zero}, together
+with the check that $a(n)=0$ for $n\equiv r$ with $n+\alpha<0$, decide whether a class is of polynomial growth,
+provided that step 1 finds a group in its list. If $C_\lambda\ne0$ at some cusp, or $a(n)\ne0$ for some $n\equiv r$
+with $n+\alpha<0$, then the class is not of subexponential growth, by (a) and the proof of (b).

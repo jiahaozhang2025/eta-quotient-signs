@@ -1,0 +1,132 @@
+\section{Finding the pattern: discovery mode and a census}\label{sec:census}
+The procedure of \S\ref{sec:refine} does not need a conjectured period. Started with $P=1$, it partitions all
+$n\ge0$ into residue classes and finds the main group of each, if there is one. Here only groups of rate larger
+than $\varepsilon_0=\sqrt{\mu^*}/(K_0+1)$ are admitted as main groups, so that every main group satisfies (H3)
+(\S\ref{sec:dichotomy}). A leaf on which all of them have amplitude $0$ is a class as in the last sentence of
+Theorem~\ref{thm:dichotomy}, with $\varepsilon=\varepsilon_0$. These leaves, and the leaves at which the refinement
+is cut off because the modulus would become too large (for which the theorem says nothing), are then tested for
+polynomial growth and for vanishing by the exact test of \S\ref{sec:zero}, which does not use the theorem. This gives
+an algorithm that, given only the exponents $e_d$, either proves an eventual sign pattern together with a threshold,
+or reports the classes it cannot resolve.
+
+\begin{computation}[discovery mode]\label{comp:discover}
+\emph{Programs:} \script{scripts/discover.py} and \script{scripts/batch\_discover.py}, which use the programs of
+Computations~\ref{comp:cert} and~\ref{comp:zero}. \emph{What is computed}, for a given eta quotient, with $K_0=60$:
+\begin{enumerate}
+\item the procedure of \S\ref{sec:refine} started with $P=1$, where a group of rate $\le\varepsilon_0$ is treated as
+if there were no further groups (so every leaf with a main group satisfies (H3)); a node whose refinement would need a
+modulus larger than $720$ is not refined further (a \emph{cut} leaf); more than $2000$ leaves end the computation
+(status ``too fine'');
+\item for each leaf with a main group, a threshold $N_0$ as in Computation~\ref{comp:cert}, trying the pairs
+$(r,s)=(\frac14,1)$, $(\frac18,\frac12)$, $(\frac12,2)$, $(\frac18,2)$, $(\frac12,\frac12)$, $(\frac12,4)$ in this
+order until one succeeds (for every quotient below, the first succeeded); a leaf for which none succeeds is marked
+\texttt{?}; $n_1$ is the largest $\lceil N_0-\alpha\rceil$;
+\item the leaves without main group and the cut leaves are covered by residue classes, chosen as coarse as possible,
+each of which consists of such leaves (these classes may overlap; every mark below is a proved statement about the
+whole class, or \texttt{U}, so a residue in several of them may take the mark of any); for each such class, steps 1
+and 2 of Computation~\ref{comp:zero} (with the class as $r\bmod P$) and the check that $a(n)=0$
+when $n+\alpha<0$. If they succeed, the class is of polynomial growth (Proposition~\ref{prop:subexp} and the remark
+after it), and step 3 then decides whether $a(n)=0$ on the class (Proposition~\ref{prop:zero}); the class is marked
+\texttt{0} if so and \texttt{H} otherwise. If they fail, or if no group $\Gamma'$ of the kind used in
+Computation~\ref{comp:zero} with index at most $2\cdot10^5$ in $\SL$ makes the characters trivial, the class is
+marked \texttt{U} (unresolved);
+\item the resulting pattern modulo the least common multiple of the leaf moduli, reduced to its least period $p$;
+\item $a(n)$ exactly for $n\le\min(n_1,30000)$ (and at least $n\le2000$), and the largest $n$ in this range at which
+$\sgn a(n)$ differs from the pattern on the classes marked $+$, $-$, \texttt{0} (the \emph{last exception}).
+\end{enumerate}
+If there is no class \texttt{H}, \texttt{U} or \texttt{?} (and the computation did not stop with ``too fine''), then
+$\sgn a(n)$ follows the pattern for all $n\ge n_1$ (by Theorem~\ref{thm:criterion} and Proposition~\ref{prop:zero}),
+and if moreover $n_1\le30000$, for all $n$ larger than the last exception. Otherwise the quotient is reported as not
+resolved. \emph{Output:} \script{data/discover\_table.csv}, \script{data/census\_S8.csv} and their logs.
+\end{computation}
+
+\begin{proposition}\label{prop:discover}
+\begin{enumerate}
+\item[(a)] For 441 of the 447 rows of Table~A.1, discovery mode finds exactly the listed period and pattern, with no
+class \texttt{H} or \texttt{U}. Of the other six, four ($1^32^{-2}3^3$, $1^42^43^{-2}$, $1^42^24^{-2}$,
+$1^42^44^{-3}$) have no principal term at any cusp, and two ($1^52^23^{-3}$, $1^22^13^{-2}4^2$) have the pattern
+${+}{-}\texttt{H}$ of period $3$, whose class $2\bmod 3$ is the class of polynomial growth treated in
+\S\S\ref{sec:holo1}--\ref{sec:holo2}.
+\item[(b)] For each of the 21 rows of Proposition~\ref{prop:v1}, $\sgn a(n)$ follows the eventual pattern of
+Table~\ref{tab:v1} for all $n\ge n_1$, and for all $n$ larger than the last exception when this is given without a
+star. In particular $1^{-1}2^23^{-1}$ and $1^12^{-1}4^15^{-2}$ have the purely periodic patterns ${+}{+}0$ and
+${+}{-}0{-}0$, and not the listed ones.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Computation~\ref{comp:discover}; for the row $1^{-1}2^63^{-2}4^{-5}5^{-2}$ the last exception is that of
+Proposition~\ref{prop:v1}(c).
+\end{proof}
+
+In (a), the patterns are found, not assumed: the pattern of Table~A.1 plays no role in the computation, which
+therefore reproves Theorem~\ref{thm:main} for those 441 rows. The thresholds can differ from those of
+Table~\ref{tab:rows}, because the leaves can differ and only the first pair $(r,s)$ that succeeds is used.
+
+\subsection{A census}\label{sec:censusdata}
+We ran discovery mode on every eta quotient $\prod_{d\le5}(q^d;q^d)_\infty^{e_d}$ with $1\le\sum_d|e_d|\le8$ for
+which the $d$ with $e_d\ne0$ have greatest common divisor $1$. (If it is $g>1$, the quotient is $G(q^g)$ for the
+quotient $G$ with exponents $e_{d}$ at $d/g$, and its signs are those of $G$.) There are $12896$ such quotients. The
+outcome is in Table~\ref{tab:census}; the data are in \script{data/census\_S8.csv} and the summary in
+\script{data/census\_S8\_summary.log}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lr}
+\hline
+outcome & quotients\\
+\hline
+eventual pattern proved, no class \texttt{H} or \texttt{U} & 10295\\
+\quad purely periodic ($\sgn a(n)$ follows the pattern for all $n\ge0$) & 5048\\
+\quad not purely periodic, last exception found ($n_1\le30000$) & 5224\\
+\quad $n_1>30000$ (pattern proved for $n\ge n_1$) & 23\\
+no principal term at any cusp (a holomorphic modular form) & 2312\\
+some classes \texttt{H}, the others $+$, $-$ or $0$ & 276\\
+some classes \texttt{U}, the others $+$, $-$ or $0$ & 13\\
+\hline
+total & 12896\\
+\hline
+\end{tabular}
+\caption{Discovery mode on the $12896$ eta quotients $\prod_{d\le5}(q^d;q^d)_\infty^{e_d}$ with
+$1\le\sum|e_d|\le8$ and $\gcd\{d:e_d\ne0\}=1$.}
+\label{tab:census}
+\end{table}
+
+\emph{Weights.} The eventual pattern is proved for all $7069$ quotients of weight $w\le0$. For $w>0$ the share
+falls with the weight ($761$ of $770$ for $w=1/2$, $589$ of $1039$ for $w=2$, $82$ of $799$ for $w=3$), because
+more and more quotients are holomorphic at every cusp or on some classes; for $w\ge7/2$, where all exponents
+are positive, every quotient is a holomorphic modular form.
+
+\emph{Periods.} The least periods of the $10295$ proved patterns are $1$ ($4703$ quotients), $2$ ($1427$), $3$
+($1474$), $4$ ($970$), $5$ ($1141$), and, for the other $580$, one of $6$, $8$, $9$, $10$, $12$, $15$, $16$, $18$,
+$20$, $24$, $25$, $30$, $40$, $50$, $60$, $72$, $75$, $100$, $200$. A $0$ occurs in $197$ of the patterns. The largest
+modulus $M^*$ is $1848$ and the largest threshold is $n_1=4962380$, for $1^32^{-1}3^15^{-1}$ (period $30$).
+
+\emph{The tables of \cite{BHHK}.} The census contains $131$ rows of Table~A.1 and $4$ rows of the arXiv table. For
+$128$ of the $131$, discovery mode finds the listed pattern, and the other three are among the six rows of
+Proposition~\ref{prop:discover}(a). Of the four arXiv rows, two have the listed pattern and two are the rows
+$1^{-1}2^23^{-1}$ and $1^12^{-1}4^15^{-2}$ of Proposition~\ref{prop:discover}(b).
+
+\emph{Purely periodic quotients.} $1291$ quotients of the census are purely periodic with period at least $2$, all
+proved (a pattern is called purely periodic only if $n_1\le30000$ and there is no exception). $132$ of them are rows
+of the two tables. Of the other $1159$, $604$ have period $2$, $324$ period $3$, $123$ period $4$, $79$ period $5$,
+and $29$ a period between $6$ and $60$. Table~A.1 is ordered by pattern and does not claim to be complete, and $1111$
+of the $1159$ have one of its $123$ patterns. Many of these have an elementary explanation; for instance
+$F=1^12^{-2}=(q;q^2)_\infty/(q^2;q^2)_\infty$ has the pattern ${+}{-}$ because $F(-q)=(-q;q^2)_\infty/(q^2;q^2)_\infty$
+has positive coefficients. The other $48$ have one of $30$ patterns that do not occur in Table~A.1; examples are
+$1^15^{-2}$ with ${+}{-}{-}0\,0$, $1^12^13^{-3}4^3$ of period $18$, $1^55^{-3}$ of period $25$ (with $n_1=7613$) and
+$1^12^33^{-1}4^{-2}5^{-1}$ of period $60$. The list is \script{data/census\_S8\_unlisted\_periodic.csv}.
+
+\emph{Late starts.} Among the $5224$ quotients that are eventually but not purely periodic, the latest last exception
+is $n=15059$, for $2^13^14^{-2}5^{-2}$: $\sgn a(n)$ follows ${+}{-}{-}{+}{+}$ of period $5$ for all $n\ge15060$, but
+not at $n=15059$. The next are $2^23^{-1}4^{-2}$ (pattern ${+}{+}{-}$, last exception $9514$) and
+$1^13^{-1}4^{-1}5^4$ (${+}{+}{-}$, $8824$). As for the rows of Proposition~\ref{prop:v1}, numerical data to a few
+thousand terms would suggest a wrong pattern for these quotients.
+
+\emph{What is not resolved.} The $2312$ quotients without principal terms, and the classes marked \texttt{H} in $276$
+others, have coefficients of polynomial growth, as do the rows of \S\ref{sec:holo}; their signs are a different
+question, which the criterion does not address. In the $13$ quotients with a class marked \texttt{U}, step~3 of
+Computation~\ref{comp:discover} was not completed because the index cap was reached: each of them has $e_5\in\{-1,-2\}$, and the classes
+\texttt{U} are classes modulo $25$ or $75$. Apart from these, every class of every quotient of the census either has a
+main group that satisfies (H3) with $K_0=60$ or is proved to be of polynomial growth: case (b) of
+Theorem~\ref{thm:dichotomy} with exponential growth did not occur.

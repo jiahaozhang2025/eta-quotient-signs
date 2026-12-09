@@ -106,7 +106,8 @@ where the triples $(A_i,b_i,\beta_i)$ are:
 \begin{enumerate}
 \item[(T1)] for each $(k,t)\in\mathcal T$ slower than $\cG$ and not vanishing on $\cL$:
 $\bigl(\frac{2\pi}{k}\mu_t^{\nu/2}K^{\max}_{k,t}C_w|\Lambda|^{-1}\lambda_{k,t}^{-1/2},\ 0,\ 1-\lambda_{k,t}\bigr)$;
-\item[(T2)] for each $g\mid L$ and each principal pair $(\mu,c)$ at $g$, with
+\item[(T2)] for each $g\mid L$ and each principal index $t$ at $g$ with $c_t\ne0$, writing $(\mu,c)=(\mu_t(g),c_t)$
+(one pair for each such $t$, even if two of them have the same $\mu$), with
 $c_1=2\pi\rho_g|c|\mu^{\nu/2}C_w/(4\pi R|\Lambda|\sqrt s)$ and $y_\mu=4\pi\sqrt{\mu s}$: the two triples
 $\bigl(c_1\lambda_\mu^{-1/2},\ 1,\ 1-\lambda_\mu\bigr)$ and $\bigl(c_1\sqrt{2\pi}f(y_\mu),\ \frac32,\ 1\bigr)$;
 \item[(T3)] with $K_P=S_{\max}2^ws^{-w/2}/(2\pi)$ if $w\ge0$ and $K_P=S'_{\max}/(2\pi)$ if $w<0$: $\Pi(K_P/s,1)$ and
@@ -199,13 +200,98 @@ resulting thresholds $\lceil N_0-\alpha\rceil$. The leaves partition the integer
 divisors of $M^*$, and $\sgn a(n)$ is constant on each leaf for $n\ge n_1$.
 \end{proof}
 
-\begin{remark}
-The procedure can fail in two ways: a leaf without main group (all terms with $k\le K_0$ vanish on it), or a
-violation of (H3). The first happens on classes where $a(n)$ vanishes identically or grows only polynomially
-(\S\S\ref{sec:zero}--\ref{sec:holo}), and possibly on classes where the dominant terms all have $k>K_0$; the second can be
-removed by enlarging $K_0$. We do not know whether every class on which $a(n)$ grows exponentially has a main group
-for some $K_0$, because the cancellations in (H2) might in principle continue indefinitely (see
-\S\ref{sec:remarks}). For the rows of the table this never occurs.
+\subsection{Classes without a main group}\label{sec:dichotomy}
+The procedure can fail in two ways: it can reach a leaf on which the amplitudes of all groups vanish (a leaf without
+main group), or the main group it finds can violate (H3). Both are covered if only groups of rate larger than
+$\sqrt{\mu^*}/(K_0+1)$ (with $\mu^*$ as below) are admitted as main groups. Such a group satisfies (H3), and a class on
+which all of them have amplitude zero is a class of slow growth, by the next theorem, with a bound that improves as
+$K_0$ grows. Let $\mu^*$ be the largest principal
+value $\mu_t(g)$, $g\mid L$; by Lemma~\ref{lem:principal}(a) it is also the largest $\mu_t(k)$ over all $k$. So every
+principal term $(k,t)$ has rate $R_{k,t}\le\sqrt{\mu^*}/k$, and for each $\varepsilon>0$ only the finitely many terms
+with $k<\sqrt{\mu^*}/\varepsilon$ can have rate larger than $\varepsilon$.
+
+\begin{theorem}[dichotomy]\label{thm:dichotomy}
+Let $F$ be any eta quotient with $\mu^*>0$, let $\varepsilon>0$, let $K_0\ge1$ satisfy $(K_0+1)\varepsilon\ge\sqrt{\mu^*}$,
+and put $P_0=\lcm(1,2,\dots,K_0)$. Fix dissection parameters $r,s>0$ as in Theorem~\ref{thm:dissection}. Let
+$\cL=\{n\equiv r'\pmod M\}$ be a residue class with $P_0\mid M$. Then exactly one of the following holds; if
+$\varepsilon^2\in\Q$, which one is decided by exact computation (Lemma~\ref{lem:cyclo}).
+\begin{enumerate}
+\item[(a)] Some group of rate $>\varepsilon$ has $\Lambda_\cG(r')\ne0$. Then the fastest such group $\cG$, of rate
+$R>\varepsilon$, satisfies (H1)--(H3); so $a(n)$ has the asymptotic formula of Theorem~\ref{thm:criterion}(a) on $\cL$,
+and $\sgn a(n)=\sgn\Lambda_\cG(r')$ for all $n\in\cL$ with $n+\alpha\ge N_0$, where $N_0$ is effectively computable.
+\item[(b)] $\Lambda_\cG(r')=0$ for every group $\cG$ of rate $>\varepsilon$. Then there are effectively computable
+$C>0$ and $c\in\R$, depending on $F$, $\varepsilon$, $K_0$, $r$ and $s$, such that
+\[
+  |a(n)|\le C\,N^{c}\,e^{4\pi\varepsilon\sqrt N}\qquad\text{for all $n\in\cL$ with $N=n+\alpha\ge sK_0^2$.}
+\]
+\end{enumerate}
+With $\varepsilon=\sqrt{\mu^*}/(K_0+1)$, the bound of (b) also holds, without the hypothesis $P_0\mid M$, on every
+residue class $\{n\equiv r'\pmod M\}$ on which each group $\cG$ of rate $>\varepsilon$ has amplitude $0$ and all its
+terms that do not vanish on the class have $k\mid M$; in particular on every leaf without a main group of the
+procedure of \S\ref{sec:refine}.
+\end{theorem}
+
+\begin{proof}
+A principal term $(k,t)$ of rate $>\varepsilon$ has $k<\sqrt{\mu_t(k)}/\varepsilon\le\sqrt{\mu^*}/\varepsilon\le K_0+1$,
+so it belongs to $\mathcal T$, and $k\mid P_0\mid M$. Hence the groups of rate $>\varepsilon$ contain all principal
+terms of rate $>\varepsilon$, and each of their amplitudes is constant on $\cL$ (Lemma~\ref{lem:principal}(b) and
+\eqref{eq:groupsum}).
+
+(a) The divisibility just shown gives the divisibility in (H1) and (H2); $\Lambda_\cG(r')\ne0$, and every faster
+group has rate $>R>\varepsilon$, so its amplitude vanishes on $\cL$ by the choice of $\cG$. For (H3),
+$\lambda_\mu=\sqrt\mu/((K_0+1)R)\le\sqrt{\mu^*}/((K_0+1)R)\le\varepsilon/R<1$. Now apply
+Theorem~\ref{thm:criterion}.
+
+(b) Let $n\in\cL$ with $N\ge sK_0^2$, so that $Q\ge K_0$ in Theorem~\ref{thm:dissection}, and let $y_\mu=4\pi\sqrt{\mu s}$
+and $f_0=\max_\mu f(y_\mu)$ over the finitely many principal values $\mu$. We sort the principal terms of
+\eqref{eq:dissection} as in the proof of Proposition~\ref{prop:ineq}.
+\begin{itemize}
+\item Terms of rate $>\varepsilon$: they have $k\le K_0\le Q$, so every term of each such group $\cG$ is present, and
+the group contributes $N^{-\nu/2}I_{w-1}(4\pi R\sqrt N)\Lambda_\cG(n)=0$ by \eqref{eq:groupsum}.
+\item Terms $(k,t)$ with $k\le Q$ and rate $\le\varepsilon$: the Bessel argument is $y=4\pi\sqrt{\mu N}/k$ with
+$\mu=\mu_t(k)$, and $y_\mu\le y\le4\pi\varepsilon\sqrt N$ because $k\le Q\le\sqrt{N/s}$. As $f$ decreases on
+$(0,\frac12]$ and increases on $[\frac12,\infty)$, $f(y)\le f(4\pi\varepsilon\sqrt N)+f_0$. By
+Lemma~\ref{lem:principal}(b) and Lemma~\ref{lem:besselall} (with $y_{\min}$ as in Proposition~\ref{prop:ineq}), the
+term is at most $2\pi\rho_g|c_t|\mu^{\nu/2}C_wN^{-\nu/2}\bigl(f(4\pi\varepsilon\sqrt N)+f_0\bigr)$, where
+$g=\gcd(k,L)$. By Lemma~\ref{lem:principal}(a) there are finitely many pairs $(g,t)$, and at most
+$Q\le\sqrt{N/s}$ values of $k$ for each.
+\item The error $E$: by Theorem~\ref{thm:dissection} and Lemma~\ref{lem:JW}, $N^{\nu/2}(E_P+E_R)$ is bounded by an
+explicit polynomial in $\sqrt N$, exactly as in (T3) and (T4).
+\end{itemize}
+Since $f(y)=e^y(2\pi y)^{-1/2}$ and $4\pi\varepsilon\sqrt N\ge4\pi\varepsilon\sqrt sK_0$, adding up gives the bound. For a class as in the
+last sentence of the theorem, a term of rate $>\varepsilon$ again has $k\le K_0\le Q$; on the class, the terms of each
+such group that vanish there contribute $0$, and the others have $k\mid M$, so that the amplitude of the group is
+constant on the class and equal to $0$. The rest of the argument is unchanged. A leaf without a main group of
+\S\ref{sec:refine} is such a class by Lemma~\ref{lem:refine}(b), since the procedure passed through all groups.
+\end{proof}
+
+\begin{corollary}[exponential lower bounds]\label{cor:lower}
+Let $\cL=\{n\equiv r'\pmod M\}$ and $\delta>0$, and suppose that every residue class contained in $\cL$ contains
+infinitely many $n$ with $|a(n)|\ge e^{4\pi\delta\sqrt{n+\alpha}}$ (for instance, that this holds for all large
+$n\in\cL$). Let $0<\varepsilon<\delta$, let $K_0$ and $P_0$ be as in Theorem~\ref{thm:dichotomy}, and put
+$M'=\lcm(M,P_0)$. Then every class modulo $M'$ contained in $\cL$ is in case~(a). Hence there is an explicit $n_1$ such
+that $\sgn a(n)$ is periodic on $\cL\cap[n_1,\infty)$, with a period dividing $M'$.
+\end{corollary}
+
+\begin{proof}
+The hypothesis forces $\mu^*>0$: if there is no principal term, then $a(n)=E$ in Theorem~\ref{thm:dissection}, which
+is bounded by a polynomial in $N$. On a class in case (b), $|a(n)|\le CN^ce^{4\pi\varepsilon\sqrt N}<e^{4\pi\delta\sqrt N}$
+for all large $n$, contrary to the hypothesis. So every class is in case (a), and $n_1$ is the largest of the thresholds $\lceil N_0-\alpha\rceil$.
+\end{proof}
+
+\begin{remark}\label{rem:dichotomy}
+Theorem~\ref{thm:dichotomy} shows that cancellation among the principal terms cannot hide exponential growth at a
+fixed rate: if all groups faster than $\varepsilon$ cancel on a class, then $a(n)=O(N^ce^{4\pi\varepsilon\sqrt N})$
+there. At the other extreme, if $a(n)=O(e^{\eta\sqrt n})$ on a class for every $\eta>0$, then the series $G_r$ of
+\S\ref{sec:zero} is a holomorphic modular form, $a(n)$ grows at most polynomially on the class, and it vanishes
+identically on the class if $w<0$ (Proposition~\ref{prop:subexp}). Whether this happens is decided by the test of
+principal parts in \S\ref{sec:zero}, whenever its search for a suitable group succeeds. What we cannot exclude in general is the case in between:
+that for every $\varepsilon>0$ some class of case (b) is not of polynomial growth, so that cancellation persists
+through infinitely many rates on finer and finer classes. If this never happens for $F$, then $\sgn a(n)$ is
+eventually periodic outside finitely many classes of polynomial growth. The case in between did not occur in any
+of our computations: for every row of Table~A.1 and of the arXiv table, and for every quotient of the census of
+\S\ref{sec:censusdata} apart from $13$ quotients on which a test was not completed, every class found by the
+procedure with $K_0=60$ has a main group that satisfies (H3) or is of polynomial growth.
 \end{remark}
 
 \subsection{Application to the table}\label{sec:application}

@@ -7,8 +7,8 @@ It prints PASS or FAIL per step and a final line "RESULT: PASS" or "RESULT: FAIL
 <work dir>/summary.txt. Nothing outside the work directory is modified.
 
 Usage:
-  python -P repro/run_all.py              full run (about 20 minutes with 4 workers; see README.md)
-  python -P repro/run_all.py --quick      a subset of steps (about 6 minutes)
+  python -P repro/run_all.py              full run (about 38 minutes; see README.md)
+  python -P repro/run_all.py --quick      a subset of steps (about 7 minutes)
   python -P repro/run_all.py --steps zero,holo_identity
   options: --workers N (parallel chunks of the exact check, default 4), --list
 """
@@ -34,7 +34,7 @@ SCRIPTS = [
     "signs.py", "zuckerman.py", "certify.py", "certify_pos.py", "certify_neg_finite.py", "batch_certify.py",
     "batch_certify_pos.py", "batch_certify_neg_finite.py", "zero_proof.py", "batch_zero.py", "holo_identity.py",
     "holo_row144.py", "holo_row144_data.py", "exact_crt_all.py", "verify_indep.py", "verify_indep_all.py",
-    "exact_check_ext.py", "v1_removed.py", "check_signs.py",
+    "exact_check_ext.py", "v1_removed.py", "check_signs.py", "discover.py", "batch_discover.py",
 ]
 CHUNKS = [(1, 90), (91, 180), (181, 270), (271, 360), (361, 447)]
 
@@ -47,6 +47,9 @@ def norm(text):
         line = re.sub(r"^\[\d+s\] ", "", line)
         line = re.sub(r"\s*\(\d+(\.\d+)?\s*s\)", "", line)
         line = re.sub(r"\s*\(\d+(\.\d+)?s\)", "", line)
+        if re.fullmatch(r"\s*\d+/\d+\s+\d+s\s*", line):  # progress lines of batch_discover.py
+            continue
+        line = re.sub(r"; largest time per quotient \(s\): [\d.]+", "", line)
         line = line.rstrip()
         if line:
             out.append(line)
@@ -65,6 +68,14 @@ def same_file(new, old):
     a = Path(new).read_text(encoding="utf-8").replace("\r\n", "\n").strip()
     b = Path(old).read_text(encoding="utf-8").replace("\r\n", "\n").strip()
     return a == b
+
+
+def same_rows(new, old, drop=("seconds",)):
+    """Compare two CSV files as sets of rows, ignoring the order of the rows and the columns in `drop`."""
+    def rows(path):
+        with open(path, encoding="utf-8") as f:
+            return sorted(tuple((k, v) for k, v in r.items() if k not in drop) for r in csv.DictReader(f))
+    return rows(new) == rows(old)
 
 
 def same_log(new, old, keep=None):
@@ -192,6 +203,26 @@ def step_v1(W, args):
     return ok, t, "data/v1_removed.csv, .log"
 
 
+def step_discover(W, args):
+    # the rows are processed in parallel and written in the order they finish: compare the CSV as a set of rows
+    rc, t = run(["batch_discover.py", "table"], W / "scripts", W / "data" / "discover_table.log")
+    ok = rc == 0 and same_rows(W / "data" / "discover_table.csv", REC / "discover_table.csv") and \
+        same_log(W / "data" / "discover_table.log", REC / "discover_table.log")
+    return ok, t, "data/discover_table.csv, .log"
+
+
+def step_census(W, args):
+    rc, t = run(["batch_discover.py", "census", "8"], W / "scripts", W / "data" / "census_S8.log")
+    ok = rc == 0 and same_rows(W / "data" / "census_S8.csv", REC / "census_S8.csv") and \
+        same_log(W / "data" / "census_S8.log", REC / "census_S8.log")
+    if not ok:
+        return ok, t, "data/census_S8.csv, .log"
+    rc, t2 = run(["batch_discover.py", "census", "8", "--summary"], W / "scripts", W / "data" / "census_S8_summary.log")
+    ok = rc == 0 and same_log(W / "data" / "census_S8_summary.log", REC / "census_S8_summary.log") and \
+        same_rows(W / "data" / "census_S8_unlisted_periodic.csv", REC / "census_S8_unlisted_periodic.csv")
+    return ok, t + t2, "data/census_S8.csv, .log, census_S8_summary.log, census_S8_unlisted_periodic.csv"
+
+
 STEPS = [  # (name, function, in --quick, what it supports in the paper)
     ("signs", step_signs, True, "Comp. comp:exact (a): the exact sign check used by the proofs"),
     ("zero", step_zero, True, "Comp. comp:zero, Prop. prop:zero"),
@@ -206,6 +237,8 @@ STEPS = [  # (name, function, in --quick, what it supports in the paper)
     ("exact_ext", step_exact_ext, False, "Comp. comp:exact (extra check)"),
     ("dump", step_dump, False, "Comp. comp:cert (per-leaf certificates)"),
     ("v1", step_v1, False, "Comp. comp:v1, Prop. prop:v1"),
+    ("discover", step_discover, True, "Comp. comp:discover, Prop. prop:discover"),
+    ("census", step_census, False, "Comp. comp:discover, census of Sec. sec:census"),
 ]
 
 
@@ -263,6 +296,8 @@ def main():
         shutil.copy2(REC / "rows_v2025_10000.csv", W / "data" / "rows_v2025_10000.csv")
     if "zero" not in names:
         shutil.copy2(REC / "zero_proofs.csv", W / "data" / "zero_proofs.csv")
+    if "v1" not in names:  # read by batch_discover.py
+        shutil.copy2(REC / "v1_removed.csv", W / "data" / "v1_removed.csv")
     lines = [f"work directory: {W}", f"versions: {versions()}"]
     print("\n".join(lines), flush=True)
     allok = True

@@ -8,7 +8,16 @@ arXiv:2409.07164 has only v1).
 Notation: a row `1^a 2^b 3^c 4^d 5^e` is F(q) = f1^a f2^b f3^c f4^d f5^e = Σ C(n) qⁿ with f_d = (q^d;q^d)_∞.
 The conjecture says sgn C(n) depends only on n mod P, with the listed pattern for n ≡ 0, 1, …, P−1.
 
-## Status (2026-12-07)
+## Status (2026-12-07; round 8 added 2026-12-08)
+
+**Round 8 (2026-12-08).**
+- New theory: the dichotomy for classes without a main group, and polynomial growth of subexponential classes.
+- Discovery mode (`scripts/discover.py`): finds the eventual pattern from the exponents alone. It gets 441 of the 447
+  listed patterns and the true patterns of the 18 false v1 rows.
+- A census of 12896 quotients (`data/census_S8*`).
+- An independent checker written from the paper alone (`verify_independent/`) found no error.
+- A referee pass on the new material (`review_round8/`) found no error that changes a claim.
+- Details are in `writeup/NOTES.md` ("Round 8") and `proofs/review_findings.md` (Review 8).
 
 **Bottom line.** The current table has 447 conjectures. 72 are proved (Jin–Yao–Zhou) and 375 were open.
 **All 375 now have unconditional proofs.** The literature check (`proofs/literature.md`) found that three of them were
@@ -49,7 +58,7 @@ the check results are in `writeup/NOTES.md`. Nothing has been shared or submitte
    21 v1 rows were removed and 4 headers corrected (3/+0+ → +−+, 3/+0− → +−0, 4/+++0 → +++−, and so on).
    It adds the sentence "We verified these conjectures up to order q^200000."
    **The 21 removed rows are settled (2026-12-08; `scripts/v1_removed.py`, `data/v1_removed.{csv,log}`; paper
-   Prop 9.3).** Each row was checked under its v1 header, read off the rendered v1 PDF; the 13 HTML headers agree.
+   Prop 10.3).** Each row was checked under its v1 header, read off the rendered v1 PDF; the 13 HTML headers agree.
    - 18 are false as printed. Their first counterexamples range from n = 1 to n = 32261; two exact methods agree.
    - 3 are true and proved: `2^-1 3^-1 4^2` (+0+, n₀ = 92), `1^-1 3^3 4^-1` (+++0, n₀ = 130) and `1^-4 2^10 4^-5`
      (+++0, n₀ = 653), each with its zero classes.
@@ -162,4 +171,7 @@ G.-N. Han's web page are the public sources.
 | `scripts/check_signs.py` | exact (fmpz) sign check of all 447 rows to 10⁴; the check the proofs use (`data/check_signs_10000.log`) |
 | `scripts/verify_indep_all.py` | recurrence cross-check of all 447 rows to 1000 (`data/verify_indep_1000.log`) |
 | `scripts/v1_removed.py` | the 21 rows of the v1 table not in the 2025 table (`data/v1_removed.{csv,log}`) |
+| `scripts/discover.py`, `batch_discover.py` | discovery mode (no conjectured period): the 468 rows of both tables (`data/discover_table.{csv,log}`) and the census of 12896 quotients with d ≤ 5, Σ\|e_d\| ≤ 8 (`data/census_S8.{csv,log}`, `census_S8_summary.log`, `census_S8_unlisted_periodic.csv`) |
+| `verify_independent/` | independent checker written from the paper alone by a fresh agent (round 8) |
+| `review_round8/` | referee review of the round-8 material (dichotomy, discovery mode, census) |
 | `data/superseded_2026-12-07/` | the first CRT logs, replaced by clean chunk logs (same per-row results) |

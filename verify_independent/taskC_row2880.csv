@@ -1,0 +1,2 @@
+row,status,M,Qp,kappa,cusps,zero_classes,n_lambda,bound,n_coeffs_checked,control_nonzero_found
+1^1 2^1 3^-2 4^-2 5^1,OK,2880,24,55296,384,4 10,2078,0,0,True

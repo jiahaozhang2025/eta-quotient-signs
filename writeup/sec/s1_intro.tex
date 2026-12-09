@@ -72,6 +72,36 @@ The hypotheses of the criterion are decided exactly and the threshold is compute
 \S\ref{sec:cert}. Classes on which $a(n)$ vanishes identically, or grows only polynomially, are not covered by the
 criterion and are treated in \S\ref{sec:zero} and \S\ref{sec:holo}.
 
+Numerical evidence alone can be misleading here, and the criterion explains why. The arXiv version of \cite{BHHK}
+lists $1^{-1}2^63^{-2}4^{-5}5^{-2}$ with the pattern ${+}{+}{-}{-}{+}{-}{-}{+}{+}{+}{-}{-}$ of period $12$, and the
+exact coefficients follow this pattern for all $n\le32260$. Two terms of the expansion have almost the same rate: the
+term with $k=4$ has rate $\sqrt{151/5760}=0.16191\ldots$ and the term with $k=3$ has rate
+$\sqrt{113/4320}=0.16173\ldots$. On the classes $n\equiv5,7\pmod{12}$ they have opposite signs, and the slower term
+has the larger amplitude, by factors of about $1.50$ and $1.84$. So the slower term decides the sign until
+$e^{4\pi(0.16191-0.16173)\sqrt N}$ exceeds these factors, that is, until $n$ is about $32000$ and $73000$. Indeed
+$a(32261)$ has the wrong sign, and $\sgn a(n)$ follows the pattern ${+}{+}{-}{-}$ of period $4$ for all $n\ge73184$
+(Proposition~\ref{prop:v1}).
+
+Two further results describe the classes where the criterion does not apply. Cancellation cannot hide exponential
+growth at a fixed rate: if every term faster than some $\varepsilon>0$ cancels on a residue class, then
+$a(n)=O(N^ce^{4\pi\varepsilon\sqrt N})$ there, and only finitely many terms are faster than $\varepsilon$
+(Theorem~\ref{thm:dichotomy}). So on a class where $|a(n)|\ge e^{4\pi\delta\sqrt n}$ for some $\delta>0$, the signs
+are eventually periodic with an explicit threshold (Corollary~\ref{cor:lower}). At the other extreme, if $a(n)$ grows
+more slowly than every $e^{\eta\sqrt n}$ on a class, then the class is a holomorphic modular form and $a(n)$ grows at
+most polynomially (Proposition~\ref{prop:subexp}); the principal parts at the cusps decide whether this is the case,
+by an exact computation that needs a suitable subgroup of $\SL$. Whether anything lies in between, for some eta
+quotient, we do not know.
+
+Finally, the criterion does not need a conjectured period. Started from a single class, the algorithm finds the
+eventual pattern from the exponents alone (\S\ref{sec:census}) whenever every class it reaches has a main group or
+vanishes identically; otherwise it reports the classes of polynomial growth, and those it cannot decide. In this mode
+it finds the listed pattern of 441 of
+the 447 rows of Table~A.1 (the other six have classes of polynomial growth), and the true eventual pattern of each of
+the 18 false rows of the arXiv version. In a census of the $12896$ quotients with $d\le5$ and $\sum|e_d|\le8$
+(\S\ref{sec:censusdata}) it proves the eventual pattern of $10295$, among them all $7069$ of weight $w\le0$. It finds
+$1291$ purely periodic quotients of period at least $2$, of which $1159$ are not in either table, and quotients such
+as $2^13^14^{-2}5^{-2}$, whose signs follow their pattern of period $5$ only from $n=15060$ on.
+
 \subsection{Method}
 Write $N=n+\alpha$. On each residue class $n\equiv r\pmod P$ the coefficients either vanish identically, or grow
 polynomially, or grow like $\exp(4\pi R\sqrt N)$ for some rate $R>0$. The three cases are treated separately.

@@ -21,3 +21,6 @@ writeup/paper_draft0_before_rewrite.pdf
 # Python
 __pycache__/
 *.pyc
+writeup/build_tmp.txt
+# regenerable (verify_independent/taskA_exact_signs.py, about 4.5 min)
+verify_independent/taskA_coeffs/

@@ -1,0 +1,4 @@
+work directory: C:\Data\math_handoff\etaquotients\repro\rerun\20261208-181122
+versions: python 3.13.7, flint 0.9.0, mpmath 1.3.0, numpy 2.3.2, FLINT 3.6.0
+census         PASS     2263s  data/census_S8.csv, .log, census_S8_summary.log, census_S8_unlisted_periodic.csv   [Comp. comp:discover, census of Sec. sec:census]
+RESULT: PASS

@@ -1,0 +1,39 @@
+468 quotients, 0 already done, 468 to do
+  200/468  11s
+  400/468  25s
+  468/468  40s
+Discovery mode on the rows of Table A.1 and of the arXiv version (P = 1, K0 = 60):
+  ('A.1', 'different', 'no principal terms'): 4
+  ('A.1', 'different', 'partial'): 2
+  ('A.1', 'same pattern', 'purely periodic'): 441
+  ('v1', 'different', 'eventual (n1 beyond exact range)'): 5
+  ('v1', 'different', 'eventually periodic'): 11
+  ('v1', 'different', 'purely periodic'): 2
+  ('v1', 'same pattern', 'purely periodic'): 3
+  A.1  1^3 2^-2 3^3                 listed +-             found H              no principal terms               n1=0 last violation=
+  A.1  1^4 2^4 3^-2                 listed +--            found H              no principal terms               n1=0 last violation=
+  A.1  1^5 2^2 3^-3                 listed +-++--         found +-H            partial                          n1=172 last violation=
+  A.1  1^2 2^1 3^-2 4^2             listed +--+-+         found +-H            partial                          n1=146 last violation=
+  A.1  1^4 2^2 4^-2                 listed +-0+--0+       found H              no principal terms               n1=0 last violation=
+  A.1  1^4 2^4 4^-3                 listed +--+--++       found H              no principal terms               n1=0 last violation=
+  v1   1^-1 2^2 3^-1                listed ++-            found ++0            purely periodic                  n1=54 last violation=
+  v1   2^-1 3^-1 4^2                listed +0+            found +0+            purely periodic                  n1=92 last violation=
+  v1   1^-1 3^3 4^-1                listed +++0           found +++0           purely periodic                  n1=130 last violation=
+  v1   1^-4 2^10 4^-5               listed +++0           found +++0           purely periodic                  n1=653 last violation=
+  v1   1^1 2^-1 4^1 5^-2            listed +0-0-          found +-0-0          purely periodic                  n1=175 last violation=
+  v1   1^3 2^-7 3^-10 4^1 5^1       listed +-+-++         found +              eventually periodic              n1=4075 last violation=2869
+  v1   1^4 2^-4 3^-3 4^-1 5^-10     listed +-+-+--++-     found +-             eventually periodic              n1=3126 last violation=1977
+  v1   1^9 2^-7 3^-5 4^2 5^-9       listed +-+-+-++--     found +-+---++--     eventually periodic              n1=5810 last violation=3394
+  v1   1^9 2^-7 3^-4 4^1 5^-10      listed +-+-+-+---     found +-             eventual (n1 beyond exact range) n1=187246 last violation=1288
+  v1   1^-1 2^6 3^-2 4^-5 5^-2      listed ++--+--+++--   found ++--           eventual (n1 beyond exact range) n1=86169 last violation=29995
+  v1   1^-1 2^8 3^-4 4^-9 5^-3      listed ++--+--++--+   found ++--++-++--+   eventually periodic              n1=13924 last violation=5585
+  v1   1^-1 2^8 3^-3 4^-7 5^-1      listed ++--+--++--+   found +--+           eventually periodic              n1=16913 last violation=13791
+  v1   1^2 2^1 3^-4 4^-3 5^1        listed +--+--+--++-   found +--            eventually periodic              n1=11032 last violation=1966
+  v1   1^2 2^3 3^-6 4^-9 5^-4       listed +--++-++--+-   found ++-            eventually periodic              n1=2353 last violation=1069
+  v1   1^3 2^3 3^-4 4^-6 5^-2       listed +--+--++--+-   found --++           eventual (n1 beyond exact range) n1=329574 last violation=30000
+  v1   1^4 2^-1 3^-3 4^-3 5^2       listed +-++--+--++-   found -++-           eventually periodic              n1=6872 last violation=6411
+  v1   1^5 3^-5 4^-6 5^-1           listed +-++--+--++-   found -++-           eventual (n1 beyond exact range) n1=2697794 last violation=29991
+  v1   1^6 2^2 3^-4 4^-5 5^-2       listed +-++--+--++-   found +--            eventually periodic              n1=16837 last violation=12302
+  v1   1^4 2^-1 3^-3 4^-3 5^1       listed +-++--+--++-   found --++--+--++-   eventually periodic              n1=14351 last violation=11820
+  v1   1^6 2^2 3^-4 4^-5 5^-1       listed +-++--+--++-   found -++-           eventual (n1 beyond exact range) n1=41236 last violation=29991
+  v1   1^7 2^-3 3^-4 4^-3 5^1       listed +-+--++-++--   found +-+            eventually periodic              n1=1693 last violation=1511

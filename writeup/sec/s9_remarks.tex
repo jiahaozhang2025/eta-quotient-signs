@@ -36,9 +36,13 @@ $(r,s)=(\frac14,1)$) gives the listed sign on the classes with $s_r\ne0$ for $n\
 Proposition~\ref{prop:zero} gives $a(n)=0$ on the classes with $s_r=0$; and Computation~\ref{comp:v1}(a) gives the
 listed signs for $n\le20000$. (c) The first two statements are Computation~\ref{comp:v1}(a), (b). On the classes
 $n\equiv5,7\pmod{12}$ the principal terms of Theorem~\ref{thm:dissection} have the signs $+$ and $-$, opposite to the
-listed ones. Theorem~\ref{thm:cert} for the pattern ${+}{+}{-}{-}$ gives $n_0=86169$, and Computation~\ref{comp:v1}(b)
+listed ones. (The listed signs there are those of the group with $k=3$, whose rate is smaller than that of the main
+group, $k=4$, by about $0.11\%$; see the discussion after Theorem~\ref{thm:informal}.) Theorem~\ref{thm:cert} for the pattern ${+}{+}{-}{-}$ gives $n_0=86169$, and Computation~\ref{comp:v1}(b)
 gives that pattern for $73184\le n\le86181$.
 \end{proof}
+
+For the 18 false rows, Proposition~\ref{prop:discover}(b) gives the pattern that $\sgn a(n)$ eventually follows
+(Table~\ref{tab:v1}); two of them are purely periodic with a different pattern.
 
 \begin{computation}[the 21 rows of the arXiv version]\label{comp:v1}
 \script{scripts/v1\_removed.py}, output \script{data/v1\_removed.csv} and \script{data/v1\_removed.log}.
@@ -56,11 +60,17 @@ The run takes about three minutes.
 \end{computation}
 
 \begin{table}[ht]
-\centering\small
+\centering\small\setlength{\tabcolsep}{3.5pt}
 \input{v1_table.tex}
 \caption{The 21 rows of the arXiv version of \cite{BHHK} that are not in Table~A.1, with the period and pattern listed
 there (Proposition~\ref{prop:v1}). ``First violation'' is the least $n$ with $\sgn a(n)$ different from the listed
-sign; for the three true rows, $n_0$ is the threshold of Theorem~\ref{thm:cert}.}
+sign. The eventual pattern is the one found by discovery mode (Proposition~\ref{prop:discover}(b)): $\sgn a(n)$
+follows it for all $n\ge n_1$, and for all $n$ after the last exception. A star means that $a(n)$ was computed only
+for $n\le30000$, so the last exception lies between the number given and $n_1$. For the row
+$1^{-1}2^63^{-2}4^{-5}5^{-2}$, whose $n_1$ is larger than $30000$, the last exception $73183$ comes from
+Computation~\ref{comp:v1}(b), where $a(n)$ was computed to $n=86181\ge n_1$. A dash in the column of first violations
+means that the listed pattern is true; a dash in the last column means that $\sgn a(n)$ follows the eventual pattern
+for all $n\ge0$.}
 \label{tab:v1}
 \end{table}
 
@@ -81,11 +91,13 @@ correspondingly large. For weight $w<0$ the largest threshold is $n_0=6454$, for
 
 \begin{remark}[open questions]\label{rem:open}
 \begin{enumerate}
-\item We do not know whether the refinement procedure of \S\ref{sec:refine} terminates for every eta quotient whose
-signs are eventually periodic on the exponentially growing classes. In Table~A.1 a class had to be refined at all in
-only two rows (Computation~\ref{comp:cert}).
-\item We have no a priori description of the period of the sign pattern in terms of the exponents $e_d$; the procedure
-finds the pattern only on a given partition into residue classes.
+\item By Theorem~\ref{thm:dichotomy}, a class without a main group for a given $K_0$ has $a(n)=O(N^ce^{4\pi\varepsilon\sqrt N})$
+with $\varepsilon=\sqrt{\mu^*}/(K_0+1)$, and by Proposition~\ref{prop:subexp} a class with $a(n)=O(e^{\eta\sqrt n})$ for
+every $\eta>0$ is of polynomial growth. We do not know whether, for every eta quotient, some $K_0$ leaves only classes
+of polynomial growth without a main group (Remark~\ref{rem:dichotomy}).
+\item We have no a priori description of the period of the sign pattern in terms of the exponents $e_d$. The
+procedure finds it when started from $P=1$, provided that no class is of polynomial growth without vanishing and
+no test is left undecided (\S\ref{sec:census}), but we cannot predict it.
 \item Classes of polynomial growth require an identification of a holomorphic modular form, which we have done case by
 case (\S\ref{sec:holo}). A general treatment would need explicit lower bounds for Eisenstein coefficients against
 Deligne's bound for the cusp part, as in \S\ref{sec:row144}.

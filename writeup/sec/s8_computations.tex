@@ -85,10 +85,12 @@ Comps.~\ref{comp:holo1}, \ref{comp:holo2} & \script{holo\_identity.py} & \script
 Comp.~\ref{comp:row144} & \script{holo\_row144.py}, \script{holo\_row144\_data.py} & \script{holo\_row144.log}, \script{holo\_row144\_components.log} & 38\,s, 38\,s\\
 Comp.~\ref{comp:exact} & \script{check\_signs.py}; cross-checks \script{exact\_crt\_all.py}, \script{verify\_indep\_all.py} & \script{check\_signs\_10000.log}; \script{exact\_crt\_all\_*.log}, \script{verify\_indep\_1000.log} & 34\,s; 812\,s, 36\,s\\
 Comp.~\ref{comp:v1} & \script{v1\_removed.py} & \script{v1\_removed.csv}, \script{.log} & 177\,s\\
+Comp.~\ref{comp:discover} (rows) & \script{batch\_discover.py table} $\to$ \script{discover.py} & \script{discover\_table.csv}, \script{.log} & 40\,s$^\dagger$\\
+Comp.~\ref{comp:discover} (census) & \script{batch\_discover.py census 8} $\to$ \script{discover.py} & \script{census\_S8.csv}, \script{.log} & 1033\,s$^\dagger$\\
 \hline
 \end{tabular}
 \caption{Computations used in the proofs. Programs are in \script{scripts/} and outputs in \script{data/} unless a
-path is given.}
+path is given. $^\dagger$Eight processes in parallel; the time is wall-clock.}
 \label{tab:comp}
 \end{table}
 

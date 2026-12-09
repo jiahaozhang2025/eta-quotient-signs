@@ -25,8 +25,8 @@ From the project root (`etaquotients/`):
 
 ```
 python -P repro/run_all.py --list          # the steps and what each supports
-python -P repro/run_all.py --quick         # 6 steps, about 6 minutes
-python -P repro/run_all.py                 # everything, about 20 minutes with 4 workers
+python -P repro/run_all.py --quick         # 7 steps, about 7 minutes
+python -P repro/run_all.py                 # everything (15 steps), about 38 minutes
 python -P repro/run_all.py --steps zero,holo_identity
 ```
 
@@ -39,8 +39,12 @@ The driver works in a new folder `repro/rerun/<timestamp>/`:
 It prints PASS or FAIL for each step, then `RESULT: PASS` or `RESULT: FAIL`, and writes `summary.txt` in the work
 folder. Nothing outside the work folder is changed; you can delete `repro/rerun/` at any time.
 
-`--workers N` (default 4) sets how many chunks of the exact check run in parallel. Every other step is
+`--workers N` (default 4) sets how many chunks of the exact check run in parallel. The steps `discover` and
+`census` run 8 processes of their own (`WORKERS` in `scripts/batch_discover.py`). Every other step is
 single-threaded.
+
+The steps `discover` and `census` write their CSV rows in the order the processes finish, so these two CSVs are
+compared as sets of rows, without the column `seconds`.
 
 Times from the full run of 2026-12-08 on a desktop PC (`RESULT: PASS`, about 19 minutes in all with 4 workers):
 
@@ -55,6 +59,16 @@ Times from the full run of 2026-12-08 on a desktop PC (`RESULT: PASS`, about 19 
 | `v1` | 177 s | | |
 
 The summary of that run is kept in `full_run_2026-12-08.txt`.
+
+Round 8 (2026-12-08, later) added the steps `discover` and `census`.
+- A full run with the new driver passed steps 1–14 (`full_run_2026-12-08_round8_steps1-14.txt`). Times were within a
+  few seconds of the table above, and `discover` took 38 s.
+- That run was stopped during `census`, because `discover.py` had meanwhile gained the group checks of review 8.
+- The steps `discover` and `census` were then rerun with the final code (`run_2026-12-08_round8_discover_census.txt`).
+  `discover` passed, taking 38 s. `census` produced the same outputs, but the driver reported FAIL. The reason was a
+  byte-for-byte comparison of `census_S8_unlisted_periodic.csv`, which contains timings. That comparison now ignores
+  the column `seconds`, and the step was rerun: PASS (`run_2026-12-08_round8_census_rerun.txt`). That run took
+  2263 s on 8 processes, against 1033 s for the recorded run, because the machine was busier.
 
 Times vary with machine load: earlier runs of the same programs, made alongside other jobs, took up to three times
 longer.
@@ -80,6 +94,8 @@ reruns the computation.
 | Thm thm:row144, Prop prop:row144 | Comp. comp:row144 | `holo_row144.py` | `holo_row144.log` | `row144` |
 | Table tab:row144 | Comp. comp:row144 | `holo_row144_data.py` | `holo_row144_components.log` | `row144_data` |
 | Prop prop:v1, Table tab:v1 (21 rows of arXiv v1) | Comp. comp:v1 | `v1_removed.py` | `v1_removed.csv`, `.log` | `v1` |
+| Prop prop:discover, Table tab:v1 (eventual patterns, n1, last exception) | Comp. comp:discover | `batch_discover.py table` → `discover.py` | `discover_table.csv`, `.log` | `discover` |
+| census of §sec:census (12896 quotients) | Comp. comp:discover | `batch_discover.py census 8` → `discover.py`; summary by `batch_discover.py census 8 --summary` | `census_S8.csv`, `.log`, `census_S8_summary.log`, `census_S8_unlisted_periodic.csv` | `census` |
 | extra check, not needed for a proof: 1^3 2^2 3^-6 4^-9 5^-5 to n = 32768 | Comp. comp:exact, remark | `exact_check_ext.py` | `exact_check_ext.log` | `exact_ext` |
 
 The tables in the appendix and Table tab:v1 are generated from these CSVs by `writeup/make_tables.py`:
@@ -90,6 +106,37 @@ python -X utf8 make_tables.py
 ```
 
 It writes `rows_table.tex`, `jyz_table.tex` and `v1_table.tex`.
+
+## The certificate files (`repro/certificates/`)
+
+Written by `repro/dump_certificates.py` (step `dump`), one line per row and one line per leaf of Computation
+comp:cert. The paper does not describe the columns, so here they are; an independent checker inferred the same
+meanings and confirmed them on all 3168 leaves (`verify_independent/FINDINGS.md`, F3).
+
+`rows.csv`:
+
+| column | meaning |
+|---|---|
+| `row`, `pattern`, `weight`, `alpha` | the quotient, its pattern in Table A.1, w and α |
+| `r`, `s`, `K0` | the dissection parameters and K₀ |
+| `C_w` | the Bessel constant of §4 (for half-integral w < 0, with μ_min over principal terms with c_t ≠ 0) |
+| `S_max_upper`, `B_max_upper` | upper bounds for S_max (S′_max when w < 0) and B_max |
+| `subclasses`, `n0`, `status` | number of leaves, threshold n₀ for the row, status |
+
+`subclasses.csv`:
+
+| column | meaning |
+|---|---|
+| `row`, `residue` | the quotient and the class r mod P of the pattern |
+| `M`, `r2` | the leaf: n ≡ r2 (mod M) |
+| `main_terms` | the terms of G_L (the main group without the terms that vanish on the leaf), as `k=…,mu=…,j=…`; `j` is the exponent digits j_d concatenated |
+| `rate_sq` | R² for the main group |
+| `Lambda_mid`, `Lambda_rad` | midpoint and radius of the ball for Λ |
+| `faster_groups` | number of groups faster than the main group (all vanish on the leaf) |
+| `faster_cancel_as_combination` | 1 if some faster group has terms that do not vanish on the leaf, so that it vanishes only by cancellation |
+| `k_main_max`, `k_req` | the largest k in the whole main group G, and k_req |
+| `n_error_terms` | number of error triples (T1)–(T4) |
+| `N0`, `Phi_over_ell_at_N0_upper` | the threshold as a value of N = n + α, and an upper bound for Φ/ℓ there |
 
 ## Inputs that are not recomputed
 

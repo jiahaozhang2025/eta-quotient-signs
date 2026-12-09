@@ -38,7 +38,7 @@
 \newcommand{\script}[1]{{\ttfamily\let\_\scriptus #1}}
 \emergencystretch=3em
 
-\title{Periodic sign patterns of eta quotients:\\ the remaining conjectures of Bringmann, Han, Heim and Kane}
+\title{Effective sign criteria for eta quotients\\ and the conjectures of Bringmann, Han, Heim and Kane}
 \author{[Sole author: name and affiliation to be added]}
 \date{Draft of \today}
 
@@ -55,9 +55,16 @@ explicit threshold. It comes from a finite Farey dissection with completely expl
 weight, positive, zero or negative. The dominant term of each residue class is selected by exact arithmetic in
 cyclotomic fields, which also decides when the fastest-growing terms cancel, and all inequalities are certified in
 ball arithmetic. Residue classes on which the coefficients vanish identically are handled by a modular-forms argument
-with a valence bound. Three rows have residue classes of polynomial growth. For two of them we prove identities with
+with a valence bound. Three of the 375 rows have residue classes of polynomial growth. For two of them we prove identities with
 Eisenstein series and with $\theta^3$, which give closed formulas for the coefficients. The third is settled by a
 Hecke decomposition together with Deligne's bound.
+On a residue class where all terms above a given rate cancel, we show that the coefficients are smaller by a
+corresponding exponential factor, and that if they are subexponential they grow at most polynomially, which the
+principal parts at the cusps decide. Run without a conjectured period, the criterion then finds the eventual sign
+pattern of an eta quotient from its exponents alone, with a proved threshold, whenever no residue class is of
+polynomial growth without vanishing identically. We use this to determine the true
+eventual patterns of the 18 rows that are false as listed in the arXiv version of the table, and for a census of the
+12896 quotients with $d\le5$ and $\sum_d|e_d|\le8$.
 \end{abstract}
 
 \tableofcontents
@@ -70,13 +77,14 @@ Hecke decomposition together with Deligne's bound.
 \input{sec/s6_zero.tex}
 \input{sec/s7_holo.tex}
 \input{sec/s8_computations.tex}
+\input{sec/s8b_discovery.tex}
 \input{sec/s9_remarks.tex}
 
 \section*{Acknowledgments}
 The author used the AI system Claude (Anthropic) throughout this work; \S\ref{sec:status} describes the extent of
 its use.
 % TODO (author): add any other acknowledgments (people, funding). Once a journal is chosen, match the wording of
-% this section and of the AI paragraph in Sec. 1.4 to its policy.
+% this section and of the AI paragraph in Sec. 1.5 to its policy.
 
 \input{sec/bibliography.tex}
 

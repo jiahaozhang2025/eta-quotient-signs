@@ -1,0 +1,106 @@
+12896 quotients, 0 already done, 12896 to do
+  200/12896  13s
+  400/12896  24s
+  600/12896  35s
+  800/12896  46s
+  1000/12896  55s
+  1200/12896  63s
+  1400/12896  75s
+  1600/12896  86s
+  1800/12896  97s
+  2000/12896  105s
+  2200/12896  114s
+  2400/12896  121s
+  2600/12896  131s
+  2800/12896  143s
+  3000/12896  154s
+  3200/12896  165s
+  3400/12896  175s
+  3600/12896  186s
+  3800/12896  193s
+  4000/12896  201s
+  4200/12896  207s
+  4400/12896  214s
+  4600/12896  219s
+  4800/12896  239s
+  5000/12896  259s
+  5200/12896  278s
+  5400/12896  294s
+  5600/12896  311s
+  5800/12896  328s
+  6000/12896  339s
+  6200/12896  358s
+  6400/12896  374s
+  6600/12896  384s
+  6800/12896  390s
+  7000/12896  406s
+  7200/12896  424s
+  7400/12896  430s
+  7600/12896  439s
+  7800/12896  446s
+  8000/12896  456s
+  8200/12896  464s
+  8400/12896  491s
+  8600/12896  507s
+  8800/12896  523s
+  9000/12896  531s
+  9200/12896  549s
+  9400/12896  561s
+  9600/12896  570s
+  9800/12896  581s
+  10000/12896  586s
+  10200/12896  597s
+  10400/12896  604s
+  10600/12896  632s
+  10800/12896  652s
+  11000/12896  665s
+  11200/12896  674s
+  11400/12896  680s
+  11600/12896  685s
+  11800/12896  701s
+  12000/12896  727s
+  12200/12896  738s
+  12400/12896  762s
+  12600/12896  770s
+  12800/12896  777s
+  12896/12896  1033s
+Census: 12896 quotients prod_(d<=5) (q^d;q^d)^(e_d), 1 <= sum|e_d| <= 8, gcd of the d equal to 1
+  status: {'eventual (n1 beyond exact range)': 23, 'eventually periodic': 5224, 'no principal terms': 2312, 'partial': 289, 'purely periodic': 5048}
+  fully resolved, by least eventual period: {1: 4703, 2: 1427, 3: 1474, 4: 970, 5: 1141, 6: 54, 8: 45, 9: 25, 10: 157, 12: 49, 15: 126, 16: 3, 18: 2, 20: 86, 24: 2, 25: 4, 30: 4, 40: 7, 50: 1, 60: 10, 72: 1, 75: 2, 100: 1, 200: 1}
+  fully resolved with a 0 in the eventual pattern: 197 ; largest modulus M*: 1848 ; largest n1: 4962380 ; largest time per quotient (s): 355.9
+  by weight (all / fully resolved): {'-4': (484, 484), '-7/2': (320, 320), '-3': (799, 799), '-5/2': (536, 536), '-2': (1039, 1039), '-3/2': (690, 690), '-1': (1189, 1189), '-1/2': (770, 770), '0': (1242, 1242), '1/2': (770, 761), '1': (1189, 1107), '3/2': (690, 530), '2': (1039, 589), '5/2': (536, 157), '3': (799, 82), '7/2': (320, 0), '4': (484, 0)}
+  purely periodic with period >= 2: 1291; of these in Table A.1 or the arXiv table: 132
+  eventually but not purely periodic: 5224; latest last violations:
+    2^1 3^1 4^-2 5^-2            period   5 +--++                    last violation 15059 (n1=15934)
+    2^2 3^-1 4^-2                period   3 ++-                      last violation 9514 (n1=10219)
+    1^1 3^-1 4^-1 5^4            period   3 ++-                      last violation 8824 (n1=8828)
+    1^1 2^-1 3^2 4^-2 5^2        period   4 +--+                     last violation 5247 (n1=8494)
+    1^1 3^-1 4^-1 5^5            period   4 --++                     last violation 5183 (n1=5384)
+    1^-1 3^2 4^-3 5^2            period   4 ++--                     last violation 4773 (n1=5128)
+    2^2 3^-1 4^-2 5^1            period   4 +--+                     last violation 4511 (n1=5049)
+    2^2 3^4 4^-1 5^-1            period  20 +-+-++---++---++-+-+     last violation 4082 (n1=14137)
+    1^5 3^1 4^-1 5^-1            period  20 -+---+++++--+-++--+-     last violation 3804 (n1=12517)
+    1^-1 3^2 4^-2 5^2            period   4 ++--                     last violation 3185 (n1=7627)
+    1^2 4^-1 5^-1                period   4 +--+                     last violation 2931 (n1=3106)
+    2^1 3^1 4^-1 5^-2            period   5 +---+                    last violation 2859 (n1=3373)
+    2^1 3^2 4^2 5^-1             period  50 +++--+++--+-+--+-+--+++- last violation 2791 (n1=25178)
+    2^4 3^1 5^-2                 period  15 ++-++++--+++-+-          last violation 2649 (n1=4695)
+    1^1 2^1 3^-2 4^-1 5^-3       period   3 +--                      last violation 2633 (n1=5066)
+    1^1 2^-1 3^2 4^-1 5^2        period   4 +--+                     last violation 2627 (n1=2631)
+    1^3 2^-1 3^2 4^-1 5^-1       period  20 +--++--+++--++--++-+     last violation 2583 (n1=4925)
+    2^2 3^-2 4^1 5^-3            period   3 +--                      last violation 2576 (n1=2855)
+    1^1 2^-2 3^1 4^1 5^-3        period  10 +-+-+++--+               last violation 2305 (n1=2765)
+    3^-1 4^-5 5^2                period   4 +--+                     last violation 2246 (n1=2821)
+    1^1 3^3 4^-1 5^-1            period   4 ++--                     last violation 2194 (n1=4100)
+    1^1 2^2 3^1 4^-1 5^-1        period  20 +--+-+--+-+--+++--++     last violation 2099 (n1=10544)
+    2^3 3^1 4^-1 5^-2            period  20 ++-++++-+-+--+-+--++     last violation 2089 (n1=6778)
+    1^2 3^-1 4^-1                period   4 +--+                     last violation 2070 (n1=2246)
+    2^1 3^3 4^-2 5^-2            period   5 +-+-+                    last violation 1887 (n1=1959)
+  rows of Table A.1 / arXiv table inside the box: 131 / 4; pattern found = pattern listed for 130
+    v1 1^-1 2^2 3^-1: listed ++-, found ++0 (purely periodic)
+    v1 1^1 2^-1 4^1 5^-2: listed +0-0-, found +-0-0 (purely periodic)
+    A.1 1^2 2^1 3^-2 4^2: listed +--+-+, found +-H (partial)
+    A.1 1^3 2^-2 3^3: listed +-, found H (no principal terms)
+    A.1 1^4 2^2 4^-2: listed +-0+--0+, found H (no principal terms)
+  purely periodic with period >= 2 and not listed: 1159; by period: {2: 604, 3: 324, 4: 123, 5: 79, 6: 1, 15: 14, 18: 1, 20: 9, 25: 1, 40: 2, 60: 1}
+  not fully resolved: {'no principal terms': 2312, 'partial': 289} ; classes H in 2588 quotients, U in 13 , ? in 0

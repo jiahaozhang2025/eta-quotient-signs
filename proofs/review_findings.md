@@ -195,3 +195,67 @@ It found one real defect in the proof chain (finding 1) and a dozen minor points
 
 **Not checked by the referee:** the journal versions of [Ono], [HHMWXY] and [BHHKhol] (theorem numbers); the 2026
 arXiv references (no internet use).
+
+# Review 8: independent checker and referee pass on the round-8 material, 2026-12-08
+
+Round 8 added Theorem `thm:dichotomy`, Corollary `cor:lower`, Proposition `prop:subexp`, discovery mode
+(Computation `comp:discover`, Proposition `prop:discover`), the census (§9.1) and the new columns of Table `tab:v1`.
+Two fresh agents checked it. Neither could write files, so the main session saved their reports unedited:
+`verify_independent/FINDINGS.md` and `review_round8/FINDINGS.md`.
+
+## A. Independent checker (`verify_independent/`)
+
+**Setup.** A fresh agent wrote its own programs from the paper alone. It did not read our scripts, data
+interpretation, notes or reviews; it used only the input files and the certificate files to be checked.
+
+**Result.** No error in §§2–6 and no error in the certificates.
+- **A (exact signs):** all 447 rows to n = 10⁴, no violation. Its implementation uses Euler's recurrence plus
+  `fmpz_poly` products and checks the inverse-product identity.
+- **B (certificates):** all 3168 leaves of 443 rows recomputed from the definitions:
+  - its own refinement reproduces the leaves;
+  - (H1)–(H3), k_req, its own S_max, B_max and error triples;
+  - (i)–(iv) at the listed N0;
+  - n0 equals the listed value in every row;
+  - every statistic quoted in the paper reproduced exactly.
+- **C (vanishing classes):** all 79 rows with a 0 pass. Its own group search reproduces Table `tab:groups`.
+
+| # | kind | finding | fix |
+|---|---|---|---|
+| F1 | UNDERSPECIFIED (matters) | End of §4: "μ_min is the least principal μ_t(g)". The certificates use the least μ over principal terms with c_t ≠ 0. Read literally, C_w for `1^7 2^-7 3^-10 4^-2 5^3` would be 980 instead of 1.08, and (iv) would fail at the listed N0. The c_t ≠ 0 reading is the correct one: terms with c_t = 0 vanish identically. Under the literal reading n0 would be 362 instead of 214, still < 10⁴. | §4 now defines μ_min over principal terms with c_t ≠ 0 and says why. |
+| F2 | UNDERSPECIFIED | (T2) "each principal pair (μ,c)" does not say per index or per distinct μ, nor whether c = 0 counts. | (T2) now reads "each principal index t at g with c_t ≠ 0 … one pair for each such t". |
+| F3 | COSMETIC | The columns of the certificate files are not documented. | New section "The certificate files" in `repro/README.md`. |
+| F4 | IMMATERIAL | (H3) "every principal value": does c = 0 count? | No change. The stronger form, with c = 0, holds on every leaf. |
+| F5 | IMMATERIAL | Tie-breaking in the group search. | No change. Its search reproduced Table `tab:groups`. |
+| F6 | OBSERVATION | Prop `prop:ineq` is nearly sharp in two sanity cases (43 digits); 600 bits decide them. | None needed. These are not proof steps. |
+
+## B. Referee pass (`review_round8/`)
+
+**Setup.** A fresh referee checked only the round-8 material, the proofs and `discover.py`. It reran all 468 table
+rows in an instrumented copy. The census subsection was written during the review and was not checked.
+
+**Verdict.** The new mathematics is correct; no error changes a claim. Prop `prop:discover`(a), (b) and Table `tab:v1`
+match the data exactly: 11 CSV fields agree on all 468 rows.
+
+| # | kind | finding | fix |
+|---|---|---|---|
+| 1 | ERROR | `comp:discover` step 2 cited "(r,s) of Table tab:comp", which lists none. | The six pairs are listed in order, noting that the first always succeeded (checked on the table rows and the census). |
+| 2 | GAP (no claim changes) | Leaves cut by the modulus cap are not covered by `thm:dichotomy`(b). They occur in 42 rows, 3010 leaves; all lie in classes proved 0 by the test of §6. | §9 opening and step 1 now call them cut leaves. They are decided only by the test of §6, which does not use the theorem. |
+| 3 | CODE | `discover.holo_test` did not check the coset count and the Schreier generators. These hold for the 20 groups used on the table rows. | Both checks added; a failure raises an error. The steps `discover` and `census` were rerun with the new code (see below). |
+| 4 | OVERCLAIM | "Steps 1 and 2 decide polynomial growth": the check at ∞ (a(n) = 0 for n+α < 0) is missing, and the group search may fail. | The §6 paragraph now includes the check at ∞ and "provided that step 1 finds a group", and states the negative direction. `rem:dichotomy`, the intro and the abstract were softened to match. |
+| 5 | OVERCLAIM | "Discovery mode finds the pattern", without qualification (abstract, intro, `rem:open`(2)). Example: `1^5 2^2 3^-3` gives `+-H`. | All three are qualified. |
+| 6 | IMPRECISION | `comp:discover`: the outcomes `?`, "too fine" and "error" were not mentioned. | Added: the `?` mark and the leaf cap, and that only "no H, U or ?" counts as resolved. |
+| 7 | IMPRECISION | §5.5 opening: "all terms vanish" should be "amplitudes vanish"; "enlarging K0 removes (H3) failures" is not literally true. | Rewritten: only groups of rate > √μ*/(K0+1) are admitted as main groups. |
+| 8 | IMPRECISION | `thm:dichotomy`: r, s not introduced; exactness needs ε² ∈ ℚ; the leaf version should not be tied to §5.2. | "Fix dissection parameters r, s"; "if ε² ∈ ℚ". The leaf version is now stated for any class on which each group of rate > ε has amplitude 0 and its non-vanishing terms have k ∣ M, with the proof adjusted. |
+| 9 | GAP (trivial) | `cor:lower` needs μ* > 0. | The proof notes that the hypothesis forces it. |
+| 10 | IMPRECISION | `prop:subexp`(b) for w < 0: in fact G_r ≡ 0. Also a typo, "N ≥ 1". | (b) now says G_r ≡ 0 for w < 0, by the proof of `lem:valence`: there is no level-one form of negative weight, and v′ is a 24-th root of unity. The w < 0 growth bound was removed. |
+| 11 | IMPRECISION | Abstract: "Three rows have residue classes of polynomial growth", but six rows of Table A.1 do. | "Three of the 375 rows …". |
+| 12 | IMPRECISION | Caption of `tab:v1`: row 10's 73183 comes from `comp:v1`(b), not from discovery mode; "--" was not defined. | Caption explains both. `make_tables.py` asserts n1 ≤ 86181 for that row. |
+| 13 | TYPO | Intro: c used for two things. | The lower bound is now written e^{4πδ√n}, as in `cor:lower`. |
+| 14 | CODE REMARK | The merged classes can overlap. Harmless. | Step 3 says so, and why every mark stays a proved statement. |
+| 15 | IMPRECISION | `rem:dichotomy`: "grows at most like" (missing N^c); "the table" is ambiguous. | O(N^c e^{4πε√N}); "Table A.1". |
+
+**Not checked by either agent:**
+- the census numbers; these are mechanical outputs of `batch_discover.py census 8 --summary`, cross-checked by hand
+  against the CSV;
+- §7;
+- coefficients beyond 30000 for the starred rows of `tab:v1`.

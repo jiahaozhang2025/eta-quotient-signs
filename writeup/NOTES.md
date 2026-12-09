@@ -1,13 +1,22 @@
 # Write-up notes (2026-12-08)
 
-**Bottom line.** `paper.tex` / `paper.pdf` is a complete local draft: 42 pages, of which 33 are text and references
-and 9 are the appendix tables. It proves:
+**Bottom line.** `paper.tex` / `paper.pdf` is a complete local draft: 47 pages, of which about 38 are text and
+references and 9 are the appendix tables. It proves:
 
 - all 375 rows of BHHK Table A.1 that Jin–Yao–Zhou (JYZ) left open, so with JYZ all 447 rows hold;
 - independent proofs of 69 of the 72 JYZ rows; the other 3 are theorems of BHHK's holomorphic paper.
 
 Three of the 375 were already proved elsewhere, so 372 are new. The paper also settles the 21 rows of the arXiv v1
-table that the journal version dropped: 18 are false as printed and 3 are true (Proposition 9.3).
+table that the journal version dropped: 18 are false as printed and 3 are true (Proposition 10.3).
+
+Round 8 (2026-12-08) added more:
+- a dichotomy theorem for classes without a main group, exponential lower bounds, and the subexponential-growth
+  proposition;
+- discovery mode, which finds the pattern without a conjectured period. It reproduces 441 of the 447 rows, and it gives
+  the true eventual patterns of the 18 false v1 rows;
+- a census of 12896 quotients with d ≤ 5 and Σ|e_d| ≤ 8 (§9.1).
+
+See "Round 8" below.
 
 Every computation is stated precisely and can be rerun with `repro/run_all.py`.
 
@@ -30,32 +39,33 @@ pdflatex -interaction=nonstopmode --disable-installer paper.tex   # run twice
 ## Structure
 | section | content |
 |---|---|
-| 1 | Introduction: Theorem 1.1 (all 447 rows), Theorem 1.2 (closed formulas for two rows), method, computer assistance and the status of each claim (§1.4) |
+| 1 | Introduction: Theorem 1.1 (all 447 rows), Theorem 1.2 (closed formulas for two rows), method, computer assistance and the status of each claim (§1.5) |
 | 2 | Cusp expansions of eta quotients |
 | 3 | Finite Farey dissection with explicit error terms, all weights |
 | 4 | Bessel bounds |
-| 5 | The certificate (Theorem 5.9 `thm:cert`, Computation `comp:cert`) |
-| 6 | Identically vanishing residue classes (Computation `comp:zero`, Proposition `prop:zero`) |
+| 5 | The certificate (Theorem 5.9 `thm:cert`, Computation `comp:cert`); classes without a main group (Theorem `thm:dichotomy`, Corollary `cor:lower`, Remark `rem:dichotomy`) |
+| 6 | Identically vanishing residue classes (Computation `comp:zero`, Proposition `prop:zero`); classes of subexponential growth (Proposition `prop:subexp`) |
 | 7 | Three rows of polynomial growth: two identities with Eisenstein series and θ³, and the row `1^4 2^4 3^-2` (Hecke decomposition plus Deligne) |
 | 8 | Software; transcription of the table; exact coefficients; proof of Theorem 1.1; Table `tab:comp` listing every computation with its program, output and running time; checks that are not part of any proof |
-| 9 | Remarks: the JYZ rows, the arXiv v1 rows (Proposition `prop:v1`, Table `tab:v1`), uniformity, the largest threshold, open questions |
+| 9 | Discovery mode (Computation `comp:discover`, Proposition `prop:discover`) and a census of 12896 quotients (§9.1, Table 5) |
+| 10 | Remarks: the JYZ rows, the arXiv v1 rows (Proposition `prop:v1`, Table `tab:v1`), uniformity, the largest threshold, open questions |
 | App. A | Table A (the 375 rows: method, (r,s), n₀, earlier proof) and Table B (the 72 JYZ rows) |
 
 ## What you need to decide or check
 Decided 2026-12-08: sole author (you), full disclosure of the AI work, code on GitHub plus a Zenodo DOI, journal
-later. Items 1–3 below record what that changed; the paper now compiles to 42 pages, still clean.
+later. Items 1–3 below record what that changed; the paper now compiles to 47 pages, still clean.
 
 1. **Authors: decided, sole author (you).** The author line reads "[Sole author: name and affiliation to be added]";
    put in your name and affiliation when you want them. The paper keeps "we", which is usual in single-author papers.
 2. **AI disclosure: decided, full disclosure.**
-   - §1.4 has a new paragraph, "Use of an AI system". It says the proofs, programs and text were developed with
+   - §1.5 has a new paragraph, "Use of an AI system". It says the proofs, programs and text were developed with
      substantial help from Claude (Anthropic) through Claude Code, that separate AI reviews checked them, and that
      you directed the project and are responsible for the content. Please read it and change anything that does not
      match how you see your role.
    - An unnumbered Acknowledgments section before the bibliography points to it. Add people or funding there.
-   - TODO comments in the source: say so in §1.4 once a human expert has read §§3–5 and §7.3, and match the wording
+   - TODO comments in the source: say so in §1.5 once a human expert has read §§3–5 and §7.3, and match the wording
      to the journal's policy once one is chosen.
-3. **Code and data: decided, a public GitHub repository archived on Zenodo.** §1.4 now ends with "[TODO: repository
+3. **Code and data: decided, a public GitHub repository archived on Zenodo.** §1.5 now ends with "[TODO: repository
    URL and Zenodo DOI, once created]".
    - 2026-12-08: at your request, the whole folder is now in a **private** repository,
      `github.com/jiahaozhang2025/eta-quotient-signs` (branch `main`). The local folder is its working copy.
@@ -73,7 +83,7 @@ later. Items 1–3 below record what that changed; the paper now compiles to 42 
    (long q-series and eta-quotient papers), IJNT (where BHHK's table appeared; would likely want the 9 pages of
    tables moved to supplementary material), Research in Number Theory (open access, with a fee). Journal policies
    were not checked.
-6. **The v1 rows (Proposition 9.3).** Now fully settled (`scripts/v1_removed.py`, `data/v1_removed.{csv,log}`):
+6. **The v1 rows (Proposition 10.3).** Now fully settled (`scripts/v1_removed.py`, `data/v1_removed.{csv,log}`):
    - 18 of the 21 are false as printed. The first counterexamples range from n = 1 to n = 32261.
    - 3 are true and proved: `2^-1 3^-1 4^2` (+0+), `1^-1 3^3 4^-1` and `1^-4 2^10 4^-5` (+++0).
    - The odd one is `1^-1 2^6 3^-2 4^-5 5^-2`. It obeys its v1 pattern up to n = 32260 and fails at 32261. Its signs
@@ -105,8 +115,48 @@ later. Items 1–3 below record what that changed; the paper now compiles to 42 
   - Full run: all 13 steps PASS in about 19 minutes with 4 workers.
   - The summary is in `repro/full_run_2026-12-08.txt`. The work folders are in `repro/rerun/` and can be deleted.
 - The running times in Table `tab:comp` come from that full run. Earlier runs on a loaded machine were up to 3× slower.
+- Round 8 added the steps `discover` (in `--quick`) and `census`. The full run now takes about 38 minutes.
+  - Steps 1–14 PASS with the new driver.
+  - `discover` passed again with the final code.
+  - `census` gave identical outputs, but the first run reported FAIL. The driver compared a timing column byte for
+    byte; that is now fixed, and the step was rerun. See `repro/README.md`.
 
-## Status of this round (2026-12-07/08)
+## Round 8 (2026-12-08, after the external review)
+You asked for all four steps of the proposal:
+1. **Small edits.**
+   - The intro now features the false v1 row (period 12 to n = 32260, then ++-- from n = 73184 on).
+   - New title: "Effective sign criteria for eta quotients and the conjectures of Bringmann, Han, Heim and Kane".
+   - Lemma 7.9 already had 3^{1/2}; the reviewer's "|a| = 3" was a pdftotext artifact.
+2. **Theory (§5.5, §6.5).**
+   - Thm `thm:dichotomy`: a class where every group faster than ε cancels has a(n) = O(N^c e^{4πε√N}).
+   - Cor `cor:lower`: exponential lower bounds imply eventual periodicity with an explicit threshold.
+   - Prop `prop:subexp`: subexponential growth implies a holomorphic modular form, so polynomial growth for w ≥ 0, and
+     the class vanishes identically for w < 0.
+   - Rem `rem:dichotomy` states exactly what stays open.
+3. **Discovery mode and the census (§9).**
+   - Programs: `scripts/discover.py` and `batch_discover.py`.
+   - Table rows (Prop `prop:discover`):
+     - 441 of the 447 rows get exactly the listed pattern;
+     - 4 rows have no principal terms;
+     - 2 rows come out as +-H;
+     - all 21 v1 rows get their eventual pattern, n1 and last exception. Table `tab:v1` now has these columns.
+   - Census of 12896 quotients (1033 s on 8 processes):
+     - eventual pattern proved for 10295, including all 7069 of weight ≤ 0;
+     - 2312 are holomorphic (no principal terms);
+     - 276 have classes of polynomial growth;
+     - 13 are unresolved because the group search hit its index cap;
+     - 1291 are purely periodic with period ≥ 2. Only 132 of these are in the tables; 1159 are not (list in
+       `data/census_S8_unlisted_periodic.csv`). Table A.1 is ordered by pattern and does not claim to be complete, so
+       this is not a criticism of BHHK;
+     - late starts: 2^1 3^1 4^-2 5^-2 follows +--++ only from n = 15060 on.
+4. **Independent checks.**
+   - A fresh agent wrote its own checker from the paper alone (`verify_independent/`). It found no error. One
+     underspecified definition (μ_min) mattered for one row's listed certificate; it is now fixed in §4.
+   - A fresh referee checked the new material (`review_round8/`). It found no error that changes a claim: one wrong
+     cross-reference, a code check to add, and overclaims to soften. All are fixed.
+   - Details: `../proofs/review_findings.md`, Review 8.
+
+## Status of round 7 (2026-12-07/08)
 - §§6–7 were rewritten with every hypothesis and constant derived, and checked against the code by hand:
   - the zero classes, with the group, Schreier generators, cusps and valence bound;
   - the Eisenstein and θ³ identities;
