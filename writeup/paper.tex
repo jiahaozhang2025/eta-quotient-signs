@@ -1,12 +1,13 @@
 % DRAFT -- not for circulation.  See writeup/NOTES.md for what must be decided before sharing.
-% Build: python -X utf8 make_tables.py; then pdflatex -interaction=nonstopmode --disable-installer paper.tex (twice).
+% Build: python -X utf8 make_tables.py; then pdflatex -interaction=nonstopmode --disable-installer paper.tex (twice),
+% then the same for supplement.tex (twice; it takes the theorem numbers from paper.aux).
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{longtable,array}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Effective sign criteria for eta quotients and the conjectures of Bringmann, Han, Heim and Kane}}
-% TODO (author): add pdfauthor={...} to the line above once the author line is filled in.
+\hypersetup{pdftitle={Effective sign criteria for eta quotients and the conjectures of Bringmann, Han, Heim and Kane},
+  pdfauthor={Jiahao Zhang}}
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -41,7 +42,8 @@
 \emergencystretch=3em
 
 \title{Effective sign criteria for eta quotients\\ and the conjectures of Bringmann, Han, Heim and Kane}
-\author{[Sole author: name and affiliation to be added]}
+\author{Jiahao Zhang}
+% No affiliation, by the author's choice. A journal will ask for a contact e-mail address; add one here if wanted.
 \date{Draft of \today}
 
 \begin{document}
@@ -92,25 +94,16 @@ proof.
 \section*{Acknowledgments}
 The author used the AI system Claude (Anthropic) throughout this work; \S\ref{sec:status} describes the extent of
 its use.
-% TODO (author): add any other acknowledgments (people, funding). Once a journal is chosen, match the wording of
-% this section and of the AI paragraph in Sec. 1.5 to its policy.
+% Once a journal is chosen, match the wording of this section and of the AI paragraph in Sec. 1.5 to its policy.
+
+\section*{Funding}
+This work received no funding.
+% If the journal asks for a competing-interests declaration, add it here.
 
 \section*{Data availability}
 The programs, their outputs, the review records and a driver that reruns all computations and compares the results
-with the recorded ones are in the repository \cite{repo}.
-
-\section*{Funding and competing interests}
-[TODO (author): funding statement and competing-interests declaration.]
+with the recorded ones are in the repository \cite{repo}. The supplementary file lists the rows of Table~A.1 with the
+method and threshold of each proof.
 
 \input{sec/bibliography.tex}
-
-\appendix
-\section{The rows}\label{sec:table}
-\small
-\setlength{\LTcapwidth}{\textwidth}
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.15}
-\input{rows_table.tex}
-\input{jyz_table.tex}
-
 \end{document}

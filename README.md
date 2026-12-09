@@ -10,12 +10,19 @@ The conjecture says sgn C(n) depends only on n mod P, with the listed pattern fo
 
 ## Status (2026-12-07; rounds 8 and 9 added 2026-12-08)
 
+**Author details and supplement (2026-12-09).**
+- The author is Jiahao Zhang, sole author, with no affiliation.
+- The AI-use paragraph names Claude Opus 5.5, used through Claude Code.
+- A Funding section says the work received no funding.
+- The row tables moved out of the paper into `writeup/supplement.pdf`, as Tables S1 and S2.
+- The paper is now 40 pp and the supplement 11 pp.
+
 **Round 9 (2026-12-08): pre-submission read.**
 - Three fresh readers checked the whole paper: the mathematics of §§1–6, §§7–10 with the appendix and the census
   against the data, and an editor's read. Their reports are in `review_round9/`.
 - No mathematical error was found. One census count was wrong (197 → 196, a counting bug on a truncated pattern
   string), and the abstract overclaimed.
-- Everything was fixed, apart from the author-only items. The paper is now 51 pp. Details are in
+- Everything was fixed, apart from the author-only items. The paper was then 51 pp. Details are in
   `proofs/review_findings.md` (Review 9) and `writeup/NOTES.md` ("Round 9").
 
 **Round 8 (2026-12-08).**
@@ -174,7 +181,7 @@ G.-N. Han's web page are the public sources.
 | `proofs/method.md`, `method_pos.md`, `method_neg_finite.md`, `holomorphic_residues.md`, `certified_rows.md`, `zero_residues.md`, `review_findings.md`, `next_steps.md` | proofs, results, review, plan |
 | `render/` | rendered table pages (for transcription checks) |
 | `proofs/literature.md` | literature check: which rows were already proved elsewhere |
-| `writeup/paper.tex`, `paper.pdf`, `make_tables.py`, `rows_table.tex`, `NOTES.md` | draft paper (local only), its table generator, and the notes on open decisions |
+| `writeup/paper.tex`, `paper.pdf`, `supplement.tex`, `supplement.pdf`, `make_tables.py`, `rows_table.tex`, `NOTES.md` | draft paper and its supplement with the row tables (local and in the private repository), the table generator, and the notes on open decisions |
 | `repro/` (`run_all.py`, `README.md`, `requirements.txt`, `dump_certificates.py`, `certificates/`) | reproducibility package: reruns every computation of the paper and compares with the recorded outputs; README maps each claim to program and log; last full run `repro/full_run_2026-12-08.txt` (PASS) |
 | `scripts/check_signs.py` | exact (fmpz) sign check of all 447 rows to 10⁴; the check the proofs use (`data/check_signs_10000.log`) |
 | `scripts/verify_indep_all.py` | recurrence cross-check of all 447 rows to 1000 (`data/verify_indep_1000.log`) |

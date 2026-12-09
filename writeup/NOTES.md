@@ -1,9 +1,13 @@
 # Write-up notes (2026-12-08)
 
-**Bottom line.** `paper.tex` / `paper.pdf` is a complete local draft: 51 pages, of which about 41 are text and
-references and 10 are the appendix tables. After the round-9 pre-submission read (below), what is left before
-submission is your information and decisions (author line, AI-use details, what you checked, funding, repository
-URL/DOI, journal), not mathematics. It proves:
+**Bottom line.** `paper.tex` / `paper.pdf` is a complete local draft of 40 pages, by Jiahao Zhang (sole author, no
+affiliation). The row tables are in a separate supplementary file, `supplement.tex` / `supplement.pdf` (11 pages:
+Tables S1 and S2). After the round-9 pre-submission read (below), what is left before submission is not mathematics:
+- what you checked personally (§1.5);
+- the repository URL and DOI;
+- the journal.
+
+It proves:
 
 - all 375 rows of BHHK Table A.1 that Jin–Yao–Zhou (JYZ) left open, so with JYZ all 447 rows hold;
 - independent proofs of 69 of the 72 JYZ rows; the other 3 are theorems of BHHK's holomorphic paper.
@@ -25,20 +29,28 @@ Every computation is stated precisely and can be rerun with `repro/run_all.py`.
 **Nothing is public.** The folder is pushed only to your private GitHub repository (item 3). Nothing has been
 shared, posted or submitted, and none of it may be without your explicit OK.
 
-Items 1–3 below were decided on 2026-12-08. The TODOs left in the paper (all marked "TODO (author)") are:
-- your name and affiliation, and `pdfauthor`;
-- the AI model names, versions and period, and what you checked personally (§1.5);
-- funding and competing interests, and other acknowledgments;
-- the repository URL and DOI (bibliography entry `repo`);
-- a check of the suggested MSC codes and keywords.
+Items 1–3 below were decided on 2026-12-08. On 2026-12-09 you also gave the author line (Jiahao Zhang, no
+affiliation), confirmed that the AI is Claude and that there is no funding, and asked for the tables to move to a
+supplement; all four are done.
+
+The TODOs left in the paper are:
+- what you checked personally (§1.5, visible);
+- the repository URL and DOI (bibliography entry `repo`, visible; it needs the repository to be public);
+- a source comment to check the suggested MSC codes and keywords;
+- a source comment to add a contact e-mail if a journal asks.
 
 The journal (item 5) is still open.
 
 ## Build
 ```
 python -X utf8 make_tables.py        # regenerates rows_table.tex, jyz_table.tex, v1_table.tex from ../data/*.csv
-pdflatex -interaction=nonstopmode --disable-installer paper.tex   # run twice
+pdflatex -interaction=nonstopmode --disable-installer paper.tex        # run twice
+pdflatex -interaction=nonstopmode --disable-installer supplement.tex   # run twice, after paper.tex
 ```
+- `supplement.tex` takes the paper's theorem and section numbers from `paper.aux` through the `xr` package, with the
+  prefix `P-`. So build the paper first. The paper itself refers to "Table S1" and "Table S2" as plain text.
+- For arXiv: submit the paper's source as usual and add `supplement.pdf` as an ancillary file (folder `anc/`), or
+  as a second document. The paper does not need `supplement.aux`.
 - MiKTeX now has every package the draft needs. You approved the installs; the draft uses amsthm, hyperref, longtable
   and array.
 - The last build (2026-12-08) has no errors, no overfull boxes and no undefined references. It leaves 3 mild
@@ -58,20 +70,25 @@ pdflatex -interaction=nonstopmode --disable-installer paper.tex   # run twice
 | 8 | Software; transcription of the table; exact coefficients; proof of Theorem 1.1; the arXiv v1 rows (§8.5: Proposition 8.2 `prop:v1`, Computation `comp:v1`, Table `tab:v1`); Table `tab:comp` listing every computation with its program, output and running time; checks that are not part of any proof |
 | 9 | Discovery mode (§9.1: Computation `comp:discover`, Proposition `prop:discover`) and a census of 12896 quotients (§9.2, Table 6) |
 | 10 | Remarks: the JYZ rows, uniformity, the largest threshold, open questions |
-| App. A | Table 7 (the 375 rows: period, pattern, w, method, (r,s), n₀, earlier proof) and Table 8 (the 72 JYZ rows) |
+| Supplement | Table S1 (the 375 rows: period, pattern, w, method, (r,s), n₀, earlier proof) and Table S2 (the 72 JYZ rows), in `supplement.pdf`; there is no appendix any more |
 
 ## What you need to decide or check
 Decided 2026-12-08: sole author (you), full disclosure of the AI work, code on GitHub plus a Zenodo DOI, journal
-later. Items 1–3 below record what that changed; the paper now compiles to 51 pages (after round 9), still clean.
+later. Items 1–3 below record what that changed; the paper now compiles to 40 pages plus the 11-page supplement,
+still clean.
 
-1. **Authors: decided, sole author (you).** The author line reads "[Sole author: name and affiliation to be added]";
-   put in your name and affiliation when you want them. The paper keeps "we", which is usual in single-author papers.
+1. **Authors: decided, sole author (you).** The author line reads "Jiahao Zhang" with no affiliation (your choice,
+   2026-12-09). The same goes for `pdfauthor` and the supplement. The paper keeps "we", which is usual in
+   single-author papers.
 2. **AI disclosure: decided, full disclosure.**
    - §1.5 has a new paragraph, "Use of an AI system". It says the proofs, programs and text were developed with
      substantial help from Claude (Anthropic) through Claude Code, that separate AI reviews checked them, and that
      you directed the project and are responsible for the content. Please read it and change anything that does not
      match how you see your role.
-   - An unnumbered Acknowledgments section before the bibliography points to it. Add people or funding there.
+   - It names the model: Claude Opus 5.5 through Claude Code, 6–9 December 2026. Claude Haiku 5.5 was used once, to
+     fetch a web page. This was checked in the session logs.
+   - An unnumbered Acknowledgments section before the bibliography points to it.
+   - A "Funding" section says the work received no funding (your answer, 2026-12-09).
    - TODO comments in the source: say so in §1.5 once a human expert has read §§3–5 and §7.3, and match the wording
      to the journal's policy once one is chosen.
 3. **Code and data: decided, a public GitHub repository archived on Zenodo.** §1.5 and the data-availability section

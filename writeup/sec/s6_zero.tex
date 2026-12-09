@@ -1,5 +1,5 @@
 \section{Residue classes that vanish identically}\label{sec:zero}
-Fifty of the 375 rows of Table~\ref{tab:rows}, and 29 rows of \cite{JYZ}, have zeros in their pattern. Let
+Fifty of the 375 rows of Table~S1, and 29 rows of \cite{JYZ}, have zeros in their pattern. Let
 $G(\tau)=\prod_d\eta(d\tau)^{e_d}=q^\alpha F(q)$ ($q=e^{2\pi i\tau}$), and for a period $P$ and a residue $r$ let
 \begin{equation}\label{eq:Gr}
   G_r(\tau)=\sum_{n\equiv r\ (P)}a(n)q^{n+\alpha}=\frac1P\sum_{j=0}^{P-1}e^{-2\pi ij(r+\alpha)/P}\,G(\tau+j/P).
@@ -136,7 +136,7 @@ $k\kappa/12$ is therefore twice the usual Sturm bound; this only means that more
 coefficients vanish for all exponents $\le\max(0,k\kappa/12)$, then $f\equiv0$.
 
 \begin{computation}[vanishing classes]\label{comp:zero}
-\emph{Input:} the 79 rows of Table~A.1 whose pattern contains a $0$ (50 rows of Table~\ref{tab:rows} and 29 of
+\emph{Input:} the 79 rows of Table~A.1 whose pattern contains a $0$ (50 rows of Table~S1 and 29 of
 \cite{JYZ}). \emph{Program:} \script{scripts/zero\_proof.py}, driven by \script{scripts/batch\_zero.py}.
 \emph{What is computed}, for each row:
 \begin{enumerate}
@@ -149,7 +149,7 @@ generator lies in $\Gamma'$), and $\chi_j=1$ on every Schreier generator for $1\
 \item $a(n)=0$ for all $n\equiv r\pmod P$ with $n+\alpha\le\max(0,w\kappa/12)$, from the exact coefficients.
 \end{enumerate}
 \emph{Result:} all steps succeed for all 79 rows. The groups are listed in Table~\ref{tab:groups}; the largest bound
-$\max(0,w\kappa/12)$ is $60$ for the rows of Table~\ref{tab:rows} and $384$ for those of \cite{JYZ}.
+$\max(0,w\kappa/12)$ is $60$ for the rows of Table~S1 and $384$ for those of \cite{JYZ}.
 \emph{Output:} \script{data/zero\_proofs.csv} and \script{data/zero\_proofs.log}.
 \end{computation}
 
@@ -157,7 +157,7 @@ $\max(0,w\kappa/12)$ is $60$ for the rows of Table~\ref{tab:rows} and $384$ for 
 \centering\small
 \begin{tabular}{rrrrrrl}
 \hline
-$M$ & $Q'$ & index $\kappa$ & cusps & rows (Table~\ref{tab:rows}) & rows (Table~\ref{tab:jyz}) & largest $w\kappa/12$\\
+$M$ & $Q'$ & index $\kappa$ & cusps & rows (Table~S1) & rows (Table~S2) & largest $w\kappa/12$\\
 \hline
 9 & 3 & 24 & 4 & 0 & 1 & 1\\
 16 & 4 & 48 & 6 & 0 & 2 & 2\\

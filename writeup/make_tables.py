@@ -1,7 +1,7 @@
 """Generate the paper's row tables from the certificate CSVs, so that every number in them comes straight from the data.
 
-  rows_table.tex : appendix table of the 375 rows of Table A.1 of BHHK not proved by Jin-Yao-Zhou (label tab:rows)
-  jyz_table.tex  : the 72 rows of Jin-Yao-Zhou, with our independent proofs (label tab:jyz, Remark rem:jyz)
+  rows_table.tex : table S1 of supplement.tex: the 375 rows of Table A.1 of BHHK not proved by Jin-Yao-Zhou (label tab:rows)
+  jyz_table.tex  : table S2 of supplement.tex: the 72 rows of Jin-Yao-Zhou, with our independent proofs (label tab:jyz, Remark rem:jyz)
   v1_table.tex   : the 21 rows of arXiv:2409.07164v1 not in Table A.1 (label tab:v1, Proposition prop:v1),
                    from ../data/v1_removed.csv (scripts/v1_removed.py) and ../data/discover_table.csv
                    (scripts/batch_discover.py table)
@@ -87,12 +87,12 @@ def main():
     assert len(lines) == 375
     head = r"""\begin{longtable}{rlrlrlcrl}
 \caption{The 375 rows of Table~A.1 of \cite{BHHK} not proved in \cite{JYZ}, numbered in the order of that table,
-with the period, the pattern and the weight $w$. Method: P, N = Theorem~\ref{thm:cert} (for $w\ge0$, resp.\ $w<0$),
-with the dissection parameters $(r,s)$ of Theorem~\ref{thm:dissection}; Z = vanishing classes
-(Proposition~\ref{prop:zero}); H = classes of polynomial growth (\S\ref{sec:holo}). $n_0$: the analytic argument
+with the period, the pattern and the weight $w$. Method: P, N = Theorem~\ref{P-thm:cert} (for $w\ge0$, resp.\ $w<0$),
+with the dissection parameters $(r,s)$ of Theorem~\ref{P-thm:dissection}; Z = vanishing classes
+(Proposition~\ref{P-prop:zero}); H = classes of polynomial growth (\S\ref{P-sec:holo}). $n_0$: the analytic argument
 covers $n\ge n_0$ (for the first two H rows: on the exponentially growing classes; for $1^4 2^4 3^{-2}$:
-Proposition~\ref{prop:row144}); all $n\le10^4$ are checked exactly (Computation~\ref{comp:exact}). Last column:
-proofs earlier than this paper (\S\ref{sec:conjectures}).}
+Proposition~\ref{P-prop:row144}); all $n\le10^4$ are checked exactly (Computation~\ref{P-comp:exact}). Last column:
+proofs earlier than the paper (\S\ref{P-sec:conjectures}).}
 \label{tab:rows}\\
 \hline
 \# & row & period & pattern & $w$ & method & $(r,s)$ & $n_0$ & earlier proof \\ \hline
@@ -119,7 +119,7 @@ proofs earlier than this paper (\S\ref{sec:conjectures}).}
                      f"{n0} & {EARLIER.get(row, '')} \\\\")
     assert len(lines) == 72
     head = r"""\begin{longtable}{rlrlrlcrl}
-\caption{The 72 rows of Table~A.1 of \cite{BHHK} proved in \cite{JYZ}, with the independent proofs used in this paper
+\caption{The 72 rows of Table~A.1 of \cite{BHHK} proved in \cite{JYZ}, with the independent proofs used in the paper
 (notation as in Table~\ref{tab:rows}; ``--'': proved in \cite{BHHKhol}). The last column lists proofs earlier than
 \cite{JYZ}.}
 \label{tab:jyz}\\

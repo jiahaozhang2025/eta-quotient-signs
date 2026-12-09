@@ -20,7 +20,7 @@ The 447 quotients and the 123 headers (period, pattern) of Table~A.1 were extrac
 the header was taken from the HTML rendering of the arXiv version, whose assignment of rows to headers agrees with the
 journal table for these rows; for the other 79 it was read off the rendered journal table. The headers, their order and the number of quotients under each header were compared
 with the table in the journal version. The resulting list of rows and patterns is \script{data/predict\_v2025.csv},
-reproduced in Tables~\ref{tab:rows} and~\ref{tab:jyz}. In addition, for every row the exact signs for $n\le10^4$
+reproduced in Tables~S1 and~S2 of the supplementary file. In addition, for every row the exact signs for $n\le10^4$
 obey the assigned pattern (Computation~\ref{comp:exact}). Two different headers give different sign sequences already
 for $n\le10^4$ (their periods are at most $15$), so if a row had been assigned to a wrong header, the pattern that
 Table~A.1 prints for it would be false. Theorem~\ref{thm:main} is proved for this list.
@@ -54,7 +54,7 @@ $1^3 2^2 3^{-6} 4^{-9} 5^{-5}$ for $n\le32768$, cross-checking every coefficient
 \subsection{Proof of Theorem~\ref{thm:main}}\label{sec:proofmain}
 Every row of Table~A.1 falls under exactly one of the following cases.
 \begin{enumerate}
-\item The 441 rows of Computation~\ref{comp:cert} (372 rows of Table~\ref{tab:rows} and 69 of \cite{JYZ}). On a class
+\item The 441 rows of Computation~\ref{comp:cert} (372 rows of Table~S1 and 69 of \cite{JYZ}). On a class
 $r$ with $s_r\ne0$, Theorem~\ref{thm:cert} gives $\sgn a(n)=s_r$ for $n\ge n_0$, and Computation~\ref{comp:exact}(a)
 for $n<n_0$, since $n_0\le6626<10^4$. On a class with $s_r=0$ (78 rows), Proposition~\ref{prop:zero} gives $a(n)=0$.
 \item $1^5 2^2 3^{-3}$ and $1^2 2^1 3^{-2} 4^2$. For $n\not\equiv2\pmod 3$, Theorem~\ref{thm:cert} with $n_0=172$ and
@@ -66,7 +66,7 @@ $n\equiv2,5\pmod 6$.
 \cite[Thm.~1.2 and Thm.~1.4(1), (2)]{BHHKhol}. (For $1^4 2^2 4^{-2}$, whose pattern contains a $0$,
 Proposition~\ref{prop:zero} also proves the vanishing classes independently.)
 \end{enumerate}
-For the 375 rows of Table~\ref{tab:rows} only cases 1--3 occur, and the proof uses \cite{JYZ} nowhere. \qed
+For the 375 rows of Table~S1 only cases 1--3 occur, and the proof uses \cite{JYZ} nowhere. \qed
 
 \subsection{The arXiv version of the table}\label{sec:v1}
 The arXiv version of \cite{BHHK} (arXiv:2409.07164v1, \cite{BHHKv1}) has a table of 468 rows: the 447 rows of

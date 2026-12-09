@@ -1,0 +1,67 @@
+% Supplementary file of paper.tex: the rows of Table A.1 of BHHK with the method and threshold of each proof.
+% Build (after paper.tex, whose paper.aux supplies the theorem numbers through xr):
+%   python -X utf8 make_tables.py; pdflatex paper.tex (twice); pdflatex supplement.tex (twice)
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable,array}
+\usepackage{xr}
+\externaldocument[P-]{paper}  % the paper's labels, as P-<label>
+
+\newcommand{\scriptus}{\textunderscore\allowbreak}
+\newcommand{\script}[1]{{\ttfamily\let\_\scriptus #1}}
+\renewcommand{\thetable}{S\arabic{table}}
+\emergencystretch=3em
+
+\title{Supplement to ``Effective sign criteria for eta quotients\\ and the conjectures of Bringmann, Han, Heim and
+Kane''}
+\author{Jiahao Zhang}
+\date{Draft of \today}
+
+\begin{document}
+\maketitle
+
+This supplement lists the 447 rows of Table~A.1 of \cite{BHHK} with the proof of each. Table~\ref{tab:rows} has the
+375 rows not proved by Jin, Yao and Zhou \cite{JYZ}, and Table~\ref{tab:jyz} their 72 rows, with the independent
+proofs used in the paper. Theorem, proposition, computation and section numbers refer to the paper. The same data,
+with more columns, are in the repository \cite{repo}: \script{data/predict\_v2025.csv} (rows and patterns),
+\script{data/certify\_w\_pos.csv} and \script{data/certify\_w\_neg\_finite.csv} (thresholds and parameters), and
+\script{data/zero\_proofs.csv} (vanishing classes). Both tables are generated from these files by
+\script{writeup/make\_tables.py}.
+
+\small
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\input{rows_table.tex}
+\input{jyz_table.tex}
+
+\normalsize
+\begin{thebibliography}{9}
+
+\bibitem{BHHK}
+K. Bringmann, G.-N. Han, B. Heim and B. Kane, Periodic sign changes for weakly holomorphic $\eta$-quotients,
+\emph{Int. J. Number Theory} 21 (2025), no.~9, 2111--2139, doi:10.1142/S1793042125501027; arXiv:2409.07164.
+
+\bibitem{BHHKhol}
+K. Bringmann, G.-N. Han, B. Heim and B. Kane, Sign changes of Fourier coefficients for holomorphic eta-quotients,
+\emph{Abh. Math. Semin. Univ. Hambg.} (2026), published online, doi:10.1007/s12188-026-00303-4; arXiv:2410.11318.
+
+\bibitem{HHMWXY}
+Z. Huang, T. Huber, J. McLaughlin, P. Wang, Y. Xu and D. Ye, Sign patterns of certain infinite products,
+\emph{Ann. Comb.} 30 (2026), no.~3, 919--943, doi:10.1007/s00026-025-00795-6; arXiv:2507.16644.
+
+\bibitem{JYZ}
+J. Jin, O. X. M. Yao and S. Zhou, Proofs of some conjectures by Bringmann, Han, Heim, and Kane on periodic sign changes
+in eta-quotients, arXiv:2609.35893 (2026).
+
+\bibitem{KS}
+B. Kane and M. Sharma, On periodic sign changes for weighted representations of integers as colored sums of triangular
+and generalized pentagonal numbers, arXiv:2606.16213 (2026).
+
+\bibitem{repo}
+J. Zhang, Programs and data for ``Effective sign criteria for eta quotients and the conjectures of Bringmann, Han,
+Heim and Kane'', GitHub repository [TODO: URL], archived on Zenodo, doi:[TODO].
+
+\end{thebibliography}
+\end{document}
