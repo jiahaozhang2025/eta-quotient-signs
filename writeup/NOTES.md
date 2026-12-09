@@ -65,8 +65,18 @@ The repository and the Zenodo record are prepared privately; the paper goes to a
    It also test-builds the package in `arxiv_test/` (40 pages, no errors). Its text matches `paper.pdf` except
    for the date line. Rerun the script after any change to the paper.
 4. **Submit to arXiv (you).** Everything to upload and type is in `arxiv_metadata.md`: math.NT, CC BY 4.0, title,
-   comments, MSC and the abstract (1912 of 1920 characters). Endorsement may be needed for a first math.NT
-   submission.
+   comments, MSC and the abstract (1912 of 1920 characters).
+   - **Status 2026-12-09: blocked, endorsement needed.** In your Chrome, I continued the incomplete submission
+     submit/8505201 (it expires 2026-12-23) with your OK:
+     - certified your contact details;
+     - accepted the Submittal Agreement;
+     - set authorship "as an author", the licence CC BY and math.NT.
+   - arXiv then refused to continue: the account jiahaozhang2025 is not endorsed for math.
+   - arXiv generated an endorsement code for math.NT and e-mailed it to your outlook.com address.
+   - The endorser must have submitted 4 papers to math.* between three months and five years ago. On a paper's
+     abstract page, "Which of the authors of this article can endorse?" shows who qualifies.
+   - Once you are endorsed, the next steps are: upload `arxiv_submission.tar.gz`, check arXiv's PDF, enter the
+     metadata, look at the preview, then submit.
 5. **After arXiv announces the paper (you say go):**
    - add the arXiv identifier to `README.md` and `CITATION.cff`;
    - make the GitHub repository public;
