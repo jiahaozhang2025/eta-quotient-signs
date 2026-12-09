@@ -1,10 +1,11 @@
 # Write-up notes (2026-12-08)
 
 **Bottom line.** `paper.tex` / `paper.pdf` is a complete local draft of 40 pages, by Jiahao Zhang (sole author, no
-affiliation). The row tables are in a separate supplementary file, `supplement.tex` / `supplement.pdf` (11 pages:
-Tables S1 and S2). After the round-9 pre-submission read (below), what is left before submission is not mathematics:
-- what you checked personally (§1.5);
-- the repository URL and DOI;
+affiliation, contact e-mail only). The row tables are in a separate supplementary file, `supplement.tex` /
+`supplement.pdf` (11 pages: Tables S1 and S2). After the round-9 pre-submission read (below), what is left before
+submission is not mathematics:
+- the Zenodo DOI (see "Release plan" below);
+- your own check of the paper, and a sentence on it (§1.5; optional, but recommended before posting);
 - the journal.
 
 It proves:
@@ -33,13 +34,39 @@ Items 1–3 below were decided on 2026-12-08. On 2026-12-09 you also gave the au
 affiliation), confirmed that the AI is Claude and that there is no funding, and asked for the tables to move to a
 supplement; all four are done.
 
+Also on 2026-12-09:
+- your Harvard e-mail address is the contact address under your name, in the paper and the supplement;
+- the AI paragraph says "mainly the model Claude Opus 5.5" and no longer mentions the one web-page fetch by
+  Claude Haiku 5.5;
+- the sentence on what you checked is out for now; a source comment in §1.5 marks the place;
+- licences: MIT for the code, CC BY 4.0 for everything else; the repository goes public with its full history.
+
 The TODOs left in the paper are:
-- what you checked personally (§1.5, visible);
-- the repository URL and DOI (bibliography entry `repo`, visible; it needs the repository to be public);
-- a source comment to check the suggested MSC codes and keywords;
-- a source comment to add a contact e-mail if a journal asks.
+- the Zenodo DOI (bibliography entry `repo`, visible in the paper and the supplement; the GitHub URL is filled in);
+- source comments: what you checked (§1.5), a human expert's reading, the MSC codes and keywords.
 
 The journal (item 5) is still open.
+
+## Release plan (decided 2026-12-09)
+
+The repository and the Zenodo record are prepared privately; the paper goes to arXiv first; then both go public.
+
+1. **Zenodo DOI, reserved privately (you).** Log in at zenodo.org; GitHub or ORCID login works. Choose
+   "New upload". Under "Digital Object Identifier", answer "No" to "Do you already have a DOI?" and click
+   "Get a DOI now!". Save the draft; do not publish it yet. A draft is visible only to you. Give me the DOI.
+2. **DOI into the files (me).** Paper and supplement bibliography, `CITATION.cff`, `README.md`.
+3. **arXiv package (me).** arXiv publishes the TeX source, so the package must have no `%` comments (they hold
+   TODOs and notes). Remove "Draft of \today" and the "DRAFT" header line. Supplement: `anc/supplement.pdf`.
+   Test-build the package.
+4. **Submit to arXiv (you).** Primary category math.NT. Licence: CC BY 4.0, to match the repository. Paste the
+   abstract from the paper. Endorsement may be needed for a first math.NT submission.
+5. **After arXiv announces the paper (you say go):**
+   - add the arXiv identifier to `README.md` and `CITATION.cff`;
+   - make the GitHub repository public;
+   - make a GitHub release v1.0 and upload its zip to the Zenodo draft;
+   - check the Zenodo metadata (title, author, licence CC BY 4.0 plus MIT, related identifier: the arXiv paper);
+   - publish the Zenodo record. **A published Zenodo record is permanent:** its files cannot be changed later;
+     only new versions can be added.
 
 ## Build
 ```

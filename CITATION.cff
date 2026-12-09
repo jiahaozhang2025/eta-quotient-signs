@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use these programs or data, please cite the paper (preferred-citation) and this repository."
+type: software
+title: >-
+  Programs and data for "Effective sign criteria for eta quotients and the conjectures of
+  Bringmann, Han, Heim and Kane"
+authors:
+  - family-names: Zhang
+    given-names: Jiahao
+version: "1.0"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/jiahaozhang2025/eta-quotient-signs"
+keywords:
+  - eta quotients
+  - sign patterns
+  - circle method
+  - Farey dissection
+  - ball arithmetic
+  - computer-assisted proof
+# To add at release: doi (Zenodo) and date-released; in preferred-citation, the arXiv identifier.
+preferred-citation:
+  type: article
+  title: >-
+    Effective sign criteria for eta quotients and the conjectures of Bringmann, Han, Heim and Kane
+  authors:
+    - family-names: Zhang
+      given-names: Jiahao
+  year: 2026

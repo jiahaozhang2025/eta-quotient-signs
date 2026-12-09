@@ -1,7 +1,7 @@
 # Round 9, reader A: mathematics of Sections 1-6
 
 Fresh reader (subagent), 2026-12-08. Read s1_intro ... s6_zero as a referee, re-derived the main chain, and ran
-numerical checks with its own scripts (scratchpad `readA/`: check_cusp.py, check_dissection.py, check_bessel_jw.py,
+numerical checks with its own scripts (now in `readers_scripts/readA/`: check_cusp.py, check_dissection.py, check_bessel_jw.py,
 lneg.py, ex12.py, row1.py, etamult.py). No project file modified by the reader. Dispositions are in
 proofs/review_findings.md, "# Review 9".
 

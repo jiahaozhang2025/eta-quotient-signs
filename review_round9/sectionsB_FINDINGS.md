@@ -1,7 +1,7 @@
 # Round 9, reader B: Sections 7-10 and the appendix
 
 Fresh reader (subagent), 2026-12-08. Read paper.tex sections 7-10 and the appendix against the data and
-scripts; wrote its own scripts (scratchpad `readB/`: census_check.py, appendix_check.py, indep_coeffs.py,
+scripts; wrote its own scripts (now in `readers_scripts/readB/`: census_check.py, appendix_check.py, indep_coeffs.py,
 holo_check.py, census_sample.py, late_check.py, v1_spot.py). No project file modified by the reader.
 Dispositions are in proofs/review_findings.md, "# Review 9".
 

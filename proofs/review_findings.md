@@ -267,8 +267,8 @@ Three fresh readers, each a new instance without access to earlier conclusions:
 - B, §§7–10, the appendix and the census numbers against the data (`review_round9/sectionsB_FINDINGS.md`);
 - C, an editor's and copy-editor's read of the whole paper (`review_round9/editor_FINDINGS.md`).
 
-A and B wrote their own scripts and reran parts of the computations independently. They are in the scratchpad and
-are not kept.
+A and B wrote their own scripts and reran parts of the computations independently. The scripts are kept in
+`review_round9/readers_scripts/` (copied there on 2026-12-09).
 
 **Verdict.**
 - A: no mathematical error in §§2–6. The main chain and (T1)–(T4) are complete; numerical checks agree.

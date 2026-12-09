@@ -1,7 +1,7 @@
 # Reproducibility package
 
 This folder lets you rerun every computation that a proof in `writeup/paper.tex` depends on, and compare the new
-outputs with the recorded ones in `data/` and `repro/certificates/`. It is local only; nothing has been published.
+outputs with the recorded ones in `data/` and `repro/certificates/`.
 
 ## Requirements
 
