@@ -4,7 +4,7 @@
 affiliation, contact e-mail only). The row tables are in a separate supplementary file, `supplement.tex` /
 `supplement.pdf` (11 pages: Tables S1 and S2). After the round-9 pre-submission read (below), what is left before
 submission is not mathematics:
-- the arXiv package and the submission (see "Release plan" below; the Zenodo DOI is reserved);
+- the arXiv submission, by you (see "Release plan" below; the DOI is reserved and the package is built);
 - your own check of the paper, and a sentence on it (§1.5; optional, but recommended before posting);
 - the journal.
 
@@ -59,11 +59,14 @@ The repository and the Zenodo record are prepared privately; the paper goes to a
      Settings > Applications. The Zenodo profile name shows as "Jahow Zhang"; the record's author is set
      explicitly.
 2. **DOI into the files: DONE.** Paper and supplement bibliography, `CITATION.cff`, `README.md`.
-3. **arXiv package (me).** arXiv publishes the TeX source, so the package must have no `%` comments (they hold
-   TODOs and notes). Remove "Draft of \today" and the "DRAFT" header line. Supplement: `anc/supplement.pdf`.
-   Test-build the package.
-4. **Submit to arXiv (you).** Primary category math.NT. Licence: CC BY 4.0, to match the repository. Paste the
-   abstract from the paper. Endorsement may be needed for a first math.NT submission.
+3. **arXiv package: DONE 2026-12-09.** `python -X utf8 make_arxiv.py` writes `arxiv_submission.tar.gz`:
+   - the paper source with every comment removed and with no date;
+   - `anc/supplement.pdf`.
+   It also test-builds the package in `arxiv_test/` (40 pages, no errors). Its text matches `paper.pdf` except
+   for the date line. Rerun the script after any change to the paper.
+4. **Submit to arXiv (you).** Everything to upload and type is in `arxiv_metadata.md`: math.NT, CC BY 4.0, title,
+   comments, MSC and the abstract (1912 of 1920 characters). Endorsement may be needed for a first math.NT
+   submission.
 5. **After arXiv announces the paper (you say go):**
    - add the arXiv identifier to `README.md` and `CITATION.cff`;
    - make the GitHub repository public;

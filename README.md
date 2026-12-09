@@ -48,7 +48,7 @@ recorded full run is `repro/full_run_2026-12-08.txt` (PASS).
 
 | Path | What |
 |---|---|
-| `writeup/` | the paper (`paper.tex`, `sec/`, `paper.pdf`) and the supplement with the row tables (`supplement.tex`, `supplement.pdf`); `make_tables.py` writes the tables from `data/`; `NOTES.md` and `PUBLICATION_PLAN.md` are the author's working notes |
+| `writeup/` | the paper (`paper.tex`, `sec/`, `paper.pdf`) and the supplement with the row tables (`supplement.tex`, `supplement.pdf`); `make_tables.py` writes the tables from `data/`; `make_arxiv.py` builds the arXiv package (`arxiv_metadata.md` has the submission details); `NOTES.md` and `PUBLICATION_PLAN.md` are the author's working notes |
 | `scripts/` | all programs of the proofs (see the table below) |
 | `data/` | inputs, outputs and logs: the rows as transcribed, the certificates, exact sign checks, the census |
 | `proofs/` | the proofs as worked out during the project (`method_*.md`, `zero_residues.md`, `holomorphic_residues.md`), the list of certified rows, the literature check, and `review_findings.md` |
