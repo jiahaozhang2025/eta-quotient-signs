@@ -23,7 +23,7 @@ The conjecture says sgn C(n) depends only on n mod P, with the listed pattern fo
 
 **Author details and supplement (2026-12-09).**
 - The author is Jiahao Zhang, sole author, with no affiliation.
-- The AI-use paragraph names Claude Opus 5.5, used through Claude Code.
+- The AI-use paragraph names the AI system Claude (Anthropic), without the model.
 - A Funding section says the work received no funding.
 - The row tables moved out of the paper into `writeup/supplement.pdf`, as Tables S1 and S2.
 - The paper is now 40 pp and the supplement 11 pp.

@@ -85,9 +85,8 @@ These reviews were done by AI agents (see below), not by human experts.
 
 ## Use of an AI system
 
-The proofs, the programs and the text of the paper were developed with substantial assistance from Claude, an AI
-system made by Anthropic (mainly the model Claude Opus 5.5, used through the Claude Code software, 6–9 December
-2026). The reviews were done by new instances of the same system. The author directed the project and is
+The proofs, the programs and the text of the paper were developed with substantial assistance from the AI system
+Claude (Anthropic). The reviews were done by new instances of the same system. The author directed the project and is
 responsible for its content.
 
 ## Licence
@@ -98,4 +97,5 @@ responsible for its content.
 
 ## Citation
 
-See `CITATION.cff`. A Zenodo DOI will be added with the first release.
+See `CITATION.cff`. The repository is archived on Zenodo with DOI
+[10.5281/zenodo.25024136](https://doi.org/10.5281/zenodo.25024136) (registered when the record is published).

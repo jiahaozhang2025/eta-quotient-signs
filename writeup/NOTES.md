@@ -4,7 +4,7 @@
 affiliation, contact e-mail only). The row tables are in a separate supplementary file, `supplement.tex` /
 `supplement.pdf` (11 pages: Tables S1 and S2). After the round-9 pre-submission read (below), what is left before
 submission is not mathematics:
-- the Zenodo DOI (see "Release plan" below);
+- the arXiv package and the submission (see "Release plan" below; the Zenodo DOI is reserved);
 - your own check of the paper, and a sentence on it (§1.5; optional, but recommended before posting);
 - the journal.
 
@@ -36,14 +36,12 @@ supplement; all four are done.
 
 Also on 2026-12-09:
 - your Harvard e-mail address is the contact address under your name, in the paper and the supplement;
-- the AI paragraph says "mainly the model Claude Opus 5.5" and no longer mentions the one web-page fetch by
-  Claude Haiku 5.5;
+- the AI paragraph and the README say only "the AI system Claude (Anthropic)", with no model name;
 - the sentence on what you checked is out for now; a source comment in §1.5 marks the place;
 - licences: MIT for the code, CC BY 4.0 for everything else; the repository goes public with its full history.
 
-The TODOs left in the paper are:
-- the Zenodo DOI (bibliography entry `repo`, visible in the paper and the supplement; the GitHub URL is filled in);
-- source comments: what you checked (§1.5), a human expert's reading, the MSC codes and keywords.
+No visible TODOs are left in the paper. The bibliography entry `repo` has the GitHub URL and the Zenodo DOI. Source
+comments remain: what you checked (§1.5), a human expert's reading, and the MSC codes and keywords.
 
 The journal (item 5) is still open.
 
@@ -51,10 +49,16 @@ The journal (item 5) is still open.
 
 The repository and the Zenodo record are prepared privately; the paper goes to arXiv first; then both go public.
 
-1. **Zenodo DOI, reserved privately (you).** Log in at zenodo.org; GitHub or ORCID login works. Choose
-   "New upload". Under "Digital Object Identifier", answer "No" to "Do you already have a DOI?" and click
-   "Get a DOI now!". Save the draft; do not publish it yet. A draft is visible only to you. Give me the DOI.
-2. **DOI into the files (me).** Paper and supplement bibliography, `CITATION.cff`, `README.md`.
+1. **Zenodo DOI, reserved privately: DONE 2026-12-09.** DOI **10.5281/zenodo.25024136**. The draft is
+   https://zenodo.org/uploads/25024136, visible only to you, not published.
+   - Its contents: resource type Software, the title "Programs and data for ...", author "Zhang, Jiahao" with no
+     affiliation, licence CC BY 4.0 (Zenodo's default; add MIT at release), date 2026-12-09 (set it to the release
+     date). No files and no description yet.
+   - Log-in: "Sign in with GitHub". You authorized the Zenodo app on GitHub account jiahaozhang2025 (scopes
+     read:user, user:email, read:org, public_repo) and confirmed with your passkey. You can revoke it in GitHub
+     Settings > Applications. The Zenodo profile name shows as "Jahow Zhang"; the record's author is set
+     explicitly.
+2. **DOI into the files: DONE.** Paper and supplement bibliography, `CITATION.cff`, `README.md`.
 3. **arXiv package (me).** arXiv publishes the TeX source, so the package must have no `%` comments (they hold
    TODOs and notes). Remove "Draft of \today" and the "DRAFT" header line. Supplement: `anc/supplement.pdf`.
    Test-build the package.
@@ -112,14 +116,15 @@ still clean.
      substantial help from Claude (Anthropic) through Claude Code, that separate AI reviews checked them, and that
      you directed the project and are responsible for the content. Please read it and change anything that does not
      match how you see your role.
-   - It names the model: Claude Opus 5.5 through Claude Code, 6–9 December 2026. Claude Haiku 5.5 was used once, to
-     fetch a web page. This was checked in the session logs.
+   - It says "the AI system Claude (Anthropic)", without the model (your choice, 2026-12-09). For the record, from the
+     session logs: the model was Claude Opus 5.5, through Claude Code, 6–9 December 2026; Claude Haiku 5.5 fetched
+     one web page.
    - An unnumbered Acknowledgments section before the bibliography points to it.
    - A "Funding" section says the work received no funding (your answer, 2026-12-09).
    - TODO comments in the source: say so in §1.5 once a human expert has read §§3–5 and §7.3, and match the wording
      to the journal's policy once one is chosen.
 3. **Code and data: decided, a public GitHub repository archived on Zenodo.** §1.5 and the data-availability section
-   cite the bibliography entry `repo`, which has "[TODO: URL]" and "doi:[TODO]".
+   cite the bibliography entry `repo`. It has the GitHub URL and the reserved Zenodo DOI 10.5281/zenodo.25024136.
    - 2026-12-08: at your request, the whole folder is now in a **private** repository,
      `github.com/jiahaozhang2025/eta-quotient-signs` (branch `main`). The local folder is its working copy.
      Making it public, choosing licences (for example MIT for the code and CC BY 4.0 for the data) and connecting
