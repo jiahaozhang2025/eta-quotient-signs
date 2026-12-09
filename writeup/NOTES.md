@@ -1,13 +1,15 @@
 # Write-up notes (2026-12-08)
 
-**Bottom line.** `paper.tex` / `paper.pdf` is a complete local draft: 47 pages, of which about 38 are text and
-references and 9 are the appendix tables. It proves:
+**Bottom line.** `paper.tex` / `paper.pdf` is a complete local draft: 51 pages, of which about 41 are text and
+references and 10 are the appendix tables. After the round-9 pre-submission read (below), what is left before
+submission is your information and decisions (author line, AI-use details, what you checked, funding, repository
+URL/DOI, journal), not mathematics. It proves:
 
 - all 375 rows of BHHK Table A.1 that Jin–Yao–Zhou (JYZ) left open, so with JYZ all 447 rows hold;
 - independent proofs of 69 of the 72 JYZ rows; the other 3 are theorems of BHHK's holomorphic paper.
 
 Three of the 375 were already proved elsewhere, so 372 are new. The paper also settles the 21 rows of the arXiv v1
-table that the journal version dropped: 18 are false as printed and 3 are true (Proposition 10.3).
+table that the journal version dropped: 18 are false as printed and 3 are true (Proposition 8.2).
 
 Round 8 (2026-12-08) added more:
 - a dichotomy theorem for classes without a main group, exponential lower bounds, and the subexponential-growth
@@ -16,14 +18,21 @@ Round 8 (2026-12-08) added more:
   the true eventual patterns of the 18 false v1 rows;
 - a census of 12896 quotients with d ≤ 5 and Σ|e_d| ≤ 8 (§9.1).
 
-See "Round 8" below.
+See "Round 8" and "Round 9" below.
 
 Every computation is stated precisely and can be rerun with `repro/run_all.py`.
 
-**Nothing has been shared, posted, pushed or submitted.** None of it may be without your explicit OK.
+**Nothing is public.** The folder is pushed only to your private GitHub repository (item 3). Nothing has been
+shared, posted or submitted, and none of it may be without your explicit OK.
 
-Items 1–3 below were decided on 2026-12-08. The TODOs left in the paper are your name and affiliation, other
-acknowledgments, and the repository URL and DOI. The journal (item 5) is still open.
+Items 1–3 below were decided on 2026-12-08. The TODOs left in the paper (all marked "TODO (author)") are:
+- your name and affiliation, and `pdfauthor`;
+- the AI model names, versions and period, and what you checked personally (§1.5);
+- funding and competing interests, and other acknowledgments;
+- the repository URL and DOI (bibliography entry `repo`);
+- a check of the suggested MSC codes and keywords.
+
+The journal (item 5) is still open.
 
 ## Build
 ```
@@ -46,14 +55,14 @@ pdflatex -interaction=nonstopmode --disable-installer paper.tex   # run twice
 | 5 | The certificate (Theorem 5.9 `thm:cert`, Computation `comp:cert`); classes without a main group (Theorem `thm:dichotomy`, Corollary `cor:lower`, Remark `rem:dichotomy`) |
 | 6 | Identically vanishing residue classes (Computation `comp:zero`, Proposition `prop:zero`); classes of subexponential growth (Proposition `prop:subexp`) |
 | 7 | Three rows of polynomial growth: two identities with Eisenstein series and θ³, and the row `1^4 2^4 3^-2` (Hecke decomposition plus Deligne) |
-| 8 | Software; transcription of the table; exact coefficients; proof of Theorem 1.1; Table `tab:comp` listing every computation with its program, output and running time; checks that are not part of any proof |
-| 9 | Discovery mode (Computation `comp:discover`, Proposition `prop:discover`) and a census of 12896 quotients (§9.1, Table 5) |
-| 10 | Remarks: the JYZ rows, the arXiv v1 rows (Proposition `prop:v1`, Table `tab:v1`), uniformity, the largest threshold, open questions |
-| App. A | Table A (the 375 rows: method, (r,s), n₀, earlier proof) and Table B (the 72 JYZ rows) |
+| 8 | Software; transcription of the table; exact coefficients; proof of Theorem 1.1; the arXiv v1 rows (§8.5: Proposition 8.2 `prop:v1`, Computation `comp:v1`, Table `tab:v1`); Table `tab:comp` listing every computation with its program, output and running time; checks that are not part of any proof |
+| 9 | Discovery mode (§9.1: Computation `comp:discover`, Proposition `prop:discover`) and a census of 12896 quotients (§9.2, Table 6) |
+| 10 | Remarks: the JYZ rows, uniformity, the largest threshold, open questions |
+| App. A | Table 7 (the 375 rows: period, pattern, w, method, (r,s), n₀, earlier proof) and Table 8 (the 72 JYZ rows) |
 
 ## What you need to decide or check
 Decided 2026-12-08: sole author (you), full disclosure of the AI work, code on GitHub plus a Zenodo DOI, journal
-later. Items 1–3 below record what that changed; the paper now compiles to 47 pages, still clean.
+later. Items 1–3 below record what that changed; the paper now compiles to 51 pages (after round 9), still clean.
 
 1. **Authors: decided, sole author (you).** The author line reads "[Sole author: name and affiliation to be added]";
    put in your name and affiliation when you want them. The paper keeps "we", which is usual in single-author papers.
@@ -65,8 +74,8 @@ later. Items 1–3 below record what that changed; the paper now compiles to 47 
    - An unnumbered Acknowledgments section before the bibliography points to it. Add people or funding there.
    - TODO comments in the source: say so in §1.5 once a human expert has read §§3–5 and §7.3, and match the wording
      to the journal's policy once one is chosen.
-3. **Code and data: decided, a public GitHub repository archived on Zenodo.** §1.5 now ends with "[TODO: repository
-   URL and Zenodo DOI, once created]".
+3. **Code and data: decided, a public GitHub repository archived on Zenodo.** §1.5 and the data-availability section
+   cite the bibliography entry `repo`, which has "[TODO: URL]" and "doi:[TODO]".
    - 2026-12-08: at your request, the whole folder is now in a **private** repository,
      `github.com/jiahaozhang2025/eta-quotient-signs` (branch `main`). The local folder is its working copy.
      Making it public, choosing licences (for example MIT for the code and CC BY 4.0 for the data) and connecting
@@ -83,7 +92,7 @@ later. Items 1–3 below record what that changed; the paper now compiles to 47 
    (long q-series and eta-quotient papers), IJNT (where BHHK's table appeared; would likely want the 9 pages of
    tables moved to supplementary material), Research in Number Theory (open access, with a fee). Journal policies
    were not checked.
-6. **The v1 rows (Proposition 10.3).** Now fully settled (`scripts/v1_removed.py`, `data/v1_removed.{csv,log}`):
+6. **The v1 rows (Proposition 8.2).** Now fully settled (`scripts/v1_removed.py`, `data/v1_removed.{csv,log}`):
    - 18 of the 21 are false as printed. The first counterexamples range from n = 1 to n = 32261.
    - 3 are true and proved: `2^-1 3^-1 4^2` (+0+), `1^-1 3^3 4^-1` and `1^-4 2^10 4^-5` (+++0).
    - The odd one is `1^-1 2^6 3^-2 4^-5 5^-2`. It obeys its v1 pattern up to n = 32260 and fails at 32261. Its signs
@@ -120,6 +129,54 @@ later. Items 1–3 below record what that changed; the paper now compiles to 47 
   - `discover` passed again with the final code.
   - `census` gave identical outputs, but the first run reported FAIL. The driver compared a timing column byte for
     byte; that is now fixed, and the step was rerun. See `repro/README.md`.
+
+## Round 9 (2026-12-08): pre-submission read
+You answered "Yes, full read". Three fresh readers read the whole paper:
+- A, the mathematics of §§1–6;
+- B, §§7–10, the appendix and the census numbers against the data;
+- C, an editor's and copy-editor's read.
+
+Their reports are in `../review_round9/`. Every finding, with its fix, is in `../proofs/review_findings.md`
+("Review 9").
+
+- **Mathematics.** No error found. A rederived the main chain and checked the error terms numerically. B rechecked
+  §7, the proof of Theorem 1.1, all 447 appendix rows and the census, partly with its own code.
+- **Real errors fixed.**
+  - The census count of patterns with a 0 was 197; it is 196. A period-200 pattern had been stored as
+    "(length 200)" and its "0" was counted. The full pattern is now stored.
+  - Small numerical slips: 28 not 29, 0.103749, 0.103190, the M* attribution, the times.
+- **Overclaims fixed.**
+  - Abstract: discovery mode needs every class to have a dominant term or vanish, and its searches to succeed.
+  - Intro: the source of periodicity, and the trichotomy, which is now restricted to the rows of the table.
+  - §9 "late starts": now only checked facts.
+- **Small gaps closed.**
+  - `lem:refine`(c), for leaves without a main group.
+  - The c < 0 case of `lem:translates`.
+  - E_P and E_R defined.
+  - The Schläfli term-by-term step justified.
+- **Structure.**
+  - The v1 rows moved from "Remarks" to §8.5, since proofs use them.
+  - The converse after `prop:subexp` is now Remark 6.8.
+  - Definitions come before the informal theorem; there is an organisation paragraph.
+- **Front matter.**
+  - The abstract is shorter.
+  - MSC and keywords are suggested.
+  - New sections: data availability, and funding (TODO).
+  - Bibliography entries for the v1 arXiv version, FLINT, python-flint, mpmath, numpy and the repository (TODO).
+- **AI paragraph.** It now says plainly that the reviews were AI reviews, not human verification. It has TODO
+  placeholders for the model versions and for what you checked.
+
+Not done, left to you:
+- the editor's length and organisation options (supplementary tables, trimming §8 and §9);
+- the repeated material;
+- the bibliographic details to confirm at the source (BHHKhol volume and pages, the BDSV year, the arXiv-only
+  entries);
+- optional notation renames, including whether to rename the dissection parameters (r,s).
+
+Rerun:
+- `repro/run_all.py --steps discover`: PASS.
+- The census step was not rerun: only one row changed (the period-200 pattern), and it was recomputed with the new
+  code.
 
 ## Round 8 (2026-12-08, after the external review)
 You asked for all four steps of the proposal:

@@ -14,7 +14,8 @@ $\kappa=[\SL:\Gamma']$.
 \subsection{Modularity}
 For $\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\Gamma_0(L)$ with $c>0$, the transformation law of
 $\eta$ \cite[Thm.~3.4]{Apostol}, applied to $\eta(\delta\gamma\tau)=\eta(\gamma^{(\delta)}\delta\tau)$ with
-$\gamma^{(\delta)}=\left(\begin{smallmatrix}a&\delta b\\c/\delta&d\end{smallmatrix}\right)$, gives
+$\gamma^{(\delta)}=\left(\begin{smallmatrix}a&\delta b\\c/\delta&d\end{smallmatrix}\right)$, gives (with
+$s(-d,c)=-s(d,c)$)
 \begin{equation}\label{eq:etamult}
   G(\gamma\tau)=v(\gamma)\bigl(-i(c\tau+d)\bigr)^{w}G(\tau),\qquad
   v(\gamma)=\exp\Bigl(\pi i\sum_\delta e_\delta\Bigl[\frac{(a+d)\delta}{12c}-s(d,c/\delta)\Bigr]\Bigr),
@@ -38,8 +39,10 @@ $\gamma_j=\left(\begin{smallmatrix}a+cj/P&\ b+(d-a)j/P-cj^2/P^2\\ c&d-cj/P\end{s
 integers because $P^2\mid M\mid c$ and $a\equiv d\equiv1\pmod{Q'}$ with $P\mid Q'$; and $M\mid c$. Clearly
 $\gamma_j(\tau+j/P)=\gamma\tau+j/P$. The two matrices have the same trace and lower-left entry, and
 $c(\tau+j/P)+(d-cj/P)=c\tau+d$; so \eqref{eq:etamult} for $\gamma_j$ at $\tau+j/P$ and for $\gamma$ at $\tau$ have the same
-automorphy factor, and the ratio of the multipliers is the stated $\chi_j(\gamma)$ (using $s(-x,y)=-s(x,y)$). For $c<0$
-replace $\gamma$ by $-\gamma$, which acts in the same way. The function $H_j(\tau)=G(\tau+j/P)/G(\tau)$ is holomorphic
+automorphy factor, and the ratio of the multipliers is the stated $\chi_j(\gamma)$. For $c<0$ we apply this to
+$-\gamma$, which is not in $\Gamma'$ but lies in $\Gamma_0(M)$, acts on $\tau$ as $\gamma$ does, and has
+$-a\equiv-d\equiv-1\pmod{Q'}$, so that $(-\gamma)_j=-\gamma_j$ is integral by the same computation; thus $\chi_j(\gamma)$
+is given by the formula with $(a,b,c,d)$ replaced by $(-a,-b,-c,-d)$. The function $H_j(\tau)=G(\tau+j/P)/G(\tau)$ is holomorphic
 and nonzero on the upper half-plane and satisfies $H_j(\gamma\tau)=\chi_j(\gamma)H_j(\tau)$; hence $\chi_j$ is a
 homomorphism. If $c=0$ then $\gamma=T^b$ (as $-I\notin\Gamma'$), $\gamma_j=\gamma$ and $\chi_j(\gamma)=1$. The last
 statement follows from \eqref{eq:Gr}.
@@ -65,7 +68,7 @@ $\pm\langle T\rangle$.
 \subsection{Principal parts at the cusps}\label{sec:pp}
 \begin{lemma}\label{lem:vertical}
 Let $f$ be holomorphic on the upper half-plane, $k\in\frac12\Z$, and $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\SL$
-with $c\ge1$, and let $(c\tau'+d)^{k}=((c\tau'+d)^{1/2})^{2k}$ as in Lemma~\ref{lem:valence}. Suppose that
+with $c\ge1$, and let $(c\tau'+d)^{k}=((c\tau'+d)^{1/2})^{2k}$ with the principal square root. Suppose that
 $(c\tau'+d)^{-k}f(g\tau')=\sum_{\lambda'}b_{\lambda'}e^{2\pi i\lambda'\tau'}$ for
 $\Im\tau'$ large, where $\lambda'$ runs over a set of the form $\lambda_0+\frac1h\Z_{\ge0}$ and the series converges
 absolutely. Suppose also that, as $z'\to0^+$ through real values,
@@ -154,7 +157,7 @@ $\max(0,w\kappa/12)$ is $60$ for the rows of Table~\ref{tab:rows} and $384$ for 
 \centering\small
 \begin{tabular}{rrrrrrl}
 \hline
-$M$ & $Q'$ & index $\kappa$ & cusps & rows (Table~\ref{tab:rows}) & rows (\cite{JYZ}) & largest $w\kappa/12$\\
+$M$ & $Q'$ & index $\kappa$ & cusps & rows (Table~\ref{tab:rows}) & rows (Table~\ref{tab:jyz}) & largest $w\kappa/12$\\
 \hline
 9 & 3 & 24 & 4 & 0 & 1 & 1\\
 16 & 4 & 48 & 6 & 0 & 2 & 2\\
@@ -193,8 +196,8 @@ pattern listed there. For every $r$ with $s_r=0$, $G_r\equiv0$; that is, $a(n)=0
 \begin{proof}
 Fix a row and $r$, and take $\Gamma'$ from Computation~\ref{comp:zero}. For the rows of Proposition~\ref{prop:v1}(b),
 take it from Computation~\ref{comp:v1}(a), which runs the same program. Fix the branch
-$(c\tau+d)^w=((c\tau+d)^{1/2})^{2w}$ with the principal square root. Since $\Delta(d\tau)=\eta(d\tau)^{24}$ is a modular
-form of weight $12$ for $\Gamma_0(d)$, the function $G^{24}=\prod_d\Delta(d\tau)^{e_d}$ satisfies
+$(c\tau+d)^w=((c\tau+d)^{1/2})^{2w}$ with the principal square root. Since $\eta(\delta\tau)^{24}$ is a modular
+form of weight $12$ for $\Gamma_0(\delta)$, the function $G^{24}=\prod_\delta\eta(\delta\tau)^{24e_\delta}$ satisfies
 $G^{24}(\gamma\tau)=(c\tau+d)^{24w}G^{24}(\tau)$ for $\gamma\in\Gamma_0(L)$. Hence
 $v'(\gamma)=G(\gamma\tau)/((c\tau+d)^wG(\tau))$ is a holomorphic function of $\tau$ whose $24$-th power is $1$; so it is
 a constant $24$-th root of unity. By step~1 the characters $\chi_j$ are trivial on the generators, hence on $\Gamma'$,
@@ -246,7 +249,7 @@ and Lemma~\ref{lem:vertical} it has no terms with $\lambda'<0$. The same holds a
 $\gamma=\left(\begin{smallmatrix}1&0\\m&1\end{smallmatrix}\right)$, $m\ge1$, of
 $\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ lies in $\Gamma''$, and $G_r(\tau')=v'(\gamma)^{-1}\phi_\gamma(\tau')$;
 so $a(n)=0$ whenever $n+\alpha<0$. Hence for every $g\in\SL$ (if $c<0$ replace $g$ by $-g$; if $c=0$ use the expansion at $\infty$), $|\phi_g|$ is bounded on $\Im\tau'\ge\sqrt3/2$, for $c\ge1$ by
-$B_g=\sum|b_{\lambda'}|e^{-\pi\sqrt3\lambda'}$. Let $g_1,\dots,g_m$ represent $\Gamma''\backslash\SL$ and $B=\max_iB_{g_i}$.
+$B_g=\sum|b_{\lambda'}|e^{-\pi\sqrt3\lambda'}$. Let $g_1,\dots,g_J$ represent $\Gamma''\backslash\SL$ and $B=\max_iB_{g_i}$.
 
 Let $\tau\in\mathbb H$, $y=\Im\tau$. Choose $\gamma\in\SL$ with $\tau'=\gamma^{-1}\tau$ in the standard fundamental domain
 ($|\Re\tau'|\le\frac12$, $|\tau'|\ge1$), and write $\gamma=\delta g_i$ with $\delta\in\Gamma''$; let $(C,D)$ be the lower row
@@ -262,6 +265,7 @@ $\Gamma''$, would give a nonzero modular form $\Phi$ of level one and negative w
 there is none.
 \end{proof}
 
+\begin{remark}[deciding polynomial growth]\label{rem:subexpconv}
 Conversely, if every $C_\lambda$ vanishes at a set of representatives of the cusps of a group $\Gamma'$ on which all
 $\chi_j$ are trivial, and $a(n)=0$ for $n\equiv r$ with $n+\alpha<0$, then $G_r$ is holomorphic at every cusp (as in the
 proof of Proposition~\ref{prop:zero}), and the last part of the proof above shows that $a(n)$ grows at most
@@ -269,3 +273,4 @@ polynomially on the class (and vanishes on it if $w<0$). So steps 1 and 2 of Com
 with the check that $a(n)=0$ for $n\equiv r$ with $n+\alpha<0$, decide whether a class is of polynomial growth,
 provided that step 1 finds a group in its list. If $C_\lambda\ne0$ at some cusp, or $a(n)\ne0$ for some $n\equiv r$
 with $n+\alpha<0$, then the class is not of subexponential growth, by (a) and the proof of (b).
+\end{remark}

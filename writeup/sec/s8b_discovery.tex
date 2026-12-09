@@ -1,4 +1,6 @@
 \section{Finding the pattern: discovery mode and a census}\label{sec:census}
+
+\subsection{Discovery mode}
 The procedure of \S\ref{sec:refine} does not need a conjectured period. Started with $P=1$, it partitions all
 $n\ge0$ into residue classes and finds the main group of each, if there is one. Here only groups of rate larger
 than $\varepsilon_0=\sqrt{\mu^*}/(K_0+1)$ are admitted as main groups, so that every main group satisfies (H3)
@@ -14,23 +16,24 @@ or reports the classes it cannot resolve.
 Computations~\ref{comp:cert} and~\ref{comp:zero}. \emph{What is computed}, for a given eta quotient, with $K_0=60$:
 \begin{enumerate}
 \item the procedure of \S\ref{sec:refine} started with $P=1$, where a group of rate $\le\varepsilon_0$ is treated as
-if there were no further groups (so every leaf with a main group satisfies (H3)); a node whose refinement would need a
-modulus larger than $720$ is not refined further (a \emph{cut} leaf); more than $2000$ leaves end the computation
-(status ``too fine'');
+if there were no further groups (so every leaf with a main group satisfies (H3)); a class of the recursion whose
+refinement would need a modulus larger than $720$ is not refined further (a \emph{cut} leaf); more than $2000$ leaves
+end the computation (status ``too fine'');
 \item for each leaf with a main group, a threshold $N_0$ as in Computation~\ref{comp:cert}, trying the pairs
 $(r,s)=(\frac14,1)$, $(\frac18,\frac12)$, $(\frac12,2)$, $(\frac18,2)$, $(\frac12,\frac12)$, $(\frac12,4)$ in this
 order until one succeeds (for every quotient below, the first succeeded); a leaf for which none succeeds is marked
 \texttt{?}; $n_1$ is the largest $\lceil N_0-\alpha\rceil$;
 \item the leaves without main group and the cut leaves are covered by residue classes, chosen as coarse as possible,
 each of which consists of such leaves (these classes may overlap; every mark below is a proved statement about the
-whole class, or \texttt{U}, so a residue in several of them may take the mark of any); for each such class, steps 1
-and 2 of Computation~\ref{comp:zero} (with the class as $r\bmod P$) and the check that $a(n)=0$
-when $n+\alpha<0$. If they succeed, the class is of polynomial growth (Proposition~\ref{prop:subexp} and the remark
-after it), and step 3 then decides whether $a(n)=0$ on the class (Proposition~\ref{prop:zero}); the class is marked
-\texttt{0} if so and \texttt{H} otherwise. If they fail, or if no group $\Gamma'$ of the kind used in
+whole class, or \texttt{U}, so a residue in several of them may take the mark of any). Each such class is tested by
+steps 1 and 2 of Computation~\ref{comp:zero} (with the class as $r\bmod P$) and by the check that $a(n)=0$ when
+$n+\alpha<0$. If these succeed, the class is of polynomial growth (Proposition~\ref{prop:subexp} and
+Remark~\ref{rem:subexpconv}), and step 3 of Computation~\ref{comp:zero} then decides whether $a(n)=0$ on the class
+(Proposition~\ref{prop:zero}); the class is marked \texttt{0} if so and \texttt{H} otherwise. If they fail, or if no group $\Gamma'$ of the kind used in
 Computation~\ref{comp:zero} with index at most $2\cdot10^5$ in $\SL$ makes the characters trivial, the class is
 marked \texttt{U} (unresolved);
-\item the resulting pattern modulo the least common multiple of the leaf moduli, reduced to its least period $p$;
+\item the resulting pattern modulo the least common multiple $M^*$ of the leaf moduli, reduced to its least period
+$p$;
 \item $a(n)$ exactly for $n\le\min(n_1,30000)$ (and at least $n\le2000$), and the largest $n$ in this range at which
 $\sgn a(n)$ differs from the pattern on the classes marked $+$, $-$, \texttt{0} (the \emph{last exception}).
 \end{enumerate}
@@ -65,8 +68,9 @@ Table~\ref{tab:rows}, because the leaves can differ and only the first pair $(r,
 
 \subsection{A census}\label{sec:censusdata}
 We ran discovery mode on every eta quotient $\prod_{d\le5}(q^d;q^d)_\infty^{e_d}$ with $1\le\sum_d|e_d|\le8$ for
-which the $d$ with $e_d\ne0$ have greatest common divisor $1$. (If it is $g>1$, the quotient is $G(q^g)$ for the
-quotient $G$ with exponents $e_{d}$ at $d/g$, and its signs are those of $G$.) There are $12896$ such quotients. The
+which the $d$ with $e_d\ne0$ have greatest common divisor $1$. (If this gcd is $g>1$, then $F(q)=G(q^g)$ for the
+eta quotient $G$ with exponent $e_d$ at $d/g$, so $a(n)$ is the coefficient of $q^{n/g}$ in $G$ if $g\mid n$ and $0$
+otherwise.) There are $12896$ such quotients. The
 outcome is in Table~\ref{tab:census}; the data are in \script{data/census\_S8.csv} and the summary in
 \script{data/census\_S8\_summary.log}.
 
@@ -99,8 +103,10 @@ are positive, every quotient is a holomorphic modular form.
 
 \emph{Periods.} The least periods of the $10295$ proved patterns are $1$ ($4703$ quotients), $2$ ($1427$), $3$
 ($1474$), $4$ ($970$), $5$ ($1141$), and, for the other $580$, one of $6$, $8$, $9$, $10$, $12$, $15$, $16$, $18$,
-$20$, $24$, $25$, $30$, $40$, $50$, $60$, $72$, $75$, $100$, $200$. A $0$ occurs in $197$ of the patterns. The largest
-modulus $M^*$ is $1848$ and the largest threshold is $n_1=4962380$, for $1^32^{-1}3^15^{-1}$ (period $30$).
+$20$, $24$, $25$, $30$, $40$, $50$, $60$, $72$, $75$, $100$, $200$. A $0$ occurs in $196$ of the patterns. The largest
+modulus $M^*$ of step~4 is $1848$, for $3^{-5}5^3$ (pattern ${+}0{-}$ of period $3$, from $100$ leaves); it can exceed
+the cap $720$ of step~1, which bounds the modulus of a single leaf. The largest threshold is $n_1=4962380$, for
+$1^32^{-1}3^15^{-1}$ (period $30$).
 
 \emph{The tables of \cite{BHHK}.} The census contains $131$ rows of Table~A.1 and $4$ rows of the arXiv table. For
 $128$ of the $131$, discovery mode finds the listed pattern, and the other three are among the six rows of
@@ -111,7 +117,7 @@ $1^{-1}2^23^{-1}$ and $1^12^{-1}4^15^{-2}$ of Proposition~\ref{prop:discover}(b)
 proved (a pattern is called purely periodic only if $n_1\le30000$ and there is no exception). $132$ of them are rows
 of the two tables. Of the other $1159$, $604$ have period $2$, $324$ period $3$, $123$ period $4$, $79$ period $5$,
 and $29$ a period between $6$ and $60$. Table~A.1 is ordered by pattern and does not claim to be complete, and $1111$
-of the $1159$ have one of its $123$ patterns. Many of these have an elementary explanation; for instance
+of the $1159$ have one of its $123$ patterns. Some of these also have an elementary proof; for instance
 $F=1^12^{-2}=(q;q^2)_\infty/(q^2;q^2)_\infty$ has the pattern ${+}{-}$ because $F(-q)=(-q;q^2)_\infty/(q^2;q^2)_\infty$
 has positive coefficients. The other $48$ have one of $30$ patterns that do not occur in Table~A.1; examples are
 $1^15^{-2}$ with ${+}{-}{-}0\,0$, $1^12^13^{-3}4^3$ of period $18$, $1^55^{-3}$ of period $25$ (with $n_1=7613$) and
@@ -120,13 +126,19 @@ $1^12^33^{-1}4^{-2}5^{-1}$ of period $60$. The list is \script{data/census\_S8\_
 \emph{Late starts.} Among the $5224$ quotients that are eventually but not purely periodic, the latest last exception
 is $n=15059$, for $2^13^14^{-2}5^{-2}$: $\sgn a(n)$ follows ${+}{-}{-}{+}{+}$ of period $5$ for all $n\ge15060$, but
 not at $n=15059$. The next are $2^23^{-1}4^{-2}$ (pattern ${+}{+}{-}$, last exception $9514$) and
-$1^13^{-1}4^{-1}5^4$ (${+}{+}{-}$, $8824$). As for the rows of Proposition~\ref{prop:v1}, numerical data to a few
-thousand terms would suggest a wrong pattern for these quotients.
+$1^13^{-1}4^{-1}5^4$ (${+}{+}{-}$, $8824$). For the last two, the signs of $a(n)$ for $3000\le n<6000$ are periodic
+with least period $12$, not $3$. For $2^13^14^{-2}5^{-2}$, the signs for $2000\le n<5000$ have no period at most
+$300$, and those for $5000\le n\le15059$ follow ${+}{-}{-}{+}{+}$ except exactly at the $n\equiv19\pmod{20}$. (These
+three statements were checked with the exact coefficients for $n<16000$.) Among the $23$ quotients with $n_1>30000$,
+whose last exception is not known, there are later exceptions below $30000$: $n=29996$ for $1^53^{-1}4^{-1}5^{-1}$
+(period $60$, $n_1=98364$), $n=24503$ for $1^23^{-1}4^{-1}5^{-1}$ (period $3$, $n_1=35276$) and $n=15115$ for
+$1^12^23^14^{-3}$ (period $24$, $n_1=30343$).
 
 \emph{What is not resolved.} The $2312$ quotients without principal terms, and the classes marked \texttt{H} in $276$
 others, have coefficients of polynomial growth, as do the rows of \S\ref{sec:holo}; their signs are a different
 question, which the criterion does not address. In the $13$ quotients with a class marked \texttt{U}, step~3 of
 Computation~\ref{comp:discover} was not completed because the index cap was reached: each of them has $e_5\in\{-1,-2\}$, and the classes
-\texttt{U} are classes modulo $25$ or $75$. Apart from these, every class of every quotient of the census either has a
+\texttt{U} are classes modulo $25$ or $75$. No quotient of the census stopped with ``too fine'' or had a class marked
+\texttt{?}. Apart from the $13$, every class of every quotient of the census either has a
 main group that satisfies (H3) with $K_0=60$ or is proved to be of polynomial growth: case (b) of
 Theorem~\ref{thm:dichotomy} with exponential growth did not occur.

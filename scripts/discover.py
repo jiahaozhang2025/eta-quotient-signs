@@ -246,7 +246,7 @@ def discover(s, verbose=False):
     assert all(c is not None for c in pat)
     p = least_period(pat)
     pattern = "".join(pat[:p])
-    res.update(period=p, pattern=pattern if p <= 120 else f"(length {p})",
+    res.update(period=p, pattern=pattern,
                n1=n1, rs=";".join(sorted(rs_used)))
     counts = {c: pattern.count(c) for c in "+-0HU?"}
     res["classes"] = " ".join(f"{c}:{v}" for c, v in counts.items() if v)

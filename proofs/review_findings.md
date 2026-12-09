@@ -259,3 +259,80 @@ match the data exactly: 11 CSV fields agree on all 468 rows.
   against the CSV;
 - §7;
 - coefficients beyond 30000 for the starred rows of `tab:v1`.
+
+# Review 9: pre-submission read of the whole paper, 2026-12-08
+
+Three fresh readers, each a new instance without access to earlier conclusions:
+- A, the mathematics of §§1–6 (`review_round9/mathA_FINDINGS.md`);
+- B, §§7–10, the appendix and the census numbers against the data (`review_round9/sectionsB_FINDINGS.md`);
+- C, an editor's and copy-editor's read of the whole paper (`review_round9/editor_FINDINGS.md`).
+
+A and B wrote their own scripts and reran parts of the computations independently. They are in the scratchpad and
+are not kept.
+
+**Verdict.**
+- A: no mathematical error in §§2–6. The main chain and (T1)–(T4) are complete; numerical checks agree.
+- B: no error in §7; the proof of Theorem 1.1 covers all 447 rows; all appendix rows match the data.
+  - One census count was wrong: 197 → 196, from a counting bug on a truncated pattern string.
+  - One overclaim, in the abstract.
+- C: four numerical slips and many presentation items. None changes a mathematical claim.
+
+## Fixes
+
+| reader # | kind | finding | fix |
+|---|---|---|---|
+| A1, B3 | OVERCLAIM | Abstract: discovery mode finds the pattern "whenever no residue class is of polynomial growth without vanishing identically" (not proved; caps; 13 U quotients). | Abstract rewritten (C 4.1). Discovery mode now succeeds "whenever every residue class it reaches has a dominant term or vanishes identically and its finite searches succeed"; the intro says the same. |
+| B1 | ERROR (data) | "A 0 occurs in 197 of the patterns": the period-200 pattern was stored as `(length 200)`, and the summarizer counted the 0 of "200". | `discover.py` now stores the full pattern. The summarizer counts zeros from the classes column. The one affected row was recomputed with the new code and patched in `census_S8.csv`; all other fields are identical. The summary was regenerated (only this line changed), and line 70 of `census_S8.log` was patched. The text now says 196. |
+| B2 | GAP (data) | The proved period-200 pattern of `1^1 2^4 4^-2 5^-1` was not recorded. | Now in `census_S8.csv` (see B1). |
+| A2 | INACCURATE | Intro: cancellation "is what makes the pattern periodic"; but the Kloosterman sums depend on n mod k (rows 1, 6, 11 have period 3 with no cancellation). | §1.3 now names both sources. Related work: "which many of the periodic sign patterns require". |
+| A3, C 4.2 | OVERCLAIM | §1.3: every class vanishes, or grows polynomially, or grows exponentially. | Restricted to the rows of Table A.1, after refinement into subclasses. |
+| A5 | PROBABLY WRONG | §2: "Apostol's z is kz in our notation". | Parenthetical removed. A checked (T) numerically to 1e-30; the book was not consulted. |
+| A6 | GAP (small) | `thm:dichotomy` uses `lem:refine`(b) for leaves without a main group. (b) is stated only for leaves with one. | New `lem:refine`(c), with proof; the theorem cites (c). |
+| A7 | UNCLEAR | `lem:translates`: "replace γ by −γ" although −γ ∉ Γ′. | Says what is used: −γ ∈ Γ0(M), it acts as γ, and (−γ)_j = −γ_j is integral. s(−d,c) = −s(d,c) moved to (eq:etamult). |
+| A8, B8, C 1.2 | INACCURATE | Census of 12896: gcd condition missing (13072 without it). | Added in the abstract and the intro. |
+| A11 | UNCLEAR | E_P, E_R never defined, only bounded. | `thm:dissection` defines E = E_P + E_R (rays / non-principal terms) and bounds |E_P|, |E_R|. The uses in §5 now take absolute values. |
+| A12, C 3.12, 4.3 | UNCLEAR | `thm:informal` omits k ∣ M and (H3); N, k, rate and main group are used before they are defined. | A paragraph before the theorem defines N, rate, Kloosterman-type sum and group. The theorem now states k ∣ M, the main group and "a mild condition". The numerical-evidence paragraph speaks of groups. |
+| A13 | RIGOUR / WORDING | Schläfli: "uniform convergence on H"; (H3) and c_t = 0; "(H3) can be decided too"; `lem:vertical` cited a later branch convention. | Dominated convergence. (H3) needs checking only for c_t ≠ 0, since μ_t ≤ μ_0 and c_0 = 1. (H3) is decidable over ℚ. `lem:vertical` states its own branch. |
+| A10 | UNCLEAR | "half-integer" used in two senses. | §4 defines integral and half-integral; the lemma says "w ∈ ½ℤ". |
+| A9, C 3.1 | NOTATION | Dissection parameters (r,s) vs residue r and signs s_r. | §3.1 names them "dissection parameters" and states the convention. The other overloads (ν, η, Φ, K) are left: each is local and consistent in use. |
+| B4, C 1.1 | COUNT | `rem:jyz` "29 of them". | "28" (already fixed before the readers reported). |
+| B5, C 1.4 | TYPO | 0.103747; 0.103189. | 0.103749; 0.103190. |
+| B6 | UNCLEAR | M* = 1848 attributed to the wrong quotient. | Split: M* = 1848 for `3^-5 5^3`; it may exceed the cap 720, which bounds a single leaf. M* is named in step 4. |
+| B7 | INCOMPLETE / HEURISTIC | Late starts: later exceptions among the 23 quotients with n1 > 30000 were omitted. "numerical data … would suggest a wrong pattern" was vague. "Many … have an elementary explanation" is heuristic, in §9. | Added the three later exceptions. Replaced with checked facts: period 12 on [3000, 6000) for two quotients; for `2^1 3^1 4^-2 5^-2`, no period ≤ 300 on [2000, 5000) and exceptions exactly at n ≡ 19 (mod 20) on [5000, 15059]. Rechecked by the main session with exact coefficients to 16000. "Some of these also have an elementary proof". |
+| B9 | INCONSISTENT | Times not from one run of `run_all.py` (812 s, 1033 s, 38 s vs logs). | `tab:comp` now gives the step times of the recorded `run_all.py` runs. §8.1 says so; "812 s" removed. |
+| B10 | WORDING | `comp:holo1` "checks … primitive characters": the program does not test primitivity. | The characters are primitive by construction, and the checks are listed as the program does them. |
+| B11 | WORDING | `comp:v1`(b): "fails on the classes 5, 7 mod 12" is not logged. | "for which the certificate of (a) fails". The classes are explained after Prop `prop:v1`, from the certified ++-- pattern. |
+| B12, C 5.4 | WORDING | §8.2: the transcription argument assumed the printed pattern correct. | Rephrased. The 123 headers give pairwise different sign sequences for n ≤ 10^4 (periods ≤ 15, checked), so a wrong assignment would mean a false printed pattern. |
+| B13, C 7.3 | TYPO | Straight quotes in the `tab:row144` caption. | ``…''. |
+| B14, C 2.1, 2.2 | LINKS | Appendix "Table A/B" (clash with BHHK's A.1; duplicate anchors). | Fixed earlier this round: the appendix tables are Tables 7, 8; no duplicate destinations. |
+| B15 | REPOSITORY | `review_neg_finite/exact_crt.py` and `review_*` files cited. | They are tracked in the repository. No change. |
+| C 2.4, 8e | STRUCTURE | Prop `prop:v1`, Comp `comp:v1` and Table `tab:v1` are used by proofs but sat in "Remarks"; §1.5 said §§2–8 have no conjectures. | Moved to new §8.5 "The arXiv version of the table". §1.5 now says §§2–9. |
+| C 2.5 | STRUCTURE | Unnumbered converse paragraph after `prop:subexp`. | Now Remark `rem:subexpconv`; `comp:discover` cites it. |
+| C 2.6, 2.7 | XREF | Thm 1.1 should point to the transcription; `cor:periodic` was never cited. | Both added. |
+| C 1.3, 1.5, 1.7, 2.3 | SLIPS | 173/199 rows; 443; "372 pairs"; "Table A and Remark 10.1". | Fixed earlier this round. |
+| C 1.6 | — | Prop 7.11: n ≥ 29 vs the proof's n ≥ 28. | No change: the text already explains that the program's threshold gives 29, and the proof gives 28, in particular 29. |
+| C 3.2 | NOTATION | n1 both for thresholds and for the truncation n1 = 400 of `lem:Bmaj`. | The truncation is now m1. |
+| C 3.6, 3.7 | NOTATION | Δ(dτ) in the proof of `prop:zero`; m used twice in `prop:subexp`. | η(δτ)^24; coset representatives g_1, …, g_J. |
+| C 3.13 | CONSISTENCY | "holomorphic at all cusps" / "no principal part" / "no principal term". | Unified to "no principal term at any cusp" where the meaning is the same. |
+| C 4.5–4.8 | INTRO | Weak sentences in related work; no roadmap; the AI paragraph. | Kim's paper is described; "to our knowledge"; BBHK's abstract quoted as such; an "Organisation" paragraph added. AI paragraph: these were AI reviews, not human verification; TODO placeholders for model and versions and for what the author checked; review files named. |
+| C 5.1, 5.2, 5.3, 5.5–5.9, 5.11, 5.12 | LANGUAGE | Comp 9.1 step 3 had no main verb; μ* used before its definition; other phrasing. | Rewritten. "node" → "class of the recursion". §5.5 defines μ* first. The (r,s) choice rule is stated in `comp:cert` (from the batch scripts). The census says that no "?" or "too fine" occurred. The gcd sentence was rewritten. |
+| C 6.1, 6.6 | BIB | v1 not cited; software not cited; no repository entry. | Entries BHHKv1, FLINT, python-flint, mpmath, numpy and a repository placeholder `repo`, cited in §8.1, §1.5 and the data-availability section. |
+| C 7.5–7.7, 7.9 | LAYOUT | Appendix captions and columns; Table 1 heading; Table 4 column; "Four lemmas"; §9 had one subsection. | Captions explain the columns. (r,s) is printed with parentheses as plain fractions. Heading "period" (no clash with method P). Thin spaces in rows. Table 1: "rows (Table 8)". Table 4: column "computation", caption covers the cross-checks. "Lemmas". §9.1 "Discovery mode". |
+| C 7.10 | FRONT MATTER | MSC, keywords, data availability, funding. | Added; MSC and keywords marked as suggestions, funding as an author TODO. |
+
+**Left for the author (decisions or information only the author has):**
+- the author line, `pdfauthor`, and the repository URL and DOI;
+- the AI model names, versions and period, what the author checked personally, and a human expert's reading;
+- funding;
+- C 8(a)–(f), length and organisation: supplementary tables, moving file names to the README, shortening §9;
+- C 5.10, the repeated material;
+- C 6.2–6.5, the bibliographic details (BHHKhol volume and pages, BDSV year, arXiv-only entries, DOI style);
+- C 1.8, 1.9, 3.3–3.5, 3.8–3.11, 3.14, 7.4, 7.8: optional, or local notation;
+- whether to rename the dissection parameters.
+
+**Rebuilt and rerun:**
+- `make_tables.py`; the paper compiles (51 pp) with no errors, no overfull boxes, no undefined references and no
+  duplicate destinations; all labels and citations resolve.
+- `repro/run_all.py --steps discover`: PASS.
+- The census step was not rerun after the `discover.py` change. Only the one row with period > 120 changes, and it
+  was recomputed with the new code; the summary was regenerated from the CSV.

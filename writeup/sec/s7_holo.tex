@@ -1,6 +1,6 @@
 \section{Classes with polynomial growth}\label{sec:holo}
 In three rows some classes have no exponentially growing term: for $1^5 2^2 3^{-3}$ and $1^2 2^1 3^{-2} 4^2$ the
-classes $n\equiv2\pmod 3$, and for $1^4 2^4 3^{-2}$ every class (the quotient is holomorphic at every cusp). On these
+classes $n\equiv2\pmod 3$, and for $1^4 2^4 3^{-2}$ every class (the quotient has no principal term at any cusp). On these
 classes the restricted series is a holomorphic modular form, and we determine it exactly. The other classes of the first
 two rows are covered by Theorem~\ref{thm:cert}, with $n_0=172$ and $n_0=141$.
 
@@ -70,8 +70,8 @@ $48$ cusp classes (the condition $864\mid M$ makes every $E^{A,B}_t$ of Table~\r
 $864$, a modular form for $\Gamma'$ with the character $AB=\chi_{12}$);
 \item checks that the multiplier of $G$ with respect to $(c\tau+d)^2$, computed from \eqref{eq:etamult}, equals
 $\chi_{12}(d)$ on every generator;
-\item checks that each pair $(A,B)$ in Table~\ref{tab:eis2} consists of primitive characters with $AB=\chi_{12}$ and
-$(AB)(-1)=1$, that $uvt\mid864$, and that $\sum_{A=1}x^{(r)}_{A,B,t}=0$ (all terms with $A=1$ have $B=\chi_{12}$);
+\item checks for each pair $(A,B)$ in Table~\ref{tab:eis2}, whose entries are primitive Kronecker characters by
+construction, that $AB=\chi_{12}$ on the units and $(AB)(-1)=1$, that $uvt\mid864$, and that $\sum_{A=1}x^{(r)}_{A,B,t}=0$ (all terms with $A=1$ have $B=\chi_{12}$);
 \item checks that every principal-part coefficient \eqref{eq:Clambda} of $G_r$ vanishes at each of the $48$ cusp classes;
 \item checks that the coefficients of $G_r-\sum x^{(r)}_{A,B,t}E^{A,B}_t$ vanish for all exponents $\le2\cdot3456/12=576$.
 \end{enumerate}
@@ -274,7 +274,7 @@ cusp & & $-2$ & $-4\sqrt{-3}$ & $4\sqrt{-3}$ & $2$ & $\frac3{28},-\frac67\sqrt{-
 \hline
 \end{tabular}
 \caption{The ten eigencomponents $g_\mu$ of $g$ for the row $1^4 2^4 3^{-2}$ (Computation~\ref{comp:row144}). The values
-$u(\nu)=g_\mu(3^\nu)$ are listed for $\nu\le4$; "$0,0,\dots$" means $u(\nu)=0$ for $1\le \nu\le8$. The $u(0)$ add up to
+$u(\nu)=g_\mu(3^\nu)$ are listed for $\nu\le4$; ``$0,0,\dots$'' means $u(\nu)=0$ for $1\le \nu\le8$. The $u(0)$ add up to
 $1=b(1)$.}
 \label{tab:row144}
 \end{table}

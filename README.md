@@ -8,7 +8,15 @@ arXiv:2409.07164 has only v1).
 Notation: a row `1^a 2^b 3^c 4^d 5^e` is F(q) = f1^a f2^b f3^c f4^d f5^e = Σ C(n) qⁿ with f_d = (q^d;q^d)_∞.
 The conjecture says sgn C(n) depends only on n mod P, with the listed pattern for n ≡ 0, 1, …, P−1.
 
-## Status (2026-12-07; round 8 added 2026-12-08)
+## Status (2026-12-07; rounds 8 and 9 added 2026-12-08)
+
+**Round 9 (2026-12-08): pre-submission read.**
+- Three fresh readers checked the whole paper: the mathematics of §§1–6, §§7–10 with the appendix and the census
+  against the data, and an editor's read. Their reports are in `review_round9/`.
+- No mathematical error was found. One census count was wrong (197 → 196, a counting bug on a truncated pattern
+  string), and the abstract overclaimed.
+- Everything was fixed, apart from the author-only items. The paper is now 51 pp. Details are in
+  `proofs/review_findings.md` (Review 9) and `writeup/NOTES.md` ("Round 9").
 
 **Round 8 (2026-12-08).**
 - New theory: the dichotomy for classes without a main group, and polynomial growth of subexponential classes.
@@ -58,7 +66,7 @@ the check results are in `writeup/NOTES.md`. Nothing has been shared or submitte
    21 v1 rows were removed and 4 headers corrected (3/+0+ → +−+, 3/+0− → +−0, 4/+++0 → +++−, and so on).
    It adds the sentence "We verified these conjectures up to order q^200000."
    **The 21 removed rows are settled (2026-12-08; `scripts/v1_removed.py`, `data/v1_removed.{csv,log}`; paper
-   Prop 10.3).** Each row was checked under its v1 header, read off the rendered v1 PDF; the 13 HTML headers agree.
+   Prop 8.2).** Each row was checked under its v1 header, read off the rendered v1 PDF; the 13 HTML headers agree.
    - 18 are false as printed. Their first counterexamples range from n = 1 to n = 32261; two exact methods agree.
    - 3 are true and proved: `2^-1 3^-1 4^2` (+0+, n₀ = 92), `1^-1 3^3 4^-1` (+++0, n₀ = 130) and `1^-4 2^10 4^-5`
      (+++0, n₀ = 653), each with its zero classes.

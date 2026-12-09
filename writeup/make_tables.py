@@ -39,7 +39,7 @@ NOT_CERTIFIED_JYZ = {"1^3 2^-2 3^3", "1^4 2^2 4^-2", "1^4 2^4 4^-3"}  # holomorp
 
 
 def tex_row(s):
-    return " ".join(f"{t.split('^')[0]}^{{{t.split('^')[1]}}}" for t in s.split())
+    return r"\,".join(f"{t.split('^')[0]}^{{{t.split('^')[1]}}}" for t in s.split())
 
 
 def tex_frac(x):
@@ -52,13 +52,13 @@ def tex_frac(x):
 def tex_rs(note):
     m = re.search(r"r=(\S+) s=(\S+)", note)
     assert m, note
-    return f"${tex_frac(m.group(1))},{tex_frac(m.group(2))}$"
+    return f"$({Fr(m.group(1))},{Fr(m.group(2))})$"
 
 
 def method_of(row, pat, w, neg, pos, zero):
     if row in HOLO:
         meth, n0, rs = HOLO[row]
-        rs = f"${', '.join(tex_frac(x) for x in rs.split(', '))}$".replace(", ", ",") if rs else "--"
+        rs = tex_rs("r={} s={}".format(*rs.split(", "))) if rs else "--"
     else:
         c = neg[row] if Fr(w) < 0 else pos[row]
         assert c["verdict"] == "PROVED", row
@@ -86,18 +86,19 @@ def main():
                      f"{n0} & {EARLIER.get(row, '')} \\\\")
     assert len(lines) == 375
     head = r"""\begin{longtable}{rlrlrlcrl}
-\caption{The 375 rows of Table~A.1 of \cite{BHHK} not proved in \cite{JYZ}, in the order of that table. Method:
-P, N = Theorem~\ref{thm:cert} (weight $w\ge0$, resp.\ $w<0$), with the parameters $(r,s)$ of
-Theorem~\ref{thm:dissection}; Z = vanishing classes (Proposition~\ref{prop:zero}); H = classes of polynomial growth
-(\S\ref{sec:holo}). $n_0$: the analytic argument covers $n\ge n_0$ (for the first two H rows: on the exponentially
-growing classes; for $1^4 2^4 3^{-2}$: Proposition~\ref{prop:row144}); all $n\le10^4$ are checked exactly
-(Computation~\ref{comp:exact}).}
+\caption{The 375 rows of Table~A.1 of \cite{BHHK} not proved in \cite{JYZ}, numbered in the order of that table,
+with the period, the pattern and the weight $w$. Method: P, N = Theorem~\ref{thm:cert} (for $w\ge0$, resp.\ $w<0$),
+with the dissection parameters $(r,s)$ of Theorem~\ref{thm:dissection}; Z = vanishing classes
+(Proposition~\ref{prop:zero}); H = classes of polynomial growth (\S\ref{sec:holo}). $n_0$: the analytic argument
+covers $n\ge n_0$ (for the first two H rows: on the exponentially growing classes; for $1^4 2^4 3^{-2}$:
+Proposition~\ref{prop:row144}); all $n\le10^4$ are checked exactly (Computation~\ref{comp:exact}). Last column:
+proofs earlier than this paper (\S\ref{sec:conjectures}).}
 \label{tab:rows}\\
 \hline
-\# & row & $P$ & pattern & $w$ & method & $(r,s)$ & $n_0$ & earlier proof \\ \hline
+\# & row & period & pattern & $w$ & method & $(r,s)$ & $n_0$ & earlier proof \\ \hline
 \endfirsthead
 \hline
-\# & row & $P$ & pattern & $w$ & method & $(r,s)$ & $n_0$ & earlier proof \\ \hline
+\# & row & period & pattern & $w$ & method & $(r,s)$ & $n_0$ & earlier proof \\ \hline
 \endhead
 \hline
 \endfoot
@@ -123,10 +124,10 @@ growing classes; for $1^4 2^4 3^{-2}$: Proposition~\ref{prop:row144}); all $n\le
 \cite{JYZ}.}
 \label{tab:jyz}\\
 \hline
-\# & row & $P$ & pattern & $w$ & method & $(r,s)$ & $n_0$ & earlier proof \\ \hline
+\# & row & period & pattern & $w$ & method & $(r,s)$ & $n_0$ & earlier proof \\ \hline
 \endfirsthead
 \hline
-\# & row & $P$ & pattern & $w$ & method & $(r,s)$ & $n_0$ & earlier proof \\ \hline
+\# & row & period & pattern & $w$ & method & $(r,s)$ & $n_0$ & earlier proof \\ \hline
 \endhead
 \hline
 \endfoot

@@ -1,7 +1,7 @@
 Census: 12896 quotients prod_(d<=5) (q^d;q^d)^(e_d), 1 <= sum|e_d| <= 8, gcd of the d equal to 1
   status: {'eventual (n1 beyond exact range)': 23, 'eventually periodic': 5224, 'no principal terms': 2312, 'partial': 289, 'purely periodic': 5048}
   fully resolved, by least eventual period: {1: 4703, 2: 1427, 3: 1474, 4: 970, 5: 1141, 6: 54, 8: 45, 9: 25, 10: 157, 12: 49, 15: 126, 16: 3, 18: 2, 20: 86, 24: 2, 25: 4, 30: 4, 40: 7, 50: 1, 60: 10, 72: 1, 75: 2, 100: 1, 200: 1}
-  fully resolved with a 0 in the eventual pattern: 197 ; largest modulus M*: 1848 ; largest n1: 4962380 ; largest time per quotient (s): 355.9
+  fully resolved with a 0 in the eventual pattern: 196 ; largest modulus M*: 1848 ; largest n1: 4962380 ; largest time per quotient (s): 355.9
   by weight (all / fully resolved): {'-4': (484, 484), '-7/2': (320, 320), '-3': (799, 799), '-5/2': (536, 536), '-2': (1039, 1039), '-3/2': (690, 690), '-1': (1189, 1189), '-1/2': (770, 770), '0': (1242, 1242), '1/2': (770, 761), '1': (1189, 1107), '3/2': (690, 530), '2': (1039, 589), '5/2': (536, 157), '3': (799, 82), '7/2': (320, 0), '4': (484, 0)}
   purely periodic with period >= 2: 1291; of these in Table A.1 or the arXiv table: 132
   eventually but not purely periodic: 5224; latest last violations:

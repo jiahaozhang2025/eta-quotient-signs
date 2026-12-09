@@ -5,6 +5,8 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{longtable,array}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Effective sign criteria for eta quotients and the conjectures of Bringmann, Han, Heim and Kane}}
+% TODO (author): add pdfauthor={...} to the line above once the author line is filled in.
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
@@ -48,24 +50,31 @@
 \begin{abstract}
 Bringmann, Han, Heim and Kane listed 447 eta quotients $\prod_{d\le 5}(q^d;q^d)_\infty^{e_d}$ whose Fourier
 coefficients appear to have purely periodic signs (Table~A.1 of their paper in the International Journal of Number
-Theory). Jin, Yao and Zhou proved 72 of these patterns, and three further ones follow from earlier theorems. We prove
-all of the remaining 372 patterns, give new proofs of the three, and give independent proofs of 69 of the 72.
-The main tool is a sign criterion for the coefficients of an arbitrary eta quotient on a residue class, with an
-explicit threshold. It comes from a finite Farey dissection with completely explicit error terms, valid in every
-weight, positive, zero or negative. The dominant term of each residue class is selected by exact arithmetic in
-cyclotomic fields, which also decides when the fastest-growing terms cancel, and all inequalities are certified in
-ball arithmetic. Residue classes on which the coefficients vanish identically are handled by a modular-forms argument
-with a valence bound. Three of the 375 rows have residue classes of polynomial growth. For two of them we prove identities with
-Eisenstein series and with $\theta^3$, which give closed formulas for the coefficients. The third is settled by a
-Hecke decomposition together with Deligne's bound.
-On a residue class where all terms above a given rate cancel, we show that the coefficients are smaller by a
-corresponding exponential factor, and that if they are subexponential they grow at most polynomially, which the
-principal parts at the cusps decide. Run without a conjectured period, the criterion then finds the eventual sign
-pattern of an eta quotient from its exponents alone, with a proved threshold, whenever no residue class is of
-polynomial growth without vanishing identically. We use this to determine the true
-eventual patterns of the 18 rows that are false as listed in the arXiv version of the table, and for a census of the
-12896 quotients with $d\le5$ and $\sum_d|e_d|\le8$.
+Theory). Jin, Yao and Zhou proved 72 of these patterns, and three more follow from earlier theorems. We prove the
+remaining 372, give new proofs of those three, and give independent proofs of 69 of the 72.
+
+The main tool is a sign criterion, with an explicit threshold, for the coefficients of an arbitrary eta quotient on
+a residue class. It rests on a finite Farey dissection with explicit error terms in every weight. The dominant term
+on each class is selected by exact arithmetic in cyclotomic fields, which also detects cancellation among the
+fastest-growing terms, and all inequalities are certified in ball arithmetic. Classes on which the coefficients
+vanish identically are handled by a valence bound. Three of the rows not proved by Jin, Yao and Zhou have classes
+of polynomial growth; we
+settle them by identities with Eisenstein series and with $\theta^3$, and by a Hecke decomposition with Deligne's
+bound.
+
+On a class where all terms above a given rate cancel, the coefficients are smaller by a corresponding exponential
+factor, and if they are subexponential they grow at most polynomially, which the principal parts at the cusps
+decide. Run without a conjectured period, the criterion finds the eventual sign pattern of an eta quotient from its
+exponents alone, with a proved threshold, whenever every residue class it reaches has a dominant term or vanishes
+identically and its finite searches succeed. We use this to determine the eventual patterns of the 18 rows that are
+false as listed in the arXiv version of the table, and in a census of the 12896 quotients with $d\le5$,
+$\sum_d|e_d|\le8$ and $\gcd\{d:e_d\ne0\}=1$, where it proves the eventual pattern of 10295.
 \end{abstract}
+
+\noindent\textbf{MSC2020:} 11F20 (primary); 11F30, 11P55, 11P82, 11Y35 (secondary).\\
+\textbf{Keywords:} eta quotients, sign patterns, circle method, Farey dissection, ball arithmetic, computer-assisted
+proof.
+% TODO (author): check the MSC codes and keywords against the journal's requirements.
 
 \tableofcontents
 
@@ -86,13 +95,21 @@ its use.
 % TODO (author): add any other acknowledgments (people, funding). Once a journal is chosen, match the wording of
 % this section and of the AI paragraph in Sec. 1.5 to its policy.
 
+\section*{Data availability}
+The programs, their outputs, the review records and a driver that reruns all computations and compares the results
+with the recorded ones are in the repository \cite{repo}.
+
+\section*{Funding and competing interests}
+[TODO (author): funding statement and competing-interests declaration.]
+
 \input{sec/bibliography.tex}
 
 \appendix
 \section{The rows}\label{sec:table}
-\setcounter{table}{0}
-\renewcommand{\thetable}{\Alph{table}}
 \small
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
 \input{rows_table.tex}
 \input{jyz_table.tex}
 

@@ -121,7 +121,7 @@ def summarize_census(S):
     full = [r for r in res if r["status"] in ("purely periodic", "eventually periodic",
                                               "eventual (n1 beyond exact range)")]
     print("  fully resolved, by least eventual period:", dict(sorted(Counter(int(r["period"]) for r in full).items())))
-    print("  fully resolved with a 0 in the eventual pattern:", sum(1 for r in full if "0" in r["pattern"]),
+    print("  fully resolved with a 0 in the eventual pattern:", sum(1 for r in full if "0:" in r["classes"]),
           "; largest modulus M*:", max(int(r["Mstar"]) for r in full),
           "; largest n1:", max(int(r["n1"]) for r in full),
           "; largest time per quotient (s):", max(float(r["seconds"]) for r in res))

@@ -1,7 +1,8 @@
 \section{A finite Farey dissection with explicit error terms}\label{sec:circle}
 
 \subsection{Parameters and constants}
-Fix real parameters $r,s>0$, and let $n\ge0$ with $N=n+\alpha\ge s$. Put
+Fix real parameters $r,s>0$, the \emph{dissection parameters} (unrelated to a residue $r\bmod P$ or a sign
+$s_r$ of a pattern, which always carry a modulus or a subscript), and let $n\ge0$ with $N=n+\alpha\ge s$. Put
 \[
   Q=\Bigl\lfloor\sqrt{N/s}\Bigr\rfloor\ \ (\ge1),\qquad \xi=\frac{rs}{r^2+s^2}.
 \]
@@ -17,10 +18,10 @@ where, for $w=-a<0$,
   c_a=\max(1,2^{a-1}),\qquad D_0=c_a\bigl(\Gamma(a+1)(2\pi\sqrt s)^{-a}+s^{a/2}\bigr),\qquad
   Z=\Bigl(\frac{r^2}{s}+s\Bigr)^{a/2}.
 \]
-Let $S_{\max}$, $S'_{\max}$ and $B_{\max}$ be the maxima of $S(g)$, $S'(g)$ and $B(g)$ over $g\mid L$. That $B(g)$ is
-finite, and how it is bounded, is Lemma~\ref{lem:Bmaj}.
+Let $S_{\max}$, $S'_{\max}$ and $B_{\max}$ be the maxima of $S(g)$, $S'(g)$ and $B(g)$ over $g\mid L$.
+Lemma~\ref{lem:Bmaj} shows that $B(g)$ is finite and gives a computable bound for it.
 
-\subsection{Four lemmas}
+\subsection{Lemmas}
 \begin{lemma}[Farey arcs]\label{lem:farey}
 Let $Q\ge1$. For each reduced fraction $h/k$ with $1\le k\le Q$ and $0\le h<k$ let $h_1/k_1<h/k<h_2/k_2$ be its
 neighbours in the Farey sequence of order $Q$ (taken cyclically modulo $1$), and put $\theta'_{h,k}=1/(k(k+k_1))$,
@@ -46,8 +47,9 @@ and returning to $-\infty$ above the axis. For $A,B>0$ and every real $w$,
 \end{lemma}
 
 \begin{proof}
-Substitute $z=t/A$ and expand $e^{AB/t}=\sum_{m\ge0}(AB)^mt^{-m}/m!$; the series converges uniformly on $H$, which
-stays away from $0$. Hankel's formula $\frac1{2\pi i}\int_Ht^{-\sigma}e^t\,dt=1/\Gamma(\sigma)$, valid for every
+Substitute $z=t/A$ and expand $e^{AB/t}=\sum_{m\ge0}(AB)^mt^{-m}/m!$. Since $H$ stays away from $0$, the partial sums
+of $|t^{-w}e^t|\sum_m(AB)^m|t|^{-m}/m!$ are bounded by a multiple of $|t^{-w}e^t|$, which is integrable on $H$, so the
+series may be integrated term by term (dominated convergence). Hankel's formula $\frac1{2\pi i}\int_Ht^{-\sigma}e^t\,dt=1/\Gamma(\sigma)$, valid for every
 $\sigma\in\C$ \cite[5.9.2]{DLMF}, gives
 \[
   \frac1{2\pi i}\int_Hz^{-w}e^{Az+B/z}\,dz=A^{w-1}\sum_{m\ge0}\frac{(AB)^m}{m!\,\Gamma(m+w)}
@@ -95,10 +97,10 @@ $M_e(X)=(-X;X)_\infty^e$ for $e>0$, $M_e(X)=(X;X)_\infty^{e}$ for $e<0$,
 \begin{equation}\label{eq:Bmaj}
   B(g)\le\rho_g\,e^{2\pi\xi\Delta(g)/24}\Bigl[\prod_dM_{e_d}(X_d)-\sum_{t\ \mathrm{principal}}|c_t|e^{-2\pi\xi J_t}\Bigr],
 \end{equation}
-and for $0<X<1$ and $n_1\ge1$,
+and for $0<X<1$ and $m_1\ge1$,
 \begin{align*}
-  (-X;X)_\infty&\le\prod_{i=1}^{n_1}(1+X^i)\cdot\exp\Bigl(\frac{X^{n_1+1}}{1-X}\Bigr),\\
-  (X;X)_\infty^{-1}&\le\prod_{i=1}^{n_1}(1-X^i)^{-1}\cdot\exp\Bigl(\frac{X^{n_1+1}}{(1-X)(1-X^{n_1+1})}\Bigr).
+  (-X;X)_\infty&\le\prod_{i=1}^{m_1}(1+X^i)\cdot\exp\Bigl(\frac{X^{m_1+1}}{1-X}\Bigr),\\
+  (X;X)_\infty^{-1}&\le\prod_{i=1}^{m_1}(1-X^i)^{-1}\cdot\exp\Bigl(\frac{X^{m_1+1}}{(1-X)(1-X^{m_1+1})}\Bigr).
 \end{align*}
 \end{lemma}
 
@@ -116,8 +118,8 @@ definition of $\mu_j$. The coefficients of $(x;x)_\infty^e$
 are majorized in absolute value by those of $(-x;x)_\infty^e$ when $e>0$, and are nonnegative when $e<0$. Hence
 $\sum_{\text{all }j}m_j\prod_dX_d^{j_d}=\prod_dM_{e_d}(X_d)$ with $m_j\ge|c_j|$ for every $j$. Subtracting
 $\sum_{\mu_j>0}|c_j|e^{-2\pi\xi J_j}$ leaves a sum of nonnegative terms that contains $\sum_{\mu_j\le0}|c_j|\prod_dX_d^{j_d}$.
-The tail bounds follow from $\log(1+u)\le u$ and $-\log(1-u)\le u/(1-u)$, applied to $u=X^i$ for $i>n_1$, with
-$1-X^i\ge1-X^{n_1+1}$.
+The tail bounds follow from $\log(1+u)\le u$ and $-\log(1-u)\le u/(1-u)$, applied to $u=X^i$ for $i>m_1$, with
+$1-X^i\ge1-X^{m_1+1}$.
 \end{proof}
 
 \subsection{The dissection}
@@ -125,14 +127,15 @@ $1-X^i\ge1-X^{n_1+1}$.
 Let $N=n+\alpha\ge s$. Then
 \begin{equation}\label{eq:dissection}
   a(n)=\sum_{k\le Q}\ \sum_{t\ \mathrm{principal}}K_{k,t}(n)\,\frac{2\pi}{k}\Bigl(\frac{\mu_t(k)}{N}\Bigr)^{\nu/2}
-  I_{w-1}\Bigl(\frac{4\pi\sqrt{\mu_t(k)N}}{k}\Bigr)+E,\qquad |E|\le E_P+E_R,
+  I_{w-1}\Bigl(\frac{4\pi\sqrt{\mu_t(k)N}}{k}\Bigr)+E,\qquad E=E_P+E_R,
 \end{equation}
-where
+where $E_P$, the error from the principal terms (the rays $L_1$, $L_2$ in the proof), and $E_R$, the contribution of
+the non-principal terms, satisfy
 \[
-  E_P\le\begin{cases}\dfrac{(2Q)^w}{\pi N}\,S_{\max}\,\dfrac{Q(Q+1)}2,& w\ge0,\\[2ex]
+  |E_P|\le\begin{cases}\dfrac{(2Q)^w}{\pi N}\,S_{\max}\,\dfrac{Q(Q+1)}2,& w\ge0,\\[2ex]
   \dfrac{N^{w/2}}{\pi N}\,S'_{\max}\,\dfrac{Q(Q+1)}2,& w<0,\end{cases}
   \qquad
-  E_R\le e^{2\pi r}B_{\max}\sum_{k\le Q}J_w(k),
+  |E_R|\le e^{2\pi r}B_{\max}\sum_{k\le Q}J_w(k),
 \]
 with $J_w(k)=\int_{-1/(Q+1)}^{1/(Q+1)}\bigl((kr/N)^2+y^2\bigr)^{-w/2}\,dy$.
 \end{theorem}

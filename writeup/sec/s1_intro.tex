@@ -1,6 +1,6 @@
 \section{Introduction}
 
-\subsection{The conjectures}
+\subsection{The conjectures}\label{sec:conjectures}
 For integers $e_d$ ($d\ge1$), only finitely many of them nonzero, we write
 \[
   F(q)=\prod_{d}(q^d;q^d)_\infty^{e_d}=\sum_{n\ge 0}a(n)q^n ,
@@ -26,7 +26,8 @@ We are not aware of proofs of any of the other 372 rows.
 
 \subsection{Results}
 \begin{theorem}\label{thm:main}
-Let a row of Table~A.1 of \cite{BHHK} have period $P$ and pattern $(s_0,\dots,s_{P-1})$. Then
+Let a row of Table~A.1 of \cite{BHHK}, as transcribed in \S\ref{sec:transcription}, have period $P$ and pattern
+$(s_0,\dots,s_{P-1})$. Then
 \[
   \sgn a(n)=s_{n \bmod P}\qquad\text{for all } n\ge 0 .
 \]
@@ -58,14 +59,22 @@ where $r_3(m)$ is the number of representations of $m$ as a sum of three squares
 Most of the work goes into a criterion that applies to any eta quotient, not only to the rows of the table. We state
 it informally here; the precise version is Theorem~\ref{thm:criterion}.
 
+Write $N=n+\alpha$. The circle method expresses $a(n)$ through terms indexed by a denominator $k\ge1$ and a
+principal term of $F$ at a cusp; the term of $(k,t)$ grows like $\exp(4\pi R\sqrt N)$, up to a power of $N$, where
+$R=\sqrt{\mu}/k$ is its \emph{rate}, with $\mu>0$ determined by the principal term (\S\S\ref{sec:cusp},
+\ref{sec:cert}). Its
+coefficient is a Kloosterman-type sum, a finite exponential sum over the fractions $h/k$ that depends on $n$ only
+modulo $k$. The terms of equal rate form a \emph{group}.
+
 \begin{theorem}[informal]\label{thm:informal}
-Let $F$ be any eta quotient and $n\equiv r'\pmod M$ a residue class. Order the terms of the circle-method expansion
-of $a(n)$ by their exponential growth rate. Suppose that every term that grows faster than some rate $R>0$ vanishes
-on the class, either by itself or in exact cancellation with the other terms of the same rate, and that the terms of
-rate exactly $R$ have a combined amplitude $\Lambda\ne0$. Then $\sgn a(n)=\sgn\Lambda$ for all $n$ in the class with
-$n+\alpha\ge N_0$, where $N_0$ is explicit. In particular, if this holds on every class of a partition of the
-integers into residue classes, then $\sgn a(n)$ is eventually periodic, and whether it is purely periodic is decided
-by a finite computation.
+Let $F$ be any eta quotient and $n\equiv r'\pmod M$ a residue class whose modulus $M$ is divisible by the
+denominators $k$ of all terms of rate at least $R>0$ that do not vanish on it. Suppose that every group of rate larger
+than $R$ vanishes on the class, its terms vanishing there or cancelling exactly, and that the group of rate $R$, the
+\emph{main group}, has a combined amplitude $\Lambda\ne0$ there. Then, under a mild condition that holds once
+enough terms are taken into account, $\sgn a(n)=\sgn\Lambda$ for all $n$ in the class with $N\ge N_0$, where $N_0$ is
+explicit. In particular, if this holds on every class of a partition of the integers into residue classes, then
+$\sgn a(n)$ is eventually periodic, and whether it is purely periodic is decided by a finite computation
+(Corollary~\ref{cor:periodic}).
 \end{theorem}
 
 The hypotheses of the criterion are decided exactly and the threshold is computed rigorously, by the algorithm of
@@ -74,10 +83,10 @@ criterion and are treated in \S\ref{sec:zero} and \S\ref{sec:holo}.
 
 Numerical evidence alone can be misleading here, and the criterion explains why. The arXiv version of \cite{BHHK}
 lists $1^{-1}2^63^{-2}4^{-5}5^{-2}$ with the pattern ${+}{+}{-}{-}{+}{-}{-}{+}{+}{+}{-}{-}$ of period $12$, and the
-exact coefficients follow this pattern for all $n\le32260$. Two terms of the expansion have almost the same rate: the
-term with $k=4$ has rate $\sqrt{151/5760}=0.16191\ldots$ and the term with $k=3$ has rate
-$\sqrt{113/4320}=0.16173\ldots$. On the classes $n\equiv5,7\pmod{12}$ they have opposite signs, and the slower term
-has the larger amplitude, by factors of about $1.50$ and $1.84$. So the slower term decides the sign until
+exact coefficients follow this pattern for all $n\le32260$. Two groups have almost the same rate: the group with
+$k=4$ has rate $\sqrt{151/5760}=0.16191\ldots$ and the group with $k=3$ has rate $\sqrt{113/4320}=0.16173\ldots$. On
+the classes $n\equiv5,7\pmod{12}$ their amplitudes have opposite signs, and the slower group has the larger
+amplitude, by factors of about $1.50$ and $1.84$. So the slower group decides the sign until
 $e^{4\pi(0.16191-0.16173)\sqrt N}$ exceeds these factors, that is, until $n$ is about $32000$ and $73000$. Indeed
 $a(32261)$ has the wrong sign, and $\sgn a(n)$ follows the pattern ${+}{+}{-}{-}$ of period $4$ for all $n\ge73184$
 (Proposition~\ref{prop:v1}).
@@ -87,46 +96,56 @@ growth at a fixed rate: if every term faster than some $\varepsilon>0$ cancels o
 $a(n)=O(N^ce^{4\pi\varepsilon\sqrt N})$ there, and only finitely many terms are faster than $\varepsilon$
 (Theorem~\ref{thm:dichotomy}). So on a class where $|a(n)|\ge e^{4\pi\delta\sqrt n}$ for some $\delta>0$, the signs
 are eventually periodic with an explicit threshold (Corollary~\ref{cor:lower}). At the other extreme, if $a(n)$ grows
-more slowly than every $e^{\eta\sqrt n}$ on a class, then the class is a holomorphic modular form and $a(n)$ grows at
-most polynomially (Proposition~\ref{prop:subexp}); the principal parts at the cusps decide whether this is the case,
-by an exact computation that needs a suitable subgroup of $\SL$. Whether anything lies in between, for some eta
-quotient, we do not know.
+more slowly than every $e^{\eta\sqrt n}$ on a class $n\equiv r'\pmod M$, then
+$\sum_{n\equiv r'}a(n)q^{n+\alpha}$ is a holomorphic modular form and $a(n)$ grows at most polynomially
+(Proposition~\ref{prop:subexp}); the principal parts at the cusps decide whether this is the case, by an exact
+computation that needs a suitable subgroup of $\SL$. We do not know whether, for some eta quotient, a class can lie
+between these two cases.
 
 Finally, the criterion does not need a conjectured period. Started from a single class, the algorithm finds the
 eventual pattern from the exponents alone (\S\ref{sec:census}) whenever every class it reaches has a main group or
-vanishes identically; otherwise it reports the classes of polynomial growth, and those it cannot decide. In this mode
-it finds the listed pattern of 441 of
-the 447 rows of Table~A.1 (the other six have classes of polynomial growth), and the true eventual pattern of each of
-the 18 false rows of the arXiv version. In a census of the $12896$ quotients with $d\le5$ and $\sum|e_d|\le8$
-(\S\ref{sec:censusdata}) it proves the eventual pattern of $10295$, among them all $7069$ of weight $w\le0$. It finds
+vanishes identically, and its finite searches (for the parameters of the dissection and for a suitable subgroup)
+succeed; otherwise it reports the classes of polynomial growth, and those it cannot decide. In this mode it finds the
+listed pattern of 441 of the 447 rows of Table~A.1 (the other six have classes of polynomial growth), and the true
+eventual pattern of each of the 18 false rows of the arXiv version. In a census of the $12896$ quotients with
+$d\le5$, $\sum|e_d|\le8$ and $\gcd\{d:e_d\ne0\}=1$ (\S\ref{sec:censusdata}) it proves the eventual pattern of $10295$, among them all $7069$ of weight $w\le0$. It finds
 $1291$ purely periodic quotients of period at least $2$, of which $1159$ are not in either table, and quotients such
 as $2^13^14^{-2}5^{-2}$, whose signs follow their pattern of period $5$ only from $n=15060$ on.
 
 \subsection{Method}
-Write $N=n+\alpha$. On each residue class $n\equiv r\pmod P$ the coefficients either vanish identically, or grow
-polynomially, or grow like $\exp(4\pi R\sqrt N)$ for some rate $R>0$. The three cases are treated separately.
+For the rows of Table~A.1, each residue class $n\equiv r\pmod P$, after refinement into subclasses where
+necessary, falls into one of three cases: the coefficients vanish identically, or grow polynomially, or grow like
+$\exp(4\pi R\sqrt N)$, up to a power of $N$, for some rate $R>0$. The three cases are treated separately.
 
-\emph{Exponential growth (\S\S\ref{sec:cusp}--\ref{sec:cert}).} This covers every class that does not vanish
-identically in 372 of the 375 rows (with \S\ref{sec:zero} for the vanishing classes of 50 of them, these 372 rows
-are complete), and the exponentially growing classes of two more. We use the circle method in a finite form: a Farey
+\emph{Exponential growth (\S\S\ref{sec:cusp}--\ref{sec:cert}).} This covers all classes that do not vanish
+identically in 372 of the 375 rows, which together with \S\ref{sec:zero} for the vanishing classes (in 50 of them)
+proves these rows, and the exponentially growing classes of two more. We use the circle method in a finite form: a Farey
 dissection of order $Q\asymp\sqrt N$, the transformation law of $\eta$ at every cusp, Hankel's loop integral for the
 Bessel function, and explicit bounds for everything that is discarded (Theorem~\ref{thm:dissection}). For one
 quotient of weight $2$ this was done in \cite[\S5]{BHHK}; we carry it out for every weight, including negative
 weight, where the Bessel order $w-1$ is negative. On each residue class the dominant contribution is a combination
-of Kloosterman-type sums attached to the cusps of the fastest rate. In many rows the fastest terms cancel exactly on
-some residue classes, and this is what makes the sign pattern periodic with a period larger than one. We decide such
-cancellations exactly, in cyclotomic fields, refining the residue classes where necessary until a nonvanishing main
-term is found (\S\ref{sec:cert}). The resulting inequalities are evaluated in ball arithmetic, and below the
+of Kloosterman-type sums of the fastest rate, and it depends on $n$ modulo their denominators $k$; this is one source
+of periodic sign patterns. In many rows the fastest terms also cancel exactly on some residue classes, and slower
+terms, with other denominators, then decide the sign there. We decide such cancellations exactly, in cyclotomic
+fields, refining the residue classes where necessary until a nonvanishing main group is found (\S\ref{sec:cert}). The resulting inequalities are evaluated in ball arithmetic, and below the
 threshold the signs are checked directly from the exact coefficients.
 
-\emph{Vanishing classes (\S\ref{sec:zero}).} If $s_r=0$, the series $G_r=\sum_{n\equiv r}a(n)q^{n+\alpha}$ is a
+\emph{Vanishing classes (\S\ref{sec:zero}).} If $s_r=0$, the series $G_r=\sum_{n\equiv r\ (P)}a(n)q^{n+\alpha}$ is a
 modular form on an explicit congruence subgroup. We show that it has no poles at any cusp, by an exact test of the
 principal parts, and then that it vanishes, by a valence-formula argument and a finite coefficient check.
 
 \emph{Polynomial growth (\S\ref{sec:holo}).} For $1^5 2^2 3^{-3}$ and $1^2 2^1 3^{-2} 4^2$ the classes
 $n\equiv 2\pmod 3$ are holomorphic modular forms that we identify exactly (Theorem~\ref{thm:formulas}). For
-$1^4 2^4 3^{-2}$, which is holomorphic at all cusps, we decompose $F(q^4)q$ into Hecke eigencomponents in
+$1^4 2^4 3^{-2}$, which has no principal term at any cusp, we decompose $F(q^4)q$ into Hecke eigencomponents in
 $M_3(\Gamma_0(144),\chi_{-4})$ and bound the cusp part with Deligne's theorem.
+
+\emph{Organisation.} \S\ref{sec:cusp} gives the expansions at the cusps, \S\ref{sec:circle} the finite dissection,
+\S\ref{sec:bessel} bounds for Bessel functions, and \S\ref{sec:cert} the sign criterion, its certificate and the
+dichotomy. \S\ref{sec:zero} treats the vanishing classes and the classes of polynomial growth, and \S\ref{sec:holo}
+the three rows with such classes. \S\ref{sec:computations} lists the computations, proves Theorem~\ref{thm:main} and
+settles the rows of the arXiv version; \S\ref{sec:census} describes discovery mode and the census, and
+\S\ref{sec:remarks} contains remarks and open questions. The appendix lists the 375 rows and the 72 rows of
+\cite{JYZ} with the method and threshold of each proof.
 
 \subsection{Related work}
 Asymptotic formulas for the coefficients of general eta quotients go back to Zuckerman's exact formula for weight
@@ -134,17 +153,18 @@ $w\le0$ \cite{Zuckerman}. Sussman \cite{Sussman} gave Rademacher-type series for
 Barquero-Sanchez, De Rasis, Sirolli and Villegas-Morales \cite{BDSV} gave explicit bounds for their tails, also in
 negative weight. For weight $w\ge0$, Chern \cite{Chern} proved an asymptotic formula with a finite Bessel sum and an
 error term $O(\cdot)$ whose constant depends on the exponents, under a condition on the cusps; he remarks that an
-explicit error bound would be needed to determine signs. None of these works treats the cancellation of the leading
-terms, which is the main source of periodic sign patterns: \cite[Prop.~3.1]{Sussman} assumes that the leading
-combination of Kloosterman-type sums does not vanish.
+explicit error bound would be needed to determine signs. To our knowledge, none of these works treats the
+cancellation of the leading terms, which many of the periodic sign patterns require: \cite[Prop.~3.1]{Sussman}
+assumes that the leading combination of Kloosterman-type sums does not vanish.
 
 Sign patterns have been proved by the circle method with explicit constants for individual quotients: by Bringmann,
 Han, Heim and Kane for their three theorems \cite[\S\S3--5]{BHHK}, the third by a finite Farey dissection in weight~2;
 by Kane and Sharma \cite{KS} for $1^1 2^{-2}3^{-3}$; and, for products of weight $0$, by Wang \cite{Wang}, He and
 Li \cite{HeLi} and Padhi \cite{Padhi}. Padhi uses exact cyclotomic zero tests and ball arithmetic, as we do, for four
 specific products. Banerjee, Bringmann, Heim and Kane \cite{BBHK} determine eventual sign patterns of two families of
-theta quotients through their dominant cusps; according to their abstract, the results were formalized and verified
-in Lean. See also Kim \cite{Kim}. Jin, Yao and Zhou \cite{JYZ} proved their
+theta quotients through their dominant cusps; their abstract states that the results were formalized and verified
+in Lean. Kim \cite{Kim} studied the periodicity of the signs of the coefficients of eta quotients. Jin, Yao and Zhou
+\cite{JYZ} proved their
 72 rows by $q$-series dissections and coefficientwise positivity, without the circle method and without computer
 verification. The proofs of \cite{HHMWXY} and \cite{BHHKhol} rest on explicit identities and on modular forms.
 
@@ -166,16 +186,21 @@ principal parts at cusps, and of multiplier characters on generators;
 No floating-point computation enters a proof. Every statement that depends on a computation refers to a numbered
 \emph{Computation}, which says what is computed, by which program, and where its output is recorded; Table~\ref{tab:comp}
 in \S\ref{sec:computations} collects them. All other statements are proved in the text or cited. Sections
-\ref{sec:cusp}--\ref{sec:computations} contain no conjectural statements; heuristic remarks and open questions are
+\ref{sec:cusp}--\ref{sec:census} contain no conjectural statements; heuristic remarks and open questions are
 confined to \S\ref{sec:remarks}. The programs, their outputs and a driver that reruns everything are available in a
-public GitHub repository, archived on Zenodo [TODO: repository URL and Zenodo DOI, once created].
+public GitHub repository, archived on Zenodo \cite{repo}.
 
 \paragraph{Use of an AI system.} The proofs, the programs and the text of this paper were developed with
-substantial assistance from Claude, an AI system made by Anthropic, used through the Claude Code software. This
-includes the method of \S\S\ref{sec:circle}--\ref{sec:cert}, the treatment of the vanishing residue
-classes and of the rows of \S\ref{sec:holo}, all programs, and the drafting of the text. The proofs and computations
-were checked by several separate reviews, each done by a new instance of the same system without access to the
-earlier conclusions, among them a referee-style reading of the complete paper; their findings and the corrections
-made are recorded with the programs. The author directed the project and is responsible for the content of the
-paper.
-% TODO (author): once a human expert has read Secs. 3-5 and 7.3, say so here.
+substantial assistance from Claude, an AI system made by Anthropic, used through the Claude Code software
+[TODO (author): model names and versions, and the period of use]. This includes the method of
+\S\S\ref{sec:circle}--\ref{sec:cert}, the treatment of the vanishing residue classes and of the rows of
+\S\ref{sec:holo}, all programs, and the drafting of the text. The proofs and computations were checked by several
+separate reviews, each done by a new instance of the same AI system without access to the earlier conclusions, among
+them referee-style readings of the complete paper and a check of the main computations by separately written
+programs.
+These reviews are not a verification by a human expert. Their findings and the corrections made are recorded in the
+repository \cite{repo} (in \script{proofs/review\_findings.md} and the folders \script{review\_*}).
+[TODO (author): state what the author has checked personally.] The author directed the project and is responsible
+for the content of the paper.
+% TODO (author): once a human expert has read Secs. 3-5 and 7.3, say so here. Journals usually also want a separate
+% AI-use declaration in the submission form.

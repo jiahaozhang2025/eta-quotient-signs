@@ -70,6 +70,19 @@ Round 8 (2026-12-08, later) added the steps `discover` and `census`.
   the column `seconds`, and the step was rerun: PASS (`run_2026-12-08_round8_census_rerun.txt`). That run took
   2263 s on 8 processes, against 1033 s for the recorded run, because the machine was busier.
 
+Round 9 (2026-12-08, pre-submission read) changed `discover.py` and the census data:
+- `discover.py` now stores the full pattern. Before, a pattern of period > 120 was stored as `(length p)`.
+- The summarizer in `batch_discover.py` counts patterns with a 0 from the `classes` column, not from the pattern string.
+- In the census exactly one quotient, `1^1 2^4 4^-2 5^-1` (period 200), has period > 120. It was recomputed with the
+  new `discover.py`: every field except `pattern` and `seconds` equals the recorded row. Its line in `census_S8.csv`
+  was patched to the full pattern.
+- `census_S8_summary.log` was regenerated with `batch_discover.py census 8 --summary`. Only the zero-pattern count
+  changed (197 → 196). The same line of `census_S8.log` was patched by hand.
+- `run_all.py --steps discover` PASS (39 s) with the new code; `discover_table.csv` has no period > 15. The `census`
+  step was **not** rerun after this change (about 20–40 min). A rerun should reproduce the patched files.
+- Table `tab:comp` now gives the step times of the recorded `run_all.py` runs. `census` uses the 1046 s run, whose
+  outputs matched.
+
 Times vary with machine load: earlier runs of the same programs, made alongside other jobs, took up to three times
 longer.
 
