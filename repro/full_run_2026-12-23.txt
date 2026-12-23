@@ -1,0 +1,78 @@
+Reproduction on 2026-12-23
+==========================
+
+All 15 steps of python -P repro/run_all.py passed. The five groups below
+ran concurrently in separate work directories with --workers 5 for the CRT step.
+When a prerequisite ran in a separate group, the driver used the recorded input.
+The signs, zero and v1 steps independently regenerated those inputs.
+
+  --steps signs,zero,holo_cert,holo_identity,row144,row144_data,verify_indep,exact_ext
+  --steps cert_pos,cert_neg,dump
+  --steps exact_crt
+  --steps v1,discover
+  --steps census
+
+For the census only, a temporary copy of batch_discover.py scheduled the
+longest previously timed tasks first with 20 workers and chunks of one.
+The mathematical routines, inputs and comparisons were unchanged. All 12896
+quotients were recomputed. The driver compares the discovery and census CSVs
+without row order or elapsed times. The repository uses the default schedule.
+
+versions: python 3.13.7, flint 0.9.0, mpmath 1.3.0, numpy 2.3.2, FLINT 3.6.0
+
+signs          PASS       97s  data/rows_v2025_10000.csv, data/check_signs_10000.log   [Comp. comp:exact (a): the exact sign check used by the proofs]
+zero           PASS      145s  data/zero_proofs.csv, .log   [Comp. comp:zero, Prop. prop:zero]
+cert_pos       PASS       63s  data/certify_w_pos.csv, .log   [Comp. comp:cert (w >= 0), Thm. thm:cert]
+cert_neg       PASS      182s  data/certify_w_neg_finite.csv, .log   [Comp. comp:cert (w < 0), Thm. thm:cert]
+holo_cert      PASS        1s  data/certify_pos_holo_rows.log   [Comp. comp:cert (two rows of Sec. 7)]
+holo_identity  PASS       31s  data/holo_identity.log   [Comps. comp:holo1, comp:holo2]
+row144         PASS       53s  data/holo_row144.log   [Comp. comp:row144, Thm. thm:row144]
+row144_data    PASS       51s  data/holo_row144_components.log   [Comp. comp:row144, Table tab:row144]
+exact_crt      PASS      265s  data/exact_crt_all_*.log (per-row lines)   [Comp. comp:exact (b), cross-check]
+verify_indep   PASS       41s  data/verify_indep_1000.log   [Comp. comp:exact (c), cross-check]
+exact_ext      PASS        8s  data/exact_check_ext.log   [Comp. comp:exact (extra check)]
+dump           PASS      199s  repro/certificates/rows.csv, subclasses.csv   [Comp. comp:cert (per-leaf certificates)]
+v1             PASS      258s  data/v1_removed.csv, .log   [Comp. comp:v1, Prop. prop:v1]
+discover       PASS       47s  data/discover_table.csv, .log   [Comp. comp:discover, Prop. prop:discover]
+census         PASS      453s  data/census_S8.csv, .log, census_S8_summary.log, census_S8_unlisted_periodic.csv   [Comp. comp:discover, census of Sec. sec:census]
+
+RESULT: PASS
+
+Additional checks
+=================
+
+python -P repro/check_regressions.py -v
+
+test_integer_cutoff (__main__.RegressionTests.test_integer_cutoff) ... ok
+test_level_seven (__main__.RegressionTests.test_level_seven) ... ok
+test_v1_patterns (__main__.RegressionTests.test_v1_patterns) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.547s
+
+OK
+1^4 3^-3                   +0+ -> +-+   a(1) = -4
+1^4 2^-1 3^-2              +0+ -> +-+   a(1) = -4
+1^3 2^-2 3^-3              +0+ -> +-+   a(1) = -3
+1^3 2^-1 3^-2              +0+ -> +-+   a(1) = -3
+1^4 3^-2 4^2               +0+ -> +-+   a(1) = -4
+1^4 3^-2 4^3               +0+ -> +-+   a(1) = -4
+1^4 3^-3 4^4               +0+ -> +-+   a(1) = -4
+1^4 2^-2 3^-3              +0+ -> +-+   a(1) = -4
+1^4 3^-2 4^1               +0+ -> +-+   a(1) = -4
+1^3 3^-2                   +0- -> +-0   a(1) = -3
+1^1 2^-1 3^-2 4^1          +0- -> +-0   a(1) = -1
+1^2 2^-1 3^-2              +0- -> +-0   a(1) = -2
+1^-1 2^1 3^3 4^-4 5^-2     +++0 -> +++-   a(3) = -1
+1^-1 3^4 4^-3 5^1          +++0 -> +++-   a(3) = -1
+1^-1 2^1 3^3 4^-3          +++0 -> +++-   a(3) = -1
+1^-3 2^8 4^-5 5^-1         +++0 -> +++-   a(3) = -2
+1^-3 2^8 3^1 4^-7          +++0 -> +++-   a(3) = -3
+1^-1 2^4 4^-2 5^-3         ++00+ -> ++--+   a(2) = -2
+
+A separate 320-bit computation using verify_independent/taskB_certificates.py
+with --prec 320 --mu-min nonzero_c --workers 4 --tag recheck passed on all
+3168 leaves of 443 rows. The remaining four rows have separate proofs.
+Both source tables were checked against the rendered PDFs, pp. 19-23.
+The 18 counterexamples above and 18 among the 21 omitted quotients
+give 36 incorrect patterns in arXiv:2409.07164v1.

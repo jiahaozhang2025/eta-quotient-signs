@@ -12,7 +12,7 @@ license:
   - MIT
   - CC-BY-4.0
 repository-code: "https://github.com/jiahaozhang2025/eta-quotient-signs"
-doi: 10.5281/zenodo.25024136
+# Reserved until the record is published. doi: 10.5281/zenodo.25024136
 keywords:
   - eta quotients
   - sign patterns

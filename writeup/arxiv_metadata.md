@@ -27,25 +27,22 @@ match `arxiv_test/paper.pdf`.
 | Cross-lists | none needed |
 | Title | `Effective sign criteria for eta quotients and the conjectures of Bringmann, Han, Heim and Kane` |
 | Authors | `Jiahao Zhang` |
-| Comments | `40 pages; the tables of all rows (11 pages) are an ancillary file. Programs and data: https://github.com/jiahaozhang2025/eta-quotient-signs, doi:10.5281/zenodo.25024136` |
+| Comments | `40 pages with an 11-page ancillary file of tables. Programs and data at https://github.com/jiahaozhang2025/eta-quotient-signs` |
 | MSC class | `11F20 (Primary) 11F30, 11P55, 11P82, 11Y35 (Secondary)` |
 | ACM class, Journal reference, DOI, Report number | leave empty |
-
-The repository link and the DOI in Comments work only once the repository and the Zenodo record are public. The plan
-is to make them public when the paper is announced (`NOTES.md`, "Release plan", step 5).
 
 ## Abstract
 
 Paste the text between the lines. It is the paper's abstract with LaTeX line breaks removed. arXiv shows `$...$`
 as mathematics. A line that starts with spaces starts a new paragraph.
 
-The text is 1912 characters, and arXiv allows 1920. If the form says it is too long, delete the two spaces at the
-start of paragraphs 2 and 3 and join everything into one paragraph. That gives 1908 characters.
+The abstract contains 1879 characters including paragraph breaks and indentation.
 
 ---
 Bringmann, Han, Heim and Kane listed 447 eta quotients $\prod_{d\le 5}(q^d;q^d)_\infty^{e_d}$ whose Fourier coefficients appear to have purely periodic signs (Table A.1 of their paper in the International Journal of Number Theory). Jin, Yao and Zhou proved 72 of these patterns, and three more follow from earlier theorems. We prove the remaining 372, give new proofs of those three, and give independent proofs of 69 of the 72.
-  The main tool is a sign criterion, with an explicit threshold, for the coefficients of an arbitrary eta quotient on a residue class. It rests on a finite Farey dissection with explicit error terms in every weight. The dominant term on each class is selected by exact arithmetic in cyclotomic fields, which also detects cancellation among the fastest-growing terms, and all inequalities are certified in ball arithmetic. Classes on which the coefficients vanish identically are handled by a valence bound. Three of the rows not proved by Jin, Yao and Zhou have classes of polynomial growth; we settle them by identities with Eisenstein series and with $\theta^3$, and by a Hecke decomposition with Deligne's bound.
-  On a class where all terms above a given rate cancel, the coefficients are smaller by a corresponding exponential factor, and if they are subexponential they grow at most polynomially, which the principal parts at the cusps decide. Run without a conjectured period, the criterion finds the eventual sign pattern of an eta quotient from its exponents alone, with a proved threshold, whenever every residue class it reaches has a dominant term or vanishes identically and its finite searches succeed. We use this to determine the eventual patterns of the 18 rows that are false as listed in the arXiv version of the table, and in a census of the 12896 quotients with $d\le5$, $\sum_d|e_d|\le8$ and $\gcd\{d:e_d\ne0\}=1$, where it proves the eventual pattern of 10295.
+  The main tool is a sign criterion, with an explicit threshold, for the coefficients of an arbitrary eta quotient on a residue class. It rests on a finite Farey dissection with explicit error terms in every weight. The dominant term on each class is selected by exact arithmetic in cyclotomic fields, which also detects cancellation among the fastest-growing terms, and all inequalities are certified in ball arithmetic. Classes on which the coefficients vanish identically are handled by a valence bound. Three of the rows not proved by Jin, Yao and Zhou have classes of polynomial growth. We settle them by identities with Eisenstein series and with $\theta^3$, and by a Hecke decomposition with Deligne's bound.
+  Cancellation of all terms above a given rate yields a corresponding exponential saving. Subexponential growth on a class implies polynomial growth and can be detected from the principal parts at the cusps. Given only the exponents, the criterion gives an eventual pattern and a threshold if its finite searches succeed and every class it reaches has a dominant term or vanishes identically.
+  Of the 468 patterns in arXiv:2409.07164v1, 36 fail. The revision corrects 18 and omits the other 18 along with three valid cases. We determine the eventual patterns of all 21 omitted quotients. In a census of 12896 quotients with $d\le5$, $1\le\sum_d|e_d|\le8$ and $\gcd\{d:e_d\ne0\}=1$, the criterion proves the eventual pattern of 10295.
 ---
 
 ## Before you submit

@@ -86,7 +86,7 @@ def main():
                      f"{n0} & {EARLIER.get(row, '')} \\\\")
     assert len(lines) == 375
     head = r"""\begin{longtable}{rlrlrlcrl}
-\caption{The 375 rows of Table~A.1 of \cite{BHHK} not proved in \cite{JYZ}, numbered in the order of that table,
+\caption{The 375 rows of Table~A.1 of \cite{BHHK} not proved in \cite{JYZ}, numbered in the order of \script{predict\_v2025.csv},
 with the period, the pattern and the weight $w$. Method: P, N = Theorem~\ref{P-thm:cert} (for $w\ge0$, resp.\ $w<0$),
 with the dissection parameters $(r,s)$ of Theorem~\ref{P-thm:dissection}; Z = vanishing classes
 (Proposition~\ref{P-prop:zero}); H = classes of polynomial growth (\S\ref{P-sec:holo}). $n_0$: the analytic argument

@@ -180,8 +180,9 @@ def discover(s, verbose=False):
     w = Fr(sum(e for _, e in row), 2)
     alpha = Fr(sum(d * e for d, e in row), 24)
     res = {"row": s, "weight": str(w), "alpha": str(alpha)}
-    if not any(zp.principal_terms(row, g) for g in range(1, 61) if 60 % g == 0):
-        # no principal term at any cusp (principal values depend on k only through gcd(k, L), L | 60)
+    level = lcm(*(d for d, _ in row))
+    if not any(zp.principal_terms(row, g) for g in range(1, level + 1) if level % g == 0):
+        # Principal values depend on k only through gcd(k, level).
         k, note = holo_test(s, 1, 0, alpha, w)
         res.update(leaves=1, Mstar=1, period=1, pattern=k if k != "Z" else "0", n1=0, rs="", classes=f"{k}:1",
                    exact_to="", first_violation="", last_violation="", status="no principal terms",

@@ -16,8 +16,29 @@ outputs with the recorded ones in `data/` and `repro/certificates/`.
 python -m pip install -r repro/requirements.txt
 ```
 
-No other packages are needed. All programs are plain Python files in `scripts/`, plus
+No other packages are needed. The driver uses the programs in `scripts/`, plus
 `review_neg_finite/exact_crt.py` and `repro/dump_certificates.py`.
+
+## Regression checks
+
+Run `python -P repro/check_regressions.py -v` from the repository root. This short check complements
+the 15 steps of `run_all.py`.
+
+- **Original patterns (§8.5).** [v1_patterns.csv](../data/v1_patterns.csv) records the quotient, printed
+  pattern and page in [Table 1 of arXiv:2409.07164v1](https://arxiv.org/pdf/2409.07164v1#page=19), pp. 19–23.
+  We used the positions of the entries between the printed rules to assign headers. The script compares all
+  468 rows with [the revised table](https://irma.math.unistra.fr/~guoniu/papers/p122signch.pdf#page=19)
+  as transcribed in `predict_v2025.csv`. It computes the first disagreeing coefficient for each of the 18
+  retained rows with a different pattern. It also checks the assignments and failure count for the 21 omitted
+  rows against `v1_removed.csv`. The `signs` and `v1` steps rerun the full coefficient checks for the two sets.
+- **Cusp search (§9.1).** For `1^1 7^-1` only the divisor 7 of the input level gives a principal term.
+  Discovery must return period 7, pattern `+--00+0` and last exception 12.
+- **Cutoff (§5).** Both weight regimes require a positive integer `K0`. For `1^1 2^-4` the term with
+  denominator 2 has squared rate 7/96, exceeding 1/24 for denominator 1. A fractional cutoff of 7/4
+  would omit the faster term while using an invalid lower bound of 11/4 on its denominator.
+
+The [2026-12-23 rerun](full_run_2026-12-23.txt) covers these tests and all 15 driver steps, including
+the complete census after the round 9 changes.
 
 ## Running
 
@@ -79,7 +100,7 @@ Round 9 (2026-12-08, pre-submission read) changed `discover.py` and the census d
 - `census_S8_summary.log` was regenerated with `batch_discover.py census 8 --summary`. Only the zero-pattern count
   changed (197 → 196). The same line of `census_S8.log` was patched by hand.
 - `run_all.py --steps discover` PASS (39 s) with the new code; `discover_table.csv` has no period > 15. The `census`
-  step was **not** rerun after this change (about 20–40 min). A rerun should reproduce the patched files.
+  step was deferred at the time. The 2026-12-23 rerun reproduced the patched files.
 - Table `tab:comp` now gives the step times of the recorded `run_all.py` runs. `census` uses the 1046 s run, whose
   outputs matched.
 
@@ -111,7 +132,7 @@ reruns the computation.
 | census of §sec:census (12896 quotients) | Comp. comp:discover | `batch_discover.py census 8` → `discover.py`; summary by `batch_discover.py census 8 --summary` | `census_S8.csv`, `.log`, `census_S8_summary.log`, `census_S8_unlisted_periodic.csv` | `census` |
 | extra check, not needed for a proof: 1^3 2^2 3^-6 4^-9 5^-5 to n = 32768 | Comp. comp:exact, remark | `exact_check_ext.py` | `exact_check_ext.log` | `exact_ext` |
 
-The tables in the appendix and Table tab:v1 are generated from these CSVs by `writeup/make_tables.py`:
+The supplementary tables and Table tab:v1 are generated from these CSVs by `writeup/make_tables.py`:
 
 ```
 cd writeup

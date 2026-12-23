@@ -13,8 +13,8 @@ Bringmann, Han, Heim and Kane \cite{BHHK} proved that the signs of $a(n)$ are pu
 quotients, and in their Appendix~A (Table~A.1 of the journal version) they listed 447 quotients with $d\le5$ for
 which the sequence $\sgn a(n)$ appears to be purely periodic. For each quotient the table gives a period $P$ and a
 pattern $(s_0,\dots,s_{P-1})\in\{+,-,0\}^P$, verified numerically up to $q^{200000}$. (The arXiv version
-\cite{BHHK} has a table of 468 rows. Of the 21 rows not in Table~A.1, 18 are false as listed there and three are
-true; see Proposition~\ref{prop:v1}.)
+\cite{BHHKv1} lists 468 quotients. The revision omits 21 and changes 18 patterns of retained quotients.
+In total, 36 of the original patterns fail, as shown in \S\ref{sec:v1}.)
 
 Jin, Yao and Zhou \cite{JYZ} proved 72 of the 447 patterns. Ten of these had been proved before: $1^1 2^{-2}3^{-3}$
 by Kane and Sharma \cite{KS}; $1^3 2^{-2}3^3$, $1^4 2^2 4^{-2}$ and $1^4 2^4 4^{-3}$ by Bringmann, Han, Heim and Kane
@@ -107,7 +107,7 @@ eventual pattern from the exponents alone (\S\ref{sec:census}) whenever every cl
 vanishes identically, and its finite searches (for the parameters of the dissection and for a suitable subgroup)
 succeed; otherwise it reports the classes of polynomial growth, and those it cannot decide. In this mode it finds the
 listed pattern of 441 of the 447 rows of Table~A.1 (the other six have classes of polynomial growth), and the true
-eventual pattern of each of the 18 false rows of the arXiv version. In a census of the $12896$ quotients with
+eventual patterns of all 21 quotients omitted from the revised table. In a census of the $12896$ quotients with
 $d\le5$, $\sum|e_d|\le8$ and $\gcd\{d:e_d\ne0\}=1$ (\S\ref{sec:censusdata}) it proves the eventual pattern of $10295$, among them all $7069$ of weight $w\le0$. It finds
 $1291$ purely periodic quotients of period at least $2$, of which $1159$ are not in either table, and quotients such
 as $2^13^14^{-2}5^{-2}$, whose signs follow their pattern of period $5$ only from $n=15060$ on.
@@ -188,15 +188,16 @@ No floating-point computation enters a proof. Every statement that depends on a 
 in \S\ref{sec:computations} collects them. All other statements are proved in the text or cited. Sections
 \ref{sec:cusp}--\ref{sec:census} contain no conjectural statements; heuristic remarks and open questions are
 confined to \S\ref{sec:remarks}. The programs, their outputs and a driver that reruns everything are available in a
-public GitHub repository, archived on Zenodo \cite{repo}.
+public GitHub repository \cite{repo}.
 
-\paragraph{Use of an AI system.} The proofs, the programs and the text of this paper were developed with
+\paragraph{Use of AI systems.} The proofs, the programs and the text of this paper were developed with
 substantial assistance from the AI system Claude (Anthropic). This includes the method of
 \S\S\ref{sec:circle}--\ref{sec:cert}, the treatment of the vanishing residue classes and of the rows of
-\S\ref{sec:holo}, all programs, and the drafting of the text. The proofs and computations were checked by several
+\S\ref{sec:holo}, the original programs and the drafting of the text. The proofs and computations were checked by several
 separate reviews, each done by a new instance of the same AI system without access to the earlier conclusions, among
 them referee-style readings of the complete paper and a check of the main computations by separately written
-programs.
+programs. A further review with Codex (OpenAI) checked the two versions of the table, revised the
+manuscript and code, and reran the computations.
 These reviews are not a verification by a human expert. Their findings and the corrections made are recorded in the
 repository \cite{repo} (in \script{proofs/review\_findings.md} and the folders \script{review\_*}).
 The author directed the project and is responsible for the content of the paper.

@@ -32,7 +32,7 @@ Usage: python -P certify.py "row" "pattern" [K0]
 import sys
 from fractions import Fraction as Fr
 from functools import lru_cache
-from math import gcd, lcm
+from math import gcd, isqrt, lcm
 from pathlib import Path
 
 import flint
@@ -105,7 +105,7 @@ def sqrt_cyclo(m):
     """sqrt(m) (m squarefree >= 1) as (dict exponent -> rational coefficient, modulus M): sum c_e zeta_M^e.
     Odd p: Gauss sum g_p = sum (a/p) zeta_p^a = sqrt(p) if p = 1 (mod 4), i sqrt(p) if p = 3 (mod 4)
     (Gauss's sign theorem); sqrt(2) = zeta_8 + zeta_8^(-1)."""
-    ps = [p for p in range(2, m + 1) if m % p == 0 and all(p % q for q in range(2, int(p ** 0.5) + 1))]
+    ps = [p for p in range(2, m + 1) if m % p == 0 and all(p % q for q in range(2, isqrt(p) + 1))]
     M = 4
     for p in ps:
         M = lcm(M, 8 if p == 2 else p)
@@ -153,6 +153,8 @@ def cyclo_is_zero(terms):
 
 class Row:
     def __init__(self, s, K0=60):
+        if isinstance(K0, bool) or not isinstance(K0, int) or K0 < 1:
+            raise ValueError("K0 must be a positive integer")
         self.s = s
         self.row = parse_row(s)
         self.w = Fr(sum(e for _, e in self.row), 2)

@@ -47,9 +47,10 @@ NEX = 250000  # exact a(n) for n <= NEX
 
 
 def primes_upto(n):
+    from math import isqrt
     s = bytearray([1]) * (n + 1)
     s[0:2] = b"\x00\x00"
-    for i in range(2, int(n ** 0.5) + 1):
+    for i in range(2, isqrt(n) + 1):
         if s[i]:
             s[i * i::i] = bytearray(len(s[i * i::i]))
     return [i for i in range(n + 1) if s[i]]
@@ -238,7 +239,7 @@ def main():
     mu144 = 144 * Fr(3, 2) * Fr(4, 3)
     assert BCOEF >= K_WT * mu144 / 12, "BCOEF below the Sturm bound of Gamma0(144)"
     mu864 = 864 * Fr(3, 2) * Fr(4, 3)
-    assert PMAX + 1 >= K_WT * mu864 / 12 and all(p > PMAX for p in primes_upto(int(K_WT * mu864 / 12)) if p > PMAX),         "PMAX below the Sturm bound of the depleted level 864"
+    assert max(primes_upto(int(K_WT * mu864 / 12))) <= PMAX, "PMAX below the largest prime needed at level 864"
     assert all(144 % dl == 0 for dl, _ in row)
     assert sum(dl * e for dl, e in row) % 24 == 0 and sum((144 // dl) * e for dl, e in row) % 24 == 0
     assert sum(e for _, e in row) == 2 * K_WT

@@ -19,8 +19,13 @@ only on n mod P, with a listed pattern. This is Table A.1 of their paper.
   class. It rests on a finite Farey dissection with explicit error terms. Exact arithmetic in cyclotomic fields picks
   the dominant term, and all inequalities are certified in ball arithmetic.
 - Run without a conjectured period, the same criterion finds the eventual sign pattern of an eta quotient from its
-  exponents alone. The repository applies it to the 18 rows that are false as printed in the arXiv version of the
-  table, and to a census of 12896 quotients.
+  exponents alone when its searches succeed and every class has a dominant term or vanishes identically.
+  This gives the eventual patterns of all 21 quotients omitted from the revision and 10295 of the 12896 in the census.
+
+Of the 468 patterns in [arXiv v1](https://arxiv.org/pdf/2409.07164v1#page=19), 36 fail. The
+[revised table](https://irma.math.unistra.fr/~guoniu/papers/p122signch.pdf#page=19) corrects 18 and omits
+the other 18 along with three valid cases. See [§8.5 of the paper](writeup/paper.pdf#page=32) and the
+[reproduction instructions](repro/README.md#regression-checks).
 
 A row is written `1^a 2^b 3^c 4^d 5^e` for f₁^a f₂^b f₃^c f₄^d f₅^e, with f_d = (q^d; q^d)_∞.
 
@@ -35,6 +40,7 @@ python -m pip install -r repro/requirements.txt
 From the repository root:
 
 ```
+python -P repro/check_regressions.py -v  # table comparison, level 7 and the cutoff
 python -P repro/run_all.py --list      # the steps and what each one supports in the paper
 python -P repro/run_all.py --quick     # 7 steps, about 7 minutes
 python -P repro/run_all.py             # everything (15 steps), about 38 minutes
@@ -42,7 +48,7 @@ python -P repro/run_all.py             # everything (15 steps), about 38 minutes
 
 The driver reruns each step in a new folder `repro/rerun/<timestamp>/` and compares the outputs with the recorded
 ones. `repro/README.md` maps each statement of the paper to its program, its recorded output and its driver step. The
-recorded full run is `repro/full_run_2026-12-08.txt` (PASS).
+[latest verification record](repro/full_run_2026-12-23.txt) covers all 15 steps and the three regression tests.
 
 ## Layout
 
@@ -83,11 +89,12 @@ Every part of the proofs was checked by separate reviews. `proofs/review_finding
 was done about it. The `review_*` folders and `verify_independent/` hold the reviewers' own programs and reports.
 These reviews were done by AI agents (see below), not by human experts.
 
-## Use of an AI system
+## Use of AI systems
 
 The proofs, the programs and the text of the paper were developed with substantial assistance from the AI system
-Claude (Anthropic). The reviews were done by new instances of the same system. The author directed the project and is
-responsible for its content.
+Claude (Anthropic). Separate instances reviewed that work. A further review with Codex (OpenAI) checked the two
+versions of the table, revised the manuscript and code, and reran the computations. The author directed the project
+and is responsible for its content.
 
 ## Licence
 
@@ -97,5 +104,4 @@ responsible for its content.
 
 ## Citation
 
-See `CITATION.cff`. The repository is archived on Zenodo with DOI
-[10.5281/zenodo.25024136](https://doi.org/10.5281/zenodo.25024136) (registered when the record is published).
+See `CITATION.cff`. The Zenodo DOI 10.5281/zenodo.25024136 is reserved for publication.

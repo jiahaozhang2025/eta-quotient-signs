@@ -336,3 +336,18 @@ A and B wrote their own scripts and reran parts of the computations independentl
 - `repro/run_all.py --steps discover`: PASS.
 - The census step was not rerun after the `discover.py` change. Only the one row with period > 120 changes, and it
   was recomputed with the new code; the summary was regenerated from the CSV.
+
+## Table comparison, discovery and cutoff review (2026-12-23)
+
+- The earlier count of 18 failures covered the 21 omitted quotients. Comparing the printed headers of all
+  468 original rows reveals 18 more failures among the 447 retained quotients. All were corrected in the
+  revised table. Section 8.5 and `data/v1_patterns.csv` record the comparison.
+- The preliminary search in `scripts/discover.py` used divisors of 60. This suffices for the tables and
+  census, where all indices divide 60, but missed the principal term for `1^1 7^-1`. The search now uses
+  the divisors of the least common multiple of the input indices.
+- The estimate for denominators beyond the cutoff uses k ≥ K₀ + 1. Section 5 and the common certificate
+  constructor now require K₀ to be a positive integer. The recorded calculations use integer cutoffs.
+- The prime checks now use integer square roots. The level-864 calculation checks that the prime range
+  covers every prime up to the Sturm bound.
+
+See [the regression checks](../repro/README.md#regression-checks) and [rerun record](../repro/full_run_2026-12-23.txt).

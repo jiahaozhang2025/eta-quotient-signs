@@ -1,8 +1,8 @@
 \section{A sign criterion and its certificate}\label{sec:cert}
 
 \subsection{Rates, groups and amplitudes}
-Fix $K_0\ge1$. Let $\mathcal T$ be the set of pairs $(k,t)$ with $1\le k\le K_0$ and $t$ principal at $k$ with
-$c_t\ne0$. The \emph{rate} of $(k,t)$ is $R_{k,t}=\sqrt{\mu_t(k)}/k$; by Lemma~\ref{lem:besselall} its term in
+Throughout this section $K_0$ is a positive integer. Let $\mathcal T$ be the set of pairs $(k,t)$ with
+$1\le k\le K_0$ and $t$ principal at $k$ with $c_t\ne0$. The \emph{rate} of $(k,t)$ is $R_{k,t}=\sqrt{\mu_t(k)}/k$; by Lemma~\ref{lem:besselall} its term in
 \eqref{eq:dissection} has size about $\exp(4\pi R_{k,t}\sqrt N)$. A \emph{group} is a maximal subset of $\mathcal T$ of
 equal rate; we list the groups as $\cG_1,\cG_2,\dots$ in order of decreasing rate. For a group $\cG$ of rate $R$
 the terms of $\cG$ in \eqref{eq:dissection} add up to
@@ -95,8 +95,9 @@ $\Lambda_{\cG'}(r')=0$;
 \item[(H3)] $\lambda_\mu:=\sqrt\mu/((K_0+1)R)<1$ for every principal value $\mu=\mu_t(g)$, $g\mid L$.
 \end{itemize}
 By Lemma~\ref{lem:refine} they hold for every leaf with a main group, except (H3), which is checked separately.
-Since $\mu_t(g)\le\mu_0(g)$ and $c_0=1$ (\S\ref{sec:cusp}), it suffices to check (H3) for the terms with $c_t\ne0$. By
-(H3), every principal term with $k>K_0$ is slower than $\cG$. Put
+Since $\mu_t(g)\le\mu_0(g)$ and $c_0=1$ (\S\ref{sec:cusp}), it suffices to check (H3) for the terms with $c_t\ne0$.
+Since $k$ and $K_0$ are integers, $k>K_0$ implies $k\ge K_0+1$. Thus by (H3) every such principal term
+has rate $\sqrt{\mu}/k\le\sqrt{\mu}/(K_0+1)<R$. Put
 \[
   \kreq=\max\bigl\{k:\ (k,t)\in\cG\ \text{or}\ (k,t)\in\cG'_\cL\ \text{for a group $\cG'$ faster than $\cG$}\bigr\}.
 \]
@@ -172,7 +173,7 @@ $|a(n)-N^{-\nu/2}\Lambda I_{w-1}(x)|\le N^{-\nu/2}|\Lambda|f(x)\Phi(x)<N^{-\nu/2
 
 \subsection{The criterion}
 \begin{theorem}\label{thm:criterion}
-Let $F=\prod_d(q^d;q^d)_\infty^{e_d}$ be any eta quotient, $K_0\ge1$, $\cL=\{n\equiv r'\pmod M\}$ a residue class
+Let $F=\prod_d(q^d;q^d)_\infty^{e_d}$ be any eta quotient, $K_0\in\Z_{\ge1}$, $\cL=\{n\equiv r'\pmod M\}$ a residue class
 and $\cG$ a group of rate $R>0$ satisfying (H1)--(H3). Then:
 \begin{enumerate}
 \item[(a)] as $n\to\infty$ in $\cL$,
@@ -222,7 +223,7 @@ which all of them have amplitude zero is a class of slow growth, by the next the
 $K_0$ grows.
 
 \begin{theorem}[dichotomy]\label{thm:dichotomy}
-Let $F$ be any eta quotient with $\mu^*>0$, let $\varepsilon>0$, let $K_0\ge1$ satisfy $(K_0+1)\varepsilon\ge\sqrt{\mu^*}$,
+Let $F$ be any eta quotient with $\mu^*>0$, let $\varepsilon>0$, let $K_0\in\Z_{\ge1}$ satisfy $(K_0+1)\varepsilon\ge\sqrt{\mu^*}$,
 and put $P_0=\lcm(1,2,\dots,K_0)$. Fix dissection parameters $r,s>0$ as in Theorem~\ref{thm:dissection}. Let
 $\cL=\{n\equiv r'\pmod M\}$ be a residue class with $P_0\mid M$. Then exactly one of the following holds; if
 $\varepsilon^2\in\Q$, which one is decided by exact computation (Lemma~\ref{lem:cyclo}).

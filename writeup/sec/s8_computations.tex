@@ -8,18 +8,19 @@ rational arithmetic uses Python's \texttt{fractions} module; numpy 2.3.2 \cite{n
 \script{scripts/zuckerman.py} imports mpmath 1.3.0 \cite{mpmath} for numerical evaluations that are
 not part of any proof; the routines that the proofs use from it (Dedekind sums by reciprocity, the principal terms
 $(\mu_j,c_j)$ of Proposition~\ref{prop:cusp}, power series of $(q;q)_\infty^{e}$) use exact integer and rational
-arithmetic. No floating-point number enters a proof: every real inequality is decided by a ball whose radius is a
-rigorous error bound. Each program runs single-threaded. The running times in Table~\ref{tab:comp} are the wall-clock
-times of the steps of \script{repro/run\_all.py} recorded in \script{repro/} (one desktop computer); they vary between
-runs with the load of the machine.
+arithmetic. The programs certify real inequalities using balls with rigorous error bounds. The table and census
+drivers use multiple single-threaded workers. Table~\ref{tab:comp} gives wall-clock times for the steps of
+\script{repro/run\_all.py} recorded in \script{repro/} on one desktop computer. They vary with machine load.
 
 \subsection{Transcription of the table}\label{sec:transcription}
-The 447 quotients and the 123 headers (period, pattern) of Table~A.1 were extracted from the text layer of the PDF of
-\cite{BHHK} by \script{scripts/parse\_table.py} (outputs \script{data/rows\_pdf\_v2025.txt},
+We use Table~1 on pp.~19--23 of the authors' revised copy of \cite{BHHK}
+(\url{https://irma.math.unistra.fr/~guoniu/papers/p122signch.pdf}) for the list called Table~A.1 here.
+The program \script{scripts/parse\_table.py} extracted 447 quotients and 123 headers (period, pattern)
+from its text layer (outputs \script{data/rows\_pdf\_v2025.txt},
 \script{data/headers\_pdf\_v2025.txt}). The text layer does not show which header a quotient belongs to. For 368 rows
 the header was taken from the HTML rendering of the arXiv version, whose assignment of rows to headers agrees with the
-journal table for these rows; for the other 79 it was read off the rendered journal table. The headers, their order and the number of quotients under each header were compared
-with the table in the journal version. The resulting list of rows and patterns is \script{data/predict\_v2025.csv},
+revised table for these rows. For the other 79 it was read off the rendered revised table. We checked the assignment
+of every quotient to its header against the rendered table. The resulting list of rows and patterns is \script{data/predict\_v2025.csv},
 reproduced in Tables~S1 and~S2 of the supplementary file. In addition, for every row the exact signs for $n\le10^4$
 obey the assigned pattern (Computation~\ref{comp:exact}). Two different headers give different sign sequences already
 for $n\le10^4$ (their periods are at most $15$), so if a row had been assigned to a wrong header, the pattern that
@@ -69,9 +70,17 @@ Proposition~\ref{prop:zero} also proves the vanishing classes independently.)
 For the 375 rows of Table~S1 only cases 1--3 occur, and the proof uses \cite{JYZ} nowhere. \qed
 
 \subsection{The arXiv version of the table}\label{sec:v1}
-The arXiv version of \cite{BHHK} (arXiv:2409.07164v1, \cite{BHHKv1}) has a table of 468 rows: the 447 rows of
-Table~A.1 and 21 more. We read the headers of these 21 rows off the rendered PDF (pages 19--23 of the arXiv version);
-for the 13 of them that the HTML version of the arXiv paper also assigns to a header, the two agree.
+The table in arXiv:2409.07164v1 \cite{BHHKv1} contains the 447 quotients of Table~A.1
+and 21 more. We transcribed the patterns from the rendered table on pp.~19--23 of \cite{BHHKv1}
+into \script{data/v1\_patterns.csv}. The revision changes the patterns of 18 retained quotients, all on p.~19 of
+both versions. Nine entries change from \texttt{+0+} to \texttt{+-+}, three from \texttt{+0-} to \texttt{+-0},
+five from \texttt{+++0} to \texttt{+++-}, and one from \texttt{++00+} to \texttt{++--+}.
+By Theorem~\ref{thm:main}, the original patterns first fail at $n=1,1,3,2$, respectively.
+The program \script{repro/check\_regressions.py} compares the tables and prints the corresponding
+coefficients. Together with the 18 failures in Proposition~\ref{prop:v1}(a), this gives exactly 36 incorrect
+patterns in the original table.
+
+Of the 21 omitted quotients, 13 also have headers in the HTML transcription, all agreeing with the PDF.
 
 \begin{proposition}\label{prop:v1}
 Consider the $21$ rows of the arXiv version of \cite{BHHK} that are not in Table~A.1, with the patterns listed there
@@ -98,7 +107,7 @@ $73184\le n\le86181$.
 
 In (c), the main groups on the classes $n\equiv5,7\pmod{12}$ have amplitudes of signs $+$ and $-$, opposite to the
 listed signs. These are the signs of the group with $k=3$, whose rate is smaller than that of the main group, $k=4$,
-by about $0.11\%$ (see the discussion after Theorem~\ref{thm:informal}). For the 18 false rows,
+by about $0.11\%$ (see the discussion after Theorem~\ref{thm:informal}). For the 18 failures among the omitted quotients,
 Proposition~\ref{prop:discover}(b) gives the pattern that $\sgn a(n)$ eventually follows (Table~\ref{tab:v1}); two of
 them are purely periodic with a different pattern.
 
