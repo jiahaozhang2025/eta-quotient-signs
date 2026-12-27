@@ -13,6 +13,14 @@ The conjecture says sgn C(n) depends only on n mod P, with the listed pattern fo
 
 ## Status (2026-12-07; rounds 8 and 9 added 2026-12-08)
 
+**Deposit route (2026-12-27).**
+- arXiv needs an endorsement for a first math submission, and none was available. The paper goes to HAL instead,
+  the code and data to Zenodo (the reserved DOI), and a journal remains the main route. See `writeup/NOTES.md`
+  ("Release plan").
+- The paper and the supplement are dated December 2026 instead of the draft date. The data-availability sentence
+  no longer mentions arXiv. Both rebuild cleanly at 40 and 11 pp. `make_arxiv.py` now empties any date line, so
+  it still works for a later arXiv submission.
+
 **Release preparation (2026-12-09).**
 - The licences are MIT for the code and CC BY 4.0 for everything else. The repository will go public with its full
   history.

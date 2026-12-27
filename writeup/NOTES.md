@@ -1,11 +1,10 @@
-# Write-up notes (2026-12-08)
+# Write-up notes (updated 2026-12-27)
 
-**Bottom line.** `paper.tex` / `paper.pdf` is a complete local draft of 40 pages, by Jiahao Zhang (sole author, no
-affiliation, contact e-mail only). The row tables are in a separate supplementary file, `supplement.tex` /
-`supplement.pdf` (11 pages: Tables S1 and S2). After the round-9 pre-submission read (below), what is left before
-submission is not mathematics:
-- the arXiv submission, by you (see "Release plan" below; the DOI is reserved and the package is built);
-- your own check of the paper, and a sentence on it (§1.5; optional, but recommended before posting);
+**Bottom line.** `paper.tex` / `paper.pdf` is the paper, 40 pages, dated December 2026, by Jiahao Zhang (sole
+author; no affiliation on the paper, contact e-mail only). The row tables are in a separate supplementary file,
+`supplement.tex` / `supplement.pdf` (11 pages: Tables S1 and S2). What is left is not mathematics:
+- publishing the Zenodo record and depositing the paper on HAL, both with your OK (see "Release plan" below);
+- your own check of the paper, and a sentence on it (§1.5; optional, but recommended);
 - the journal.
 
 It proves:
@@ -13,22 +12,26 @@ It proves:
 - all 375 rows of BHHK Table A.1 that Jin–Yao–Zhou (JYZ) left open, so with JYZ all 447 rows hold;
 - independent proofs of 69 of the 72 JYZ rows; the other 3 are theorems of BHHK's holomorphic paper.
 
-Three of the 375 were already proved elsewhere, so 372 are new. The paper also settles the 21 rows of the arXiv v1
-table that the journal version dropped: 18 are false as printed and 3 are true (Proposition 8.2).
+Three of the 375 were already proved elsewhere, so 372 are new. The paper also settles the 21 quotients of the arXiv
+v1 table that the revised table omits: 18 of their patterns fail and 3 hold (Proposition 8.2). The review of
+2026-12-23 compared the two versions of the table: the revision also changed the patterns of 18 retained quotients,
+all of which fail as printed in v1. So 36 of the 468 v1 patterns fail (§8.5, `../repro/check_regressions.py`).
+That review, done with Codex (OpenAI), also widened the search in `discover.py` and required integer cutoffs; see
+`../proofs/review_findings.md` and `../repro/full_run_2026-12-23.txt`.
 
 Round 8 (2026-12-08) added more:
 - a dichotomy theorem for classes without a main group, exponential lower bounds, and the subexponential-growth
   proposition;
 - discovery mode, which finds the pattern without a conjectured period. It reproduces 441 of the 447 rows, and it gives
-  the true eventual patterns of the 18 false v1 rows;
+  the true eventual patterns of the 18 failing patterns among the 21 omitted v1 quotients;
 - a census of 12896 quotients with d ≤ 5 and Σ|e_d| ≤ 8 (§9.1).
 
 See "Round 8" and "Round 9" below.
 
 Every computation is stated precisely and can be rerun with `repro/run_all.py`.
 
-**Nothing is public.** The folder is pushed only to your private GitHub repository (item 3). Nothing has been
-shared, posted or submitted, and none of it may be without your explicit OK.
+**What is public.** The GitHub repository has been public since 2026-12-10. The Zenodo record and the HAL deposit
+are not published, and nothing has been submitted to a journal. None of these may happen without your explicit OK.
 
 Items 1–3 below were decided on 2026-12-08. On 2026-12-09 you also gave the author line (Jiahao Zhang, no
 affiliation), confirmed that the AI is Claude and that there is no funding, and asked for the tables to move to a
@@ -40,14 +43,17 @@ Also on 2026-12-09:
 - the sentence on what you checked is out for now; a source comment in §1.5 marks the place;
 - licences: MIT for the code, CC BY 4.0 for everything else; the repository goes public with its full history.
 
-No visible TODOs are left in the paper. The bibliography entry `repo` has the GitHub URL and the Zenodo DOI. Source
-comments remain: what you checked (§1.5), a human expert's reading, and the MSC codes and keywords.
+No visible TODOs are left in the paper. The bibliography entry `repo` has the GitHub URL. The Zenodo DOI was taken
+out on 2026-12-23 until the record is published (step 3 of the release plan puts it back). Source comments remain:
+what you checked (§1.5), a human expert's reading, and the MSC codes and keywords.
 
 The journal (item 5) is still open.
 
-## Release plan (decided 2026-12-09)
+## Release plan (decided 2026-12-09, changed 2026-12-27)
 
-The repository and the Zenodo record are prepared privately; the paper goes to arXiv first; then both go public.
+A first arXiv submission in math needs an endorsement, and none was available. So since 2026-12-27 the plan is:
+the code and data go to Zenodo, the paper goes to HAL, and a journal remains the main route. The paper itself
+carries no affiliation; the HAL record, which requires one, carries yours.
 
 1. **Zenodo DOI, reserved privately: DONE 2026-12-09.** DOI **10.5281/zenodo.25024136**. The draft is
    https://zenodo.org/uploads/25024136, visible only to you, not published.
@@ -58,32 +64,27 @@ The repository and the Zenodo record are prepared privately; the paper goes to a
      read:user, user:email, read:org, public_repo) and confirmed with your passkey. You can revoke it in GitHub
      Settings > Applications. The Zenodo profile name shows as "Jahow Zhang"; the record's author is set
      explicitly.
-2. **DOI into the files: DONE.** Paper and supplement bibliography, `CITATION.cff`, `README.md`.
-3. **arXiv package: DONE 2026-12-09.** `python -X utf8 make_arxiv.py` writes `arxiv_submission.tar.gz`:
-   - the paper source with every comment removed and with no date;
-   - `anc/supplement.pdf`.
-   It also test-builds the package in `arxiv_test/` (40 pages, no errors). Its text matches `paper.pdf` except
-   for the date line. Rerun the script after any change to the paper.
-4. **Submit to arXiv (you).** Everything to upload and type is in `arxiv_metadata.md`: math.NT, CC BY 4.0, title,
-   comments, MSC and the abstract (1912 of 1920 characters).
-   - **Status 2026-12-09: blocked, endorsement needed.** In your Chrome, I continued the incomplete submission
-     submit/8505201 (it expires 2026-12-23) with your OK:
-     - certified your contact details;
-     - accepted the Submittal Agreement;
-     - set authorship "as an author", the licence CC BY and math.NT.
-   - arXiv then refused to continue: the account jiahaozhang2025 is not endorsed for math.
-   - arXiv generated an endorsement code for math.NT and e-mailed it to your outlook.com address.
-   - The endorser must have submitted 4 papers to math.* between three months and five years ago. On a paper's
-     abstract page, "Which of the authors of this article can endorse?" shows who qualifies.
-   - Once you are endorsed, the next steps are: upload `arxiv_submission.tar.gz`, check arXiv's PDF, enter the
-     metadata, look at the preview, then submit.
-5. **After arXiv announces the paper (you say go):**
-   - add the arXiv identifier to `README.md` and `CITATION.cff`;
-   - make the GitHub repository public;
-   - make a GitHub release v1.0 and upload its zip to the Zenodo draft;
-   - check the Zenodo metadata (title, author, licence CC BY 4.0 plus MIT, related identifier: the arXiv paper);
-   - publish the Zenodo record. **A published Zenodo record is permanent:** its files cannot be changed later;
-     only new versions can be added.
+2. **Paper ready for deposit: DONE 2026-12-27.** The date line reads "December 2026" instead of the draft date, and
+   the data-availability sentence no longer mentions arXiv. Paper 40 pages, supplement 11, no errors or warnings.
+3. **Zenodo record (you say go).**
+   - Upload a zip of the repository at the release commit to the draft.
+   - Fill in the description, the licences CC BY 4.0 and MIT, version 1.0 and the publication date. Add the
+     GitHub repository as a related identifier.
+   - Publish. **A published Zenodo record is permanent:** its files cannot be changed later; only new versions
+     can be added. Its metadata can still be edited.
+   - Then put the DOI back into the bibliography of the paper and the supplement, into `CITATION.cff` and into
+     `README.md`. Rebuild and push.
+4. **HAL deposit (you log in; you say go).** HAL (hal.science) takes preprints from authors anywhere. Its
+   moderation checks form and legal matters, not the science. A deposit needs at least one affiliation, which goes
+   only in the HAL record.
+   - Files: `paper.pdf` as the main file and `supplement.pdf` as an annex.
+   - Domain: Mathematics / Number Theory. Licence CC BY 4.0. Abstract, keywords and MSC as in the paper.
+   - HAL does not normally remove a deposit once it is online; new versions can be added.
+5. **After HAL puts the paper online:** add its HAL identifier to `README.md` and to `CITATION.cff`
+   (preferred-citation), and add it to the Zenodo record as a related identifier.
+6. **arXiv, if an endorsement comes later.** `make_arxiv.py` still builds the package (the date line is emptied; 40
+   pages, no errors on 2026-12-27), and `arxiv_metadata.md` has the form fields. The earlier attempt
+   (2026-12-09) stopped at the endorsement step, and its incomplete submission expired on 2026-12-23.
 
 ## Build
 ```

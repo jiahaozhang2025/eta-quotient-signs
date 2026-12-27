@@ -20,7 +20,7 @@ keywords:
   - Farey dissection
   - ball arithmetic
   - computer-assisted proof
-# To add at release: date-released; in preferred-citation, the arXiv identifier.
+# To add at release: date-released; in preferred-citation, the HAL identifier and URL of the paper.
 preferred-citation:
   type: article
   title: >-

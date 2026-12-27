@@ -1,5 +1,8 @@
 # arXiv submission: what to upload and what to type into the form
 
+Not in use for now: the paper goes to HAL (see `NOTES.md`, "Release plan"). This file is kept for an arXiv
+submission if an endorsement comes later.
+
 Build the package first (from `writeup/`, after `paper.pdf` and `supplement.pdf` are current):
 
 ```

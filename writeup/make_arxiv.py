@@ -1,7 +1,7 @@
 """Build the arXiv submission package from paper.tex, and test-build it.
 
 arXiv makes the TeX source of a paper public, so the package has no comments: they hold notes and TODOs for the
-author. The draft date is removed, and the supplement goes in anc/ as an ancillary file.
+author. The date line is emptied (arXiv shows its own dates), and the supplement goes in anc/ as an ancillary file.
 
 Usage, from writeup/, after paper.pdf and supplement.pdf are built:
     python -X utf8 make_arxiv.py
@@ -22,7 +22,7 @@ OUT = HERE / "arxiv"
 TEST = HERE / "arxiv_test"
 TAR = HERE / "arxiv_submission.tar.gz"
 MAIN = "paper.tex"
-DRAFT_DATE = r"\date{Draft of \today}"
+DATE_LINE = re.compile(r"^\\date\{[^}]*\}$", re.MULTILINE)
 NO_DATE = r"\date{}"
 FORBIDDEN = ["TODO", "DRAFT", "Draft", "NOTES.md"]
 
@@ -82,9 +82,9 @@ def build():
     for name in files:
         text = strip_comments((HERE / name).read_text(encoding="utf-8"))
         if name == MAIN:
-            if text.count(DRAFT_DATE) != 1:
-                sys.exit(f"expected {DRAFT_DATE} once in {MAIN}")
-            text = text.replace(DRAFT_DATE, NO_DATE)
+            text, count = DATE_LINE.subn(lambda m: NO_DATE, text)
+            if count != 1:
+                sys.exit(f"expected one \\date{{...}} line in {MAIN}, found {count}")
         for word in FORBIDDEN:
             if word in text:
                 sys.exit(f"{name}: '{word}' is still in the text")

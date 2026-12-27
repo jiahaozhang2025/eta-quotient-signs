@@ -3,7 +3,7 @@
 This repository holds the programs, data, certificates and review records for the paper
 
 > Jiahao Zhang, *Effective sign criteria for eta quotients and the conjectures of Bringmann, Han, Heim and Kane*,
-> 2026. arXiv: [to be added]. The source and PDF are in `writeup/`.
+> 2026. Preprint on HAL: [to be added]. The source and PDF are in `writeup/`.
 
 ## What the paper proves
 
