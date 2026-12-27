@@ -74,8 +74,9 @@ carries no affiliation; the HAL record, which requires one, carries yours.
      can be added. Its metadata can still be edited.
    - Then put the DOI back into the bibliography of the paper and the supplement, into `CITATION.cff` and into
      `README.md`. Rebuild and push.
-4. **HAL deposit (you log in; you say go).** HAL (hal.science) takes preprints from authors anywhere. Its
-   moderation checks form and legal matters, not the science. A deposit needs at least one affiliation, which goes
+4. **HAL deposit (you log in; you say go).** The files and form fields are in `hal_metadata.md`. HAL (hal.science) takes preprints from authors anywhere. Its
+   moderation checks the file, the record and that it is a scientific document; it does not referee the
+   mathematics. A deposit needs at least one affiliation, which goes
    only in the HAL record.
    - Files: `paper.pdf` as the main file and `supplement.pdf` as an annex.
    - Domain: Mathematics / Number Theory. Licence CC BY 4.0. Abstract, keywords and MSC as in the paper.
