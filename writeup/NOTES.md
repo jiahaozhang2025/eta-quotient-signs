@@ -1,9 +1,10 @@
-# Write-up notes (updated 2026-12-27)
+# Write-up notes (updated 2026-12-28)
 
 **Bottom line.** `paper.tex` / `paper.pdf` is the paper, 40 pages, dated December 2026, by Jiahao Zhang (sole
 author; no affiliation on the paper, contact e-mail only). The row tables are in a separate supplementary file,
 `supplement.tex` / `supplement.pdf` (11 pages: Tables S1 and S2). What is left is not mathematics:
-- depositing the paper on HAL, with your OK (see "Release plan" below; the Zenodo record is published);
+- HAL's moderation of the deposit hal-05923878v1 (submitted 2026-12-28; see "Release plan" below), then adding the
+  HAL identifier to the README, `CITATION.cff` and the Zenodo record;
 - your own check of the paper, and a sentence on it (§1.5; optional, but recommended);
 - the journal.
 
@@ -31,8 +32,9 @@ See "Round 8" and "Round 9" below.
 Every computation is stated precisely and can be rerun with `repro/run_all.py`.
 
 **What is public.** The GitHub repository has been public since 2026-12-10. The Zenodo record (version 1.0, DOI
-10.5281/zenodo.25024136) was published on 2026-12-27 with your OK. The HAL deposit is not made, and nothing has
-been submitted to a journal. Neither may happen without your explicit OK.
+10.5281/zenodo.25024136) was published on 2026-12-27 with your OK. The paper was deposited on HAL on 2026-12-28
+with your OK (hal-05923878v1); it is awaiting moderation and not yet online. Nothing has been submitted to a
+journal, and that may not happen without your explicit OK.
 
 Items 1–3 below were decided on 2026-12-08. On 2026-12-09 you also gave the author line (Jiahao Zhang, no
 affiliation), confirmed that the AI is Claude and that there is no funding, and asked for the tables to move to a
@@ -75,13 +77,17 @@ carries no affiliation; the HAL record, which requires one, carries yours.
    - **A published Zenodo record is permanent:** its files cannot be changed; only new versions can be added. Its
      metadata can still be edited.
    - The DOI is back in the bibliography of the paper and the supplement, in `CITATION.cff` and in `README.md`.
-4. **HAL deposit (you log in; you say go).** The files and form fields are in `hal_metadata.md`. HAL (hal.science) takes preprints from authors anywhere. Its
-   moderation checks the file, the record and that it is a scientific document; it does not referee the
-   mathematics. A deposit needs at least one affiliation, which goes
-   only in the HAL record.
-   - Files: `paper.pdf` as the main file and `supplement.pdf` as an annex.
-   - Domain: Mathematics / Number Theory. Licence CC BY 4.0. Abstract, keywords and MSC as in the paper.
-   - HAL does not normally remove a deposit once it is online; new versions can be added.
+4. **HAL deposit: SUBMITTED 2026-12-28 (your OK), awaiting moderation.** Identifier **hal-05923878v1**.
+   - Files: `paper.pdf` (main file) and `supplement.pdf` (supplementary data), both CC BY 4.0, built at commit
+     3433940.
+   - Record: preprint; author Jiahao Zhang with the affiliation Harvard University (only in the HAL record, not
+     in the PDF); domain Number Theory [math.NT]; title, abstract, keywords and MSC as in the paper; production
+     date 2026-12; related resource "is supplemented by" 10.5281/zenodo.25024136; no transfer to arXiv.
+   - HAL's automatic extraction from the PDF got the authors, title, abstract and keywords wrong; they were
+     corrected by hand before submission.
+   - Moderation checks the file, the record and that it is a scientific document; it does not referee the
+     mathematics. It may ask for changes. **Once accepted, the deposit cannot be deleted**; new versions can be
+     added.
 5. **After HAL puts the paper online:** add its HAL identifier to `README.md` and to `CITATION.cff`
    (preferred-citation), and add it to the Zenodo record as a related identifier.
 6. **arXiv, if an endorsement comes later.** `make_arxiv.py` still builds the package (the date line is emptied; 40

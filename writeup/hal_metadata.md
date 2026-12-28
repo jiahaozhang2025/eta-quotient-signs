@@ -1,5 +1,9 @@
 # HAL deposit: what to upload and what to type into the form
 
+**Status: submitted on 2026-12-28 as hal-05923878v1, awaiting moderation.** The supplement went in as
+"Supplementary data". HAL fills the form from the PDF on upload; for this paper it got the authors, title, abstract
+and keywords wrong, so check every field against this sheet when depositing a new version.
+
 HAL is at https://hal.science ("Déposer" / "Deposit"). You need a HAL account. Create it and log in yourself.
 Release plan: `NOTES.md`, steps 4 and 5. The Zenodo record was published on 2026-12-27 and its DOI is back in the
 paper, so the PDF on HAL cites the archived code.
