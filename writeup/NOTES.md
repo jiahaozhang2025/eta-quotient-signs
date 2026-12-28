@@ -3,7 +3,7 @@
 **Bottom line.** `paper.tex` / `paper.pdf` is the paper, 40 pages, dated December 2026, by Jiahao Zhang (sole
 author; no affiliation on the paper, contact e-mail only). The row tables are in a separate supplementary file,
 `supplement.tex` / `supplement.pdf` (11 pages: Tables S1 and S2). What is left is not mathematics:
-- publishing the Zenodo record and depositing the paper on HAL, both with your OK (see "Release plan" below);
+- depositing the paper on HAL, with your OK (see "Release plan" below; the Zenodo record is published);
 - your own check of the paper, and a sentence on it (§1.5; optional, but recommended);
 - the journal.
 
@@ -30,8 +30,9 @@ See "Round 8" and "Round 9" below.
 
 Every computation is stated precisely and can be rerun with `repro/run_all.py`.
 
-**What is public.** The GitHub repository has been public since 2026-12-10. The Zenodo record and the HAL deposit
-are not published, and nothing has been submitted to a journal. None of these may happen without your explicit OK.
+**What is public.** The GitHub repository has been public since 2026-12-10. The Zenodo record (version 1.0, DOI
+10.5281/zenodo.25024136) was published on 2026-12-27 with your OK. The HAL deposit is not made, and nothing has
+been submitted to a journal. Neither may happen without your explicit OK.
 
 Items 1–3 below were decided on 2026-12-08. On 2026-12-09 you also gave the author line (Jiahao Zhang, no
 affiliation), confirmed that the AI is Claude and that there is no funding, and asked for the tables to move to a
@@ -43,8 +44,8 @@ Also on 2026-12-09:
 - the sentence on what you checked is out for now; a source comment in §1.5 marks the place;
 - licences: MIT for the code, CC BY 4.0 for everything else; the repository goes public with its full history.
 
-No visible TODOs are left in the paper. The bibliography entry `repo` has the GitHub URL. The Zenodo DOI was taken
-out on 2026-12-23 until the record is published (step 3 of the release plan puts it back). Source comments remain:
+No visible TODOs are left in the paper. The bibliography entry `repo` has the GitHub URL and the Zenodo DOI (taken
+out on 2026-12-23 until the record was published, put back on 2026-12-27). Source comments remain:
 what you checked (§1.5), a human expert's reading, and the MSC codes and keywords.
 
 The journal (item 5) is still open.
@@ -55,25 +56,25 @@ A first arXiv submission in math needs an endorsement, and none was available. S
 the code and data go to Zenodo, the paper goes to HAL, and a journal remains the main route. The paper itself
 carries no affiliation; the HAL record, which requires one, carries yours.
 
-1. **Zenodo DOI, reserved privately: DONE 2026-12-09.** DOI **10.5281/zenodo.25024136**. The draft is
-   https://zenodo.org/uploads/25024136, visible only to you, not published.
-   - Its contents: resource type Software, the title "Programs and data for ...", author "Zhang, Jiahao" with no
-     affiliation, licence CC BY 4.0 (Zenodo's default; add MIT at release), date 2026-12-09 (set it to the release
-     date). No files and no description yet.
+1. **Zenodo DOI, reserved privately: DONE 2026-12-09.** DOI **10.5281/zenodo.25024136**, reserved in a private
+   draft at https://zenodo.org/uploads/25024136.
    - Log-in: "Sign in with GitHub". You authorized the Zenodo app on GitHub account jiahaozhang2025 (scopes
      read:user, user:email, read:org, public_repo) and confirmed with your passkey. You can revoke it in GitHub
      Settings > Applications. The Zenodo profile name shows as "Jahow Zhang"; the record's author is set
      explicitly.
 2. **Paper ready for deposit: DONE 2026-12-27.** The date line reads "December 2026" instead of the draft date, and
    the data-availability sentence no longer mentions arXiv. Paper 40 pages, supplement 11, no errors or warnings.
-3. **Zenodo record (you say go).**
-   - Upload a zip of the repository at the release commit to the draft.
-   - Fill in the description, the licences CC BY 4.0 and MIT, version 1.0 and the publication date. Add the
-     GitHub repository as a related identifier.
-   - Publish. **A published Zenodo record is permanent:** its files cannot be changed later; only new versions
-     can be added. Its metadata can still be edited.
-   - Then put the DOI back into the bibliography of the paper and the supplement, into `CITATION.cff` and into
-     `README.md`. Rebuild and push.
+3. **Zenodo record: PUBLISHED 2026-12-27 (your OK).** https://zenodo.org/records/25024136.
+   - Version 1.0, DOI **10.5281/zenodo.25024136**. Zenodo also made the all-versions DOI 10.5281/zenodo.25024135,
+     which resolves to the latest version.
+   - The file is `eta-quotient-signs-1.0.zip`, a `git archive` of commit 6c45e67 (3,808,605 bytes, md5
+     4bca85792885fc20f06bb7b0efcd84fe).
+   - Metadata: resource type Software, author "Zhang, Jiahao" with no affiliation, publication date 2026-12-27,
+     licences CC BY 4.0 and MIT, the copyright line, six keywords, English, the GitHub URL as code repository,
+     Python. The description includes the AI disclosure (Claude, Anthropic; Codex, OpenAI).
+   - **A published Zenodo record is permanent:** its files cannot be changed; only new versions can be added. Its
+     metadata can still be edited.
+   - The DOI is back in the bibliography of the paper and the supplement, in `CITATION.cff` and in `README.md`.
 4. **HAL deposit (you log in; you say go).** The files and form fields are in `hal_metadata.md`. HAL (hal.science) takes preprints from authors anywhere. Its
    moderation checks the file, the record and that it is a scientific document; it does not referee the
    mathematics. A deposit needs at least one affiliation, which goes
@@ -139,7 +140,7 @@ still clean.
    - TODO comments in the source: say so in §1.5 once a human expert has read §§3–5 and §7.3, and match the wording
      to the journal's policy once one is chosen.
 3. **Code and data: decided, a public GitHub repository archived on Zenodo.** §1.5 and the data-availability section
-   cite the bibliography entry `repo`. It has the GitHub URL and the reserved Zenodo DOI 10.5281/zenodo.25024136.
+   cite the bibliography entry `repo`. It has the GitHub URL and the Zenodo DOI 10.5281/zenodo.25024136 (published 2026-12-27).
    - 2026-12-08: at your request, the whole folder is now in a **private** repository,
      `github.com/jiahaozhang2025/eta-quotient-signs` (branch `main`). The local folder is its working copy.
      Making it public, choosing licences (for example MIT for the code and CC BY 4.0 for the data) and connecting

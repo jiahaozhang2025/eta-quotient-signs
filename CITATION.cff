@@ -12,7 +12,15 @@ license:
   - MIT
   - CC-BY-4.0
 repository-code: "https://github.com/jiahaozhang2025/eta-quotient-signs"
-# Reserved until the record is published. doi: 10.5281/zenodo.25024136
+doi: 10.5281/zenodo.25024136
+date-released: 2026-12-27
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25024136
+    description: "Zenodo, version 1.0 (snapshot of commit 6c45e67)"
+  - type: doi
+    value: 10.5281/zenodo.25024135
+    description: "Zenodo, all versions (resolves to the latest)"
 keywords:
   - eta quotients
   - sign patterns
@@ -20,7 +28,7 @@ keywords:
   - Farey dissection
   - ball arithmetic
   - computer-assisted proof
-# To add at release: date-released; in preferred-citation, the HAL identifier and URL of the paper.
+# To add once the paper is on HAL: in preferred-citation, its HAL identifier and URL.
 preferred-citation:
   type: article
   title: >-

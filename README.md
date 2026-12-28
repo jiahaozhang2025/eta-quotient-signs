@@ -104,4 +104,6 @@ and is responsible for its content.
 
 ## Citation
 
-See `CITATION.cff`. The Zenodo DOI 10.5281/zenodo.25024136 is reserved for publication.
+See `CITATION.cff`. Version 1.0, a snapshot of commit 6c45e67, is archived on Zenodo with DOI
+[10.5281/zenodo.25024136](https://doi.org/10.5281/zenodo.25024136). The DOI
+[10.5281/zenodo.25024135](https://doi.org/10.5281/zenodo.25024135) covers all versions and resolves to the latest.

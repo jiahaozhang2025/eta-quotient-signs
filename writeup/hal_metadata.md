@@ -1,8 +1,8 @@
 # HAL deposit: what to upload and what to type into the form
 
 HAL is at https://hal.science ("Déposer" / "Deposit"). You need a HAL account. Create it and log in yourself.
-Release plan: `NOTES.md`, steps 3 to 5. Deposit after the Zenodo record is published and its DOI is back in the
-paper, so that the PDF on HAL cites the archived code.
+Release plan: `NOTES.md`, steps 4 and 5. The Zenodo record was published on 2026-12-27 and its DOI is back in the
+paper, so the PDF on HAL cites the archived code.
 
 What HAL's documentation says (doc.hal.science, read 2026-12-27):
 - A deposit needs at least one author affiliation, the one at the time of publication. It goes only in the HAL
